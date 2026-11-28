@@ -4,6 +4,11 @@
 主语料为 HTTPX 0.28.1 官方文档（8 篇、63 个片段），问题为中文；另有一份中文劳动社保法规语料
 （14 部、751 个片段），用环境变量 `RAG_CORPUS=cnlaw` 切换，见下文"中文语料"一节。
 
+![demo：带引用的回答、证据不足时拒答、查看运行记录](docs/demo.gif)
+
+第 2 题大模型本身知道答案，但语料里没有 HTTP/2 的文档，系统拒答而不是凭记忆回答；
+第 3 条命令展示的运行记录，就是诊断 Agent 读取的输入。
+
 ## 架构
 
 ```
@@ -343,6 +348,8 @@ uv run tune_hybrid.py               # 只在 dev 上搜索混合检索参数
 uv run --no-project --python 3.12 --with-requirements requirements-test.txt pytest -q tests   # 单元测试（与 CI 相同）
 DEEPSEEK_API_KEY=... uv run rag_api.py               # 启动问答服务（httpx 默认 hybrid，法规语料默认 dense）
 RAG_RETRIEVAL_METHOD=hybrid_rerank uv run rag_api.py # 启用精排
+python demo_client.py ask "HTTPX 默认会跟随重定向吗？"   # 命令行提问（只用标准库）
+python demo_client.py trace <run_id>                  # 查看一次问答的运行记录
 ```
 
 ### 用 Docker 运行
@@ -383,5 +390,6 @@ curl -s http://127.0.0.1:8002/health
 | `trace_view.py` | 供诊断 Agent 读取的精简运行记录（每段原文只出现一次） |
 | `diagnosis_benchmark.py` | 诊断 Agent 量化评测：故障注入、对照组、分类准确率、修复率、误报率 |
 | `qa_diagnostics/` | DeerFlow 扩展：诊断 Agent 的工具 |
+| `demo_client.py` | 命令行客户端：提问、查看运行记录（只用标准库） |
 | `Dockerfile` / `docker-compose.yml` / `docker/requirements.txt` | 问答服务镜像（CPU 版 torch，模型挂载宿主机缓存）与一键启动 |
 | `.github/workflows/tests.yml` / `requirements-test.txt` | CI：每次 push / PR 运行单元测试 |
