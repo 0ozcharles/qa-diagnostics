@@ -1,0 +1,268 @@
+{
+  "planned": 62,
+  "completed": 62,
+  "classification": {
+    "n": 50,
+    "accuracy": 0.72,
+    "confusion": {
+      "retrieval_miss": {
+        "retrieval_miss": 13,
+        "no_issue": 4,
+        "invalid": 3
+      },
+      "context_loss": {
+        "context_loss": 10,
+        "no_issue": 1,
+        "invalid": 4
+      },
+      "no_issue": {
+        "no_issue": 13,
+        "invalid": 2
+      }
+    },
+    "per_class": {
+      "retrieval_miss": {
+        "support": 20,
+        "recall": 0.65,
+        "precision": 1.0
+      },
+      "context_loss": {
+        "support": 15,
+        "recall": 0.6666666666666666,
+        "precision": 1.0
+      },
+      "no_issue": {
+        "support": 15,
+        "recall": 0.8666666666666667,
+        "precision": 0.7222222222222222
+      }
+    }
+  },
+  "classification_valid_only": {
+    "n": 41,
+    "accuracy": 0.8780487804878049,
+    "confusion": {
+      "retrieval_miss": {
+        "retrieval_miss": 13,
+        "no_issue": 4
+      },
+      "context_loss": {
+        "context_loss": 10,
+        "no_issue": 1
+      },
+      "no_issue": {
+        "no_issue": 13
+      }
+    },
+    "per_class": {
+      "retrieval_miss": {
+        "support": 17,
+        "recall": 0.7647058823529411,
+        "precision": 1.0
+      },
+      "context_loss": {
+        "support": 11,
+        "recall": 0.9090909090909091,
+        "precision": 1.0
+      },
+      "no_issue": {
+        "support": 13,
+        "recall": 1.0,
+        "precision": 0.7222222222222222
+      }
+    }
+  },
+  "classification_effective": {
+    "n": 47,
+    "accuracy": 0.7659574468085106,
+    "confusion": {
+      "retrieval_miss": {
+        "retrieval_miss": 13,
+        "no_issue": 2,
+        "invalid": 3
+      },
+      "context_loss": {
+        "context_loss": 10,
+        "invalid": 4
+      },
+      "no_issue": {
+        "no_issue": 13,
+        "invalid": 2
+      }
+    },
+    "per_class": {
+      "retrieval_miss": {
+        "support": 18,
+        "recall": 0.7222222222222222,
+        "precision": 1.0
+      },
+      "context_loss": {
+        "support": 14,
+        "recall": 0.7142857142857143,
+        "precision": 1.0
+      },
+      "no_issue": {
+        "support": 15,
+        "recall": 0.8666666666666667,
+        "precision": 0.8666666666666667
+      }
+    }
+  },
+  "status_counts": {
+    "ok": 48,
+    "schema_error": 9,
+    "loop_limit": 5
+  },
+  "injected": {
+    "retrieval_miss": {
+      "n": 20,
+      "detected": 0.65,
+      "correct_class": 0.65,
+      "target_recovered": 0.8,
+      "before_correct": 0.1,
+      "after_correct": 0.85
+    },
+    "context_loss": {
+      "n": 15,
+      "detected": 0.6666666666666666,
+      "correct_class": 0.6666666666666666,
+      "target_recovered": 0.6666666666666666,
+      "before_correct": 0.06666666666666667,
+      "after_correct": 0.6666666666666666
+    }
+  },
+  "controls": {
+    "n": 15,
+    "false_alarm": 0.13333333333333333,
+    "still_correct_after": 0.8666666666666667
+  },
+  "natural": {
+    "n": 12,
+    "agreement_with_rule": 0.5,
+    "fixed": 0.5833333333333334,
+    "rows": [
+      {
+        "key": "natural-dense_fast-D05",
+        "case_id": "D05",
+        "rule_failure": "retrieval_miss",
+        "predicted": "retrieval_miss",
+        "abstention": "reasonable",
+        "final_outcome": "correct",
+        "agrees_with_rule": true
+      },
+      {
+        "key": "natural-dense_fast-S05",
+        "case_id": "S05",
+        "rule_failure": "pipeline_error",
+        "predicted": "invalid",
+        "abstention": null,
+        "final_outcome": null,
+        "agrees_with_rule": null
+      },
+      {
+        "key": "natural-dense_fast-K08",
+        "case_id": "K08",
+        "rule_failure": "retrieval_miss",
+        "predicted": "retrieval_miss",
+        "abstention": "reasonable",
+        "final_outcome": "correct",
+        "agrees_with_rule": true
+      },
+      {
+        "key": "natural-dense_fast-M08",
+        "case_id": "M08",
+        "rule_failure": "retrieval_miss",
+        "predicted": "invalid",
+        "abstention": null,
+        "final_outcome": null,
+        "agrees_with_rule": false
+      },
+      {
+        "key": "natural-hybrid_fast-D05",
+        "case_id": "D05",
+        "rule_failure": "retrieval_miss",
+        "predicted": "retrieval_miss",
+        "abstention": "reasonable",
+        "final_outcome": "correct",
+        "agrees_with_rule": true
+      },
+      {
+        "key": "natural-hybrid_fast-S12",
+        "case_id": "S12",
+        "rule_failure": "pipeline_error",
+        "predicted": "no_issue",
+        "abstention": "not_applicable",
+        "final_outcome": "correct",
+        "agrees_with_rule": null
+      },
+      {
+        "key": "natural-hybrid_fast-P03",
+        "case_id": "P03",
+        "rule_failure": "retrieval_miss",
+        "predicted": "retrieval_miss",
+        "abstention": "not_applicable",
+        "final_outcome": "correct",
+        "agrees_with_rule": true
+      },
+      {
+        "key": "natural-hybrid_fast-P10",
+        "case_id": "P10",
+        "rule_failure": "over_abstention",
+        "predicted": "invalid",
+        "abstention": null,
+        "final_outcome": null,
+        "agrees_with_rule": false
+      },
+      {
+        "key": "natural-hybrid_fast-M08",
+        "case_id": "M08",
+        "rule_failure": "retrieval_miss",
+        "predicted": "retrieval_miss",
+        "abstention": "reasonable",
+        "final_outcome": "correct",
+        "agrees_with_rule": true
+      },
+      {
+        "key": "natural-hybrid_enhanced-P10",
+        "case_id": "P10",
+        "rule_failure": "over_abstention",
+        "predicted": "retrieval_miss",
+        "abstention": "reasonable",
+        "final_outcome": "correct",
+        "agrees_with_rule": false
+      },
+      {
+        "key": "natural-hybrid_enhanced-M01",
+        "case_id": "M01",
+        "rule_failure": "retrieval_miss",
+        "predicted": "invalid",
+        "abstention": null,
+        "final_outcome": null,
+        "agrees_with_rule": false
+      },
+      {
+        "key": "natural-hybrid_enhanced-M08",
+        "case_id": "M08",
+        "rule_failure": "retrieval_miss",
+        "predicted": "invalid",
+        "abstention": null,
+        "final_outcome": null,
+        "agrees_with_rule": false
+      }
+    ]
+  },
+  "reliability": {
+    "schema_valid": 0.7741935483870968,
+    "quotes_verified": 0.8958333333333334,
+    "same_corpus_version": 1.0,
+    "used_supplemental_search": 1.0,
+    "leak_suspected": 0
+  },
+  "cost": {
+    "elapsed_p50_s": 13.028,
+    "elapsed_p95_s": 16.0362,
+    "avg_tool_calls": 3.2280701754385963,
+    "avg_input_tokens": 88048.43859649122,
+    "avg_output_tokens": 1406.6491228070176
+  }
+}

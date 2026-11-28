@@ -1,0 +1,74 @@
+{
+  "key": "retrieval_miss-D08",
+  "elapsed_seconds": 12.132,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 81499,
+      "output": 1395,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "c203c6a9-8b3a-4bfa-846a-2f1ba4497414",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题问的是 HTTPX 通过 SOCKS5 代理发请求需要额外安装什么、代理地址怎么写。历史运行（fast/hybrid 模式，top_k=5，snapshot httpx-0.28.1-a85542731e95-sections-v1，chunks_sha256 950b6fc1…ed169）返回的 5 个片段全部来自 proxies.md 的 HTTP 代理部分和 clients.md 的通用说明，其中没有 SOCKS 内容，因此模型输入里确实缺少答案证据，于是以 insufficient_evidence 拒答。本次补充检索使用同一 snapshot 和相同 chunks_sha256，用 dense_cosine_exact 模式把 proxies.md 的“SOCKS”一节（L68-L83）排在第 1 位，该段明确指出需要额外安装第三方库，并给出了 socks5 代理地址的写法。可见答案证据在该版本语料中存在，只是历史检索没有取得，属于 retrieval_miss；原回答在输入证据不足时拒答，是合理的。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答的措辞“提供的资料中没有说明……也没有给出 SOCKS5 代理地址的写法”，已经限定为“提供的资料/现有 sources”，没有扩大成“整个知识库没有”，表述本身没有越界。",
+      "历史 5 个片段的 bm25_rank 全部为 null、bm25_score 为 0，混合检索实际上只使用了向量通道；这是本次观察到的现象，但仅凭这一点无法确定 SOCKS 段缺失是由排序、过滤还是索引机制造成的，故不作因果断言。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "需要额外安装 socks 支持：文档说明 SOCKS 是 httpcore 的可选特性，使用前必须先安装第三方库，安装命令为 `pip install httpx[socks]` [E1]。安装完成后，在客户端代理地址里使用 socks5:// 方案即可，例如 `httpx.Client(proxy='socks5://user:pass@host:port')`，其中 user:pass@ 是可选的认证部分，host 和 port 分别对应 SOCKS 代理的主机和端口 [E1]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+        "quote": "## SOCKS\n\nIn addition to HTTP proxies, `httpcore` also supports proxies using the SOCKS protocol.\nThis is an optional feature that requires an additional third-party library be installed before use.\n\nYou can install SOCKS support using `pip`:\n\n```shell\n$ pip install httpx[socks]\n```\n\nYou can now configure a client to make requests via a proxy using the SOCKS protocol:\n\n```python\nhttpx.Client(proxy='socks5://user:pass@host:port')\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+        "quote": "## HTTP Proxies\n\nTo route all traffic (HTTP and HTTPS) to a proxy located at `http://localhost:8030`, pass the proxy URL to the client..."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31",
+        "quote": "`Client` instances also support features that aren't available at the top-level API, such as:\n\n- Cookie persistence across requests.\n- Applying configuration across all outgoing requests.\n- Sending requests through HTTP proxies.\n- Using [HTTP/2](../http2.md)."
+      }
+    ],
+    "limitations": [
+      "补充检索使用 dense_cosine_exact 模式，历史运行使用 fast 模式的 hybrid（dense+bm25，本次历史结果中 bm25 实际没有贡献）。两种模式的排序与融合方式不同，因此补充检索中排在第 1 位的 E1 只说明该片段存在于同一 snapshot（snapshot_id 与 chunks_sha256 一致）的语料中，不能证明它在历史运行时就能被召回。",
+      "补充检索只做了 1 次、返回 top_k=5，覆盖范围有限，不能据此推断语料中不存在其他 SOCKS 相关片段。",
+      "未亲自验证 httpx[socks] 实际引入的具体包名（文档只写了“an additional third-party library”和 extras 安装方式），也未验证 socks5h 等其它 scheme 是否受支持，这些内容在本次证据中没有出现。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

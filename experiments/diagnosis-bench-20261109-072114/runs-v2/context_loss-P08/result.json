@@ -1,0 +1,80 @@
+{
+  "key": "context_loss-P08",
+  "elapsed_seconds": 11.281,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 50884,
+      "output": 1524,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": false,
+    "extracted": true,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "f2394711-879e-4845-b1c1-42d3fc84326f",
+    "primary_issue": "context_loss",
+    "summary": "历史检索 L1-L3、L76-L91、L92-L127、L128-L145、L146-L178 五个片段（hybrid fast，top_k=5），其中 rank 2 的 clients.md L146-L178（Request instances）直接给出答案：用 client.build_request() 构建请求后 del request.headers[\"X-Api-Key\"] 再 send。但实际模型输入的 sources 只有 S1(L76-L91)、S2(L92-L127)、S3(L1-L3)、S4(L128-L145)，L146-L178 整段被丢弃，模型因此只能看到“headers 会被合并、不会覆盖”，判定证据不足而拒答。补充检索（dense_cosine_exact，同 snapshot_id 与 chunks_sha256）中 L146-L178 仍排 rank 2，确认该证据在有答案的证据片段中确实存在且可检索，属历史检索已取得但实际输入遗漏。",
+    "original_abstention": "unreasonable",
+    "other_findings": [
+      "原回答中“资料还提到如需更细粒度地控制……可参见 Request instances [S2]”是 S2 末句的忠实转述，但 S2 指向的正是被丢弃的 L146-L178 片段，模型引用了指路句却无对应正文，导致线索中断。",
+      "原回答未出现凭空编造的参数或做法，除证据不足这一判断外，未发现与输入证据冲突的断言。",
+      "历史 rank 4 的 clients.md L1-L3（仅提示 httpx.Client() 可替代 requests.Session()）与问题无关，属于检索噪声，回答未使用。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "用 `client.build_request()` 先构建出本次请求的 `Request` 实例，在发送前任意修改其 headers（例如删除客户端统一设置的某个头），再用 `client.send()` 发出即可。文档示例中客户端级设置了 `X-Api-Key`，对单次请求删除该头的写法是：`request = client.build_request(\"GET\", \"https://api.example.com\")`，然后执行 `del request.headers[\"X-Api-Key\"]`，最后 `response = client.send(request)` [E2]。文档同时指出，这种“客户端级与请求级参数按默认合并规则无法满足”的场景，正需要借助 `build_request()` 后对 `Request` 实例做任意修改来实现 [E2]。需要注意的是，客户端级与请求级的 headers 在默认合并规则下是“组合在一起”而非覆盖 [E1]，所以不能靠给单次请求传 headers 把客户端头去掉。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+        "quote": "When a configuration option is provided at both the client-level and request-level, one of two things can happen:\n\n- For headers, query parameters and cookies, the values are combined together."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+        "quote": "with httpx.Client(headers=headers) as client:\n    request = client.build_request(\"GET\", \"https://api.example.com\")\n\n    print(request.headers[\"X-Client-ID\"])  # \"ABC123\"\n\n    # Don't send the API key for this particular request.\n    del request.headers[\"X-Api-Key\"]\n\n    response = client.send(request)\n    ..."
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+        "quote": "If you need to mix client-level and request-level options in a way that is not supported by the default [Merging of parameters](#merging-of-parameters), you can use `.build_request()` and then make arbitrary modifications to the `Request` instance."
+      }
+    ],
+    "limitations": [
+      "E2 与 E3 均取自 clients.md L146-L178，该片段在历史检索 (hybrid fast) 中位列 rank 2，但为避免重复未将其标为 historical；历史检索结果中该 chunk_id 与实际文本一致，故其作为历史可得证据引用。E2 摘录的是该片段中示例代码的后半部分，前置的 `headers = {\"X-Api-Key\": \"...\", \"X-Client-ID\": \"ABC123\"}` 定义行与片段开头的 `## Request instances` 说明未纳入引用。",
+      "补充检索仅一次（dense_cosine_exact，candidate_depth=20，reranker=null），检索模式与历史 hybrid fast 不同；两次结果的 snapshot_id (httpx-0.28.1-a85542731e95-sections-v1) 与 chunks_sha256 (950b6fc1…d169) 完全一致，故版本无差异。",
+      "L146-L178 为何未进入实际模型输入（记录中仅列 4 个 source、且排名第 2 的片段缺失），从现有记录无法确认是长尾截断、过滤还是其他管道环节，该原因未经证实。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

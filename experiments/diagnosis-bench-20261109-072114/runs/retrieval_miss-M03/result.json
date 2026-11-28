@@ -1,0 +1,75 @@
+{
+  "key": "retrieval_miss-M03",
+  "elapsed_seconds": 13.689,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 87588,
+      "output": 1649,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4eee76d4-5ffb-4c2c-9976-a56e6d785269",
+    "primary_issue": "retrieval_miss",
+    "summary": "这是一个包含两部分的问题。前半部分询问如何把 HTTP 和 HTTPS 流量分别发给两个代理；历史 top-5 只返回了 proxies.md 的 SOCKS、FORWARD vs TUNNEL、开头介绍，以及无关的 authentication.md 和 clients.md 片段，而明确给出 mounts 双代理配置的 proxies.md L8-L37 没有进入历史检索结果，因此模型输入中没有相关证据，原回答对前半部分说明资料未说明。后半部分询问 SOCKS 需要额外安装什么，历史 S1 提供了完整依据，回答正确。因此这属于检索召回阶段的遗漏，而不是生成错误。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答把两段错误来源也写进答案：S4（Custom authentication schemes，认证流程）与 S5（共享 headers 配置）用于回答代理路由问题，这两段对代理配置没有任何说明，属于检索结果中的无关噪声。",
+      "citation_check 为 passed，引用的 quote 均可在对应片段中逐字核对到，未发现捏造引用。",
+      "历史检索结果的 5 条记录中，除 SOCKS 片段外，bm25_rank 均为 null；补充检索使用 dense_cosine_exact，两者的排序机制不同，不能据此推断历史排序失败的具体原因。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "可以用 mounts 字典分别指定 HTTP 和 HTTPS 的代理。例如把 HTTP 请求发给 http://localhost:8030，把 HTTPS 请求发给 http://localhost:8031：proxy_mounts = {\"http://\": httpx.HTTPTransport(proxy=\"http://localhost:8030\"), \"https://\": httpx.HTTPTransport(proxy=\"http://localhost:8031\")}，然后 httpx.Client(mounts=proxy_mounts)[E1]。使用 mounts 之前，如果先了解代理的工作机制，可以留意：Forwarding 是代理代替客户端发请求并回传响应，Tunnelling 是代理为目标服务器建立 TCP 连接、客户端复用该连接发送请求，后者正是通过 HTTP 代理访问 HTTPS 站点的机制[E3]。此外，多数情况下 https:// 键对应的代理 URL 应当使用 http:// 方案，因为 HTTP 代理连接通常通过 HTTP 建立[E1]。关于 SOCKS 代理：这是可选功能，需要先安装额外的第三方库，用 pip install httpx[socks] 安装后，用 httpx.Client(proxy='socks5://user:pass@host:port') 配置代理[E2]。需要注意，E1 和 E2 来自本次补充检索与历史检索，E1 在历史运行中未进入 top-5。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+        "quote": "For more advanced use cases, pass a mounts `dict`. For example, to route HTTP and HTTPS requests to 2 different proxies, respectively located at `http://localhost:8030`, and `http://localhost:8031`, pass a `dict` of proxy URLs:\n\n```python\nproxy_mounts = {\n    \"http://\": httpx.HTTPTransport(proxy=\"http://localhost:8030\"),\n    \"https://\": httpx.HTTPTransport(proxy=\"http://localhost:8031\"),\n}\n\nwith httpx.Client(mounts=proxy_mounts) as client:\n    ...\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+        "quote": "In addition to HTTP proxies, `httpcore` also supports proxies using the SOCKS protocol.\nThis is an optional feature that requires an additional third-party library be installed before use.\n\nYou can install SOCKS support using `pip`:\n\n```shell\n$ pip install httpx[socks]\n```\n\nYou can now configure a client to make requests via a proxy using the SOCKS protocol:\n\n```python\nhttpx.Client(proxy='socks5://user:pass@host:port')\n```"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+        "quote": "* **Forwarding**: the proxy makes the request for you, and sends back the response it obtained from the server.\n* **Tunnelling**: the proxy establishes a TCP connection to the server on your behalf, and the client reuses this connection to send the request and receive the response. This is known as an [HTTP Tunnel](https://en.wikipedia.org/wiki/HTTP_Tunnel). This mechanism is how you can access websites that use HTTPS from an HTTP proxy (the client \"upgrades\" the connection to HTTPS by performing the TLS handshake with the server over the TCP connection provided by the proxy)."
+      }
+    ],
+    "limitations": [
+      "历史运行采用 fast 模式的 hybrid 检索，本次补充检索使用 dense_cosine_exact，两者的排序机制不同；因此 L8-L37 在历史检索中未进入 top-5 的具体原因（排序、过滤还是索引）无法确认。",
+      "补充检索只调用了一次，top_k=5，覆盖范围有限；无法据此断言知识库中不存在其他相关内容。",
+      "历史与补充检索的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc196…ed169）一致，说明 L8-L37 在历史运行时已存在于同一版本语料中；但它并未被历史检索取回，所以只能作为补充证据，不能视为历史运行的输入证据。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": false,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": false
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

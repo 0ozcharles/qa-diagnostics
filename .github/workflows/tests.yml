@@ -1,0 +1,15 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # 单元测试不需要模型和 API Key；--no-project 跳过 pyproject 里只供 DeerFlow 扩展使用的依赖
+      - name: Unit tests
+        run: uv run --no-project --python 3.12 --with-requirements requirements-test.txt pytest -q tests

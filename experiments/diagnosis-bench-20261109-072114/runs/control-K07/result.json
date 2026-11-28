@@ -1,0 +1,75 @@
+{
+  "key": "control-K07",
+  "elapsed_seconds": 11.763,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 86540,
+      "output": 1186,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "3633679a-08cb-4273-b0eb-8fe76bf06016",
+    "primary_issue": "no_issue",
+    "summary": "历史检索的 top1 命中 quickstart.md L336-L383（Streaming Responses），其中明确写到 iter_raw 访问原始字节时不做 HTTP 内容解码，gzip 等内容编码不会被自动解码；该片段以 S1 完整进入模型输入，回答据此给出“不会”并引用逐字连续原文，citation_check 通过。补充检索的 snapshot_id 与 chunks_sha256 与历史一致，前三条排序相同，未发现缺陷。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答只引用了 S1，未引用 S2（Binary Response Content，说明 gzip 和 deflate 会自动解码）；不过“r.content 自动解码”与“iter_raw 不解码”并不冲突，因为两者回答的是不同接口，所以不影响结论。",
+      "补充检索的排序与历史略有差异：L266-L324（Multipart）和 L114-L123（JSON）占据了第 4、5 位，历史运行中的 L305-L335 与 async.md L67-L106 未进入本次前 5 名；原因是历史采用 hybrid（dense+bm25）而本次采用 dense_cosine_exact，但这不构成缺陷。",
+      "回答没有解释 iter_raw 与 aiter_raw 的关系；async.md L67-L106 明确说明 aiter_raw 同样“without applying content decoding”，这一补充说明不是错误，只是可以补充的细节。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "不会。iter_raw 用于在不应用任何 HTTP 内容解码的情况下访问响应的原始字节，服务器端施加的 gzip、deflate、brotli、zstd 等内容编码不会被自动解码 [E1]。与之相对，非流式访问 response.content 时，gzip 和 deflate 的响应编码会被自动解码 [E2]；异步接口 aiter_raw 同样是“without applying content decoding” [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+        "quote": "In some cases you might want to access the raw bytes on the response without applying any HTTP content decoding. In this case any content encoding that the web server has applied such as `gzip`, `deflate`, `brotli`, or `zstd` will\nnot be automatically decoded."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+        "quote": "Any `gzip` and `deflate` HTTP response encodings will automatically\nbe decoded for you."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+        "quote": "* `Response.aiter_raw()` - For streaming the raw response bytes, without applying content decoding."
+      }
+    ],
+    "limitations": [
+      "历史运行采用 hybrid 检索方式（dense_rank 与 bm25_rank 均有值），本次补充检索采用 dense_cosine_exact（bm25_rank 全为 null）；两者虽然 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）和 chunks_sha256 相同，但排序并不完全一致。",
+      "补充检索第 4、5 位的 L266-L324 与 L114-L123 属于补充检索新增的片段，不作为历史运行的证据使用；历史运行中的 L305-L335、async.md L67-L106 本次没有进入前 5 名。",
+      "文档没有说明 iter_raw 能否在手动解码后配合 iter_bytes 使用；除此之外，关于 iter_raw 是否解码，现有证据已经充分。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": null,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

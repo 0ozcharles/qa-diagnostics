@@ -1,0 +1,72 @@
+{
+  "key": "context_loss-S16",
+  "elapsed_seconds": 8.132,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 50334,
+      "output": 879,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "81abef0a-b078-4e15-acbd-5d0adec478a9",
+    "primary_issue": "context_loss",
+    "summary": "原问题问 HTTPX 支持哪些异步运行环境以及如何选择。历史混合检索的 rank 1 就是直接回答的片段（async.md L131-L137：支持 asyncio 或 trio，自动检测后端），但实际模型输入的 sources 只有 S1（async.md L1-L12）和 S2/S3/S4（超时、环境变量、代理，均无关），漏掉了该 rank 1 片段，因此回答误称资料未说明。补充 dense_cosine_exact 检索在同一 snapshot_id 与 chunks_sha256 下仍以 rank 1 返回该片段，可确认语料中存在（也是历史已取得的）答案证据。",
+    "original_abstention": "unreasonable",
+    "other_findings": [
+      "历史检索另有 async.md L1-L12（S1）进入输入并被引用，其内容只说明异步客户端可选，并未涉及异步后端，回答对它的引用本身没有错误，只是以它代替了真正回答问题的 chunk。",
+      "历史 top-5 中 timeouts.md L41-L71、environment_variables.md L1-L10、proxies.md L1-L7 三个片段与问题无关，属于检索噪声，回答未使用它们并不构成缺陷。",
+      "历史混合检索与本次 dense_cosine_exact 的 top-5 集合完全相同，但历史模型的输入只有 4 个 source，说明过滤或截断发生在“检索结果→模型输入”这一步，具体机制无法从现有记录确认。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "HTTPX 支持 `asyncio` 和 `trio` 两种异步运行环境，它会自动检测在这两者中应使用哪一个，作为套接字操作和并发原语的后端 [E1]。此外，HTTPX 默认提供同步 API，也允许在需要时使用异步客户端 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+        "quote": "## Supported async environments\n\nHTTPX supports either `asyncio` or `trio` as an async environment.\n\nIt will auto-detect which of those two to use as the backend\nfor socket operations and concurrency primitives."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12",
+        "quote": "HTTPX offers a standard synchronous API by default, but also gives you\nthe option of an async client if you need it."
+      }
+    ],
+    "limitations": [
+      "历史运行是 hybrid fast 模式，本次补充是 dense_cosine_exact（candidate_depth=20、reranker=null）；两次结果集合恰好相同，但补充检索不能代替历史运行时的证据，也不覆盖排名更靠后的候选。",
+      "回答只说明“自动检测”这一文档原文过程，文档没有进一步说明检测所依据的具体机制或配置开关，本诊断也未作推断。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

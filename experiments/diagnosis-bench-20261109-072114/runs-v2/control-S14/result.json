@@ -1,0 +1,79 @@
+{
+  "key": "control-S14",
+  "elapsed_seconds": 7.749,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 50772,
+      "output": 976,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4e026b27-54ab-487a-a4e2-b2a710e482cd",
+    "primary_issue": "no_issue",
+    "summary": "历史 hybrid（fast，top_k=5）检索的 rank 1 就是 async.md『Opening and closing clients』片段，该片段明确给出“Alternatively, use `await client.aclose()` if you want to close a client explicitly”以及对应代码示例；五个片段全部进入模型输入，S1 原文与检索原文逐字一致。回答的两条要点（用 aclose() 显式关闭、client = httpx.AsyncClient() 后 await client.aclose()）与两条 citation quote 均为 S1 中的连续原文，citation_check 通过，未发现检索缺失、上下文丢失或冲突。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答省略了 S1 中关于连接池的 warning（不要在 hot loop 中反复创建 client，建议使用单一作用域 client 或全局 client），属于可补充但非必要的背景信息，不构成无来源断言。",
+      "S3 给出的是同步 Client 的 .close() 用法，回答未误用为 AsyncClient 的关闭方式，选择正确。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "不使用 async with 时，可以显式关闭 AsyncClient，调用 `await client.aclose()` [E1]。文档示例写法是先创建 `client = httpx.AsyncClient()`，使用完毕后执行 `await client.aclose()` [E1]。另外文档提醒：为了最大化连接池收益，不要重复实例化多个 client（例如在“hot loop”里使用 async with），应使用单一作用域 client 或单一全局 client [E1]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+        "quote": "Alternatively, use `await client.aclose()` if you want to close a client explicitly:\n\n```python\nclient = httpx.AsyncClient()\n...\nawait client.aclose()\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L32-L50",
+        "quote": "Alternatively, you can explicitly close the connection pool without block-usage using `.close()`:"
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+        "quote": "* `Response.aclose()` - For closing the response. You don't usually need this, since `.stream` block closes the response automatically on exit."
+      }
+    ],
+    "limitations": [
+      "历史检索为 hybrid（fast 模式，top_k=5），本次补充检索为 dense_cosine_exact（candidate_depth=20、reranker=null），两者检索方式不同；补充结果 rank 1 与历史 rank 1 相同，snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256 一致，但排序差异原因未经核实。",
+      "补充检索仅调用一次，top_k=5，覆盖范围有限，不能据此推断知识库其他部分缺少相关内容。",
+      "回答中的“显式关闭”结论完全来自文档原文；至于未关闭 client 会导致何种具体资源泄漏（除 S5 提到的连接泄漏外）的机制解释，文档片段未逐字说明，属推断性补充。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": null,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

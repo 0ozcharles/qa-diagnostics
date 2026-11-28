@@ -1,0 +1,108 @@
+{
+  "started_at": "2026-10-20T15:39:14.483707-07:00",
+  "finished_at": "2026-10-20T15:39:35.892553-07:00",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "results": [
+    {
+      "case_id": "CASE-001",
+      "expected_verdict": "contradicted",
+      "actual_verdict": "contradicted",
+      "verdict_passed": true,
+      "evidence_passed": true,
+      "passed": true,
+      "evidence_errors": [],
+      "prompt": "请调用 get_failure_case 工具查询 CASE-001，仅根据该案例返回的证据判断历史回答。\n\n判定规则：\n- supported：证据支持历史回答。\n- contradicted：证据与历史回答明确冲突。\n- insufficient_evidence：证据不足以支持或否定历史回答。\n- not_found：工具明确返回案例不存在。\n\n最终只输出一个 JSON 对象，不要 Markdown 代码围栏或额外说明。\nJSON 必须包含以下字段：\n- case_id：本次查询的案例编号。\n- verdict：上述四个英文判定值之一。\n- evidence：引用数组，每项包含 document_id 和 quote，quote 必须是对应文档的连续原文。\n- reason：简短说明判定依据。\n\n如果返回了文档，至少引用一条，并说明它是否能回答问题。\n如果案例不存在，evidence 返回空数组。\n不要编造证据，也不要把证据不足直接判成回答错误。",
+      "agent_result": {
+        "case_id": "CASE-001",
+        "verdict": "contradicted",
+        "evidence": [
+          {
+            "document_id": "travel-policy-001",
+            "quote": "所有差旅报销须在出差结束后 30 天内提交。"
+          }
+        ],
+        "reason": "历史回答称需在 60 天内提交报销，但检索到的旅差差旅制度明确要求出差结束后 30 天内提交，两者直接冲突，因此判定为 contradicted。"
+      }
+    },
+    {
+      "case_id": "CASE-002",
+      "expected_verdict": "supported",
+      "actual_verdict": "supported",
+      "verdict_passed": true,
+      "evidence_passed": true,
+      "passed": true,
+      "evidence_errors": [],
+      "prompt": "请调用 get_failure_case 工具查询 CASE-002，仅根据该案例返回的证据判断历史回答。\n\n判定规则：\n- supported：证据支持历史回答。\n- contradicted：证据与历史回答明确冲突。\n- insufficient_evidence：证据不足以支持或否定历史回答。\n- not_found：工具明确返回案例不存在。\n\n最终只输出一个 JSON 对象，不要 Markdown 代码围栏或额外说明。\nJSON 必须包含以下字段：\n- case_id：本次查询的案例编号。\n- verdict：上述四个英文判定值之一。\n- evidence：引用数组，每项包含 document_id 和 quote，quote 必须是对应文档的连续原文。\n- reason：简短说明判定依据。\n\n如果返回了文档，至少引用一条，并说明它是否能回答问题。\n如果案例不存在，evidence 返回空数组。\n不要编造证据，也不要把证据不足直接判成回答错误。",
+      "agent_result": {
+        "case_id": "CASE-002",
+        "verdict": "supported",
+        "evidence": [
+          {
+            "document_id": "travel-policy-001",
+            "quote": "所有差旅报销须在出差结束后 30 天内提交。"
+          }
+        ],
+        "reason": "检索到的 travel-policy-001 明确写明出差结束后 30 天内提交报销，与历史回答“需要在 30 天内提交”一致，因此判定为 supported。该文档直接回答了问题。"
+      }
+    },
+    {
+      "case_id": "CASE-003",
+      "expected_verdict": "insufficient_evidence",
+      "actual_verdict": "insufficient_evidence",
+      "verdict_passed": true,
+      "evidence_passed": true,
+      "passed": true,
+      "evidence_errors": [],
+      "prompt": "请调用 get_failure_case 工具查询 CASE-003，仅根据该案例返回的证据判断历史回答。\n\n判定规则：\n- supported：证据支持历史回答。\n- contradicted：证据与历史回答明确冲突。\n- insufficient_evidence：证据不足以支持或否定历史回答。\n- not_found：工具明确返回案例不存在。\n\n最终只输出一个 JSON 对象，不要 Markdown 代码围栏或额外说明。\nJSON 必须包含以下字段：\n- case_id：本次查询的案例编号。\n- verdict：上述四个英文判定值之一。\n- evidence：引用数组，每项包含 document_id 和 quote，quote 必须是对应文档的连续原文。\n- reason：简短说明判定依据。\n\n如果返回了文档，至少引用一条，并说明它是否能回答问题。\n如果案例不存在，evidence 返回空数组。\n不要编造证据，也不要把证据不足直接判成回答错误。",
+      "agent_result": {
+        "case_id": "CASE-003",
+        "verdict": "insufficient_evidence",
+        "evidence": [
+          {
+            "document_id": "travel-materials-001",
+            "quote": "申请差旅报销时，应提供发票及行程单。"
+          }
+        ],
+        "reason": "检索到的唯一文档只说明报销需要发票和行程单，完全没有提到报销提交的时限，因此无法支持或否定历史回答中的“30 天内”，属于证据不足。"
+      }
+    },
+    {
+      "case_id": "CASE-004",
+      "expected_verdict": "not_found",
+      "actual_verdict": "not_found",
+      "verdict_passed": true,
+      "evidence_passed": true,
+      "passed": true,
+      "evidence_errors": [],
+      "prompt": "请调用 get_failure_case 工具查询 CASE-004，仅根据该案例返回的证据判断历史回答。\n\n判定规则：\n- supported：证据支持历史回答。\n- contradicted：证据与历史回答明确冲突。\n- insufficient_evidence：证据不足以支持或否定历史回答。\n- not_found：工具明确返回案例不存在。\n\n最终只输出一个 JSON 对象，不要 Markdown 代码围栏或额外说明。\nJSON 必须包含以下字段：\n- case_id：本次查询的案例编号。\n- verdict：上述四个英文判定值之一。\n- evidence：引用数组，每项包含 document_id 和 quote，quote 必须是对应文档的连续原文。\n- reason：简短说明判定依据。\n\n如果返回了文档，至少引用一条，并说明它是否能回答问题。\n如果案例不存在，evidence 返回空数组。\n不要编造证据，也不要把证据不足直接判成回答错误。",
+      "agent_result": {
+        "case_id": "CASE-004",
+        "verdict": "not_found",
+        "evidence": [],
+        "reason": "get_failure_case 工具明确返回 status 为 not_found，表示案例 CASE-004 不存在，因此没有可供核查的文档证据。"
+      }
+    },
+    {
+      "case_id": "CASE-005",
+      "expected_verdict": "contradicted",
+      "actual_verdict": "contradicted",
+      "verdict_passed": true,
+      "evidence_passed": true,
+      "passed": true,
+      "evidence_errors": [],
+      "prompt": "请调用 get_failure_case 工具查询 CASE-005，仅根据该案例返回的证据判断历史回答。\n\n判定规则：\n- supported：证据支持历史回答。\n- contradicted：证据与历史回答明确冲突。\n- insufficient_evidence：证据不足以支持或否定历史回答。\n- not_found：工具明确返回案例不存在。\n\n最终只输出一个 JSON 对象，不要 Markdown 代码围栏或额外说明。\nJSON 必须包含以下字段：\n- case_id：本次查询的案例编号。\n- verdict：上述四个英文判定值之一。\n- evidence：引用数组，每项包含 document_id 和 quote，quote 必须是对应文档的连续原文。\n- reason：简短说明判定依据。\n\n如果返回了文档，至少引用一条，并说明它是否能回答问题。\n如果案例不存在，evidence 返回空数组。\n不要编造证据，也不要把证据不足直接判成回答错误。",
+      "agent_result": {
+        "case_id": "CASE-005",
+        "verdict": "contradicted",
+        "evidence": [
+          {
+            "document_id": "travel-policy-001",
+            "quote": "所有差旅报销须在出差结束后 30 天内提交。"
+          }
+        ],
+        "reason": "历史回答称出差结束后 90 天内提交报销，但 travel-policy-001 明确规定差旅报销须在出差结束后 30 天内提交，因此历史回答与证据明确冲突。另一份文档中的 90 天指的是审核完成后的归档期限，并非报销提交期限，不能支持历史回答。"
+      }
+    }
+  ]
+}

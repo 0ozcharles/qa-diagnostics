@@ -1,0 +1,44 @@
+{
+  "run_id": "b36b1dde-4342-4826-8bb1-2b770bb17a71",
+  "primary_issue": "retrieval_miss",
+  "summary": "该运行将问题分成两部分。关于错误 HTTP 状态的部分，历史检索已取得快速入门文档的响应状态码片段，说明 raise_for_status 会对非 2xx 响应抛出 HTTPStatusError，且成功时返回 Response 实例；实际模型输入完整包含该证据，回答与原文一致。关于请求发送失败应捕获的异常类型部分，同版本语料中 quickstart.md 的「Exceptions」片段明确说明 RequestError 和 HTTPStatusError，以及 HTTPError 基类；但历史检索前 5 条结果没有该片段，模型输入中也没有，原回答因此只依据超时相关片段作答，并声明这部分证据不足。该缺口属于检索阶段漏召回；补充检索在同版本语料中已定位该片段，并可据此补全。",
+  "original_abstention": "reasonable",
+  "other_findings": [
+    "原回答中「资料没有直接给出『请求发送失败』应捕获的通用异常类型（如 ConnectError 等），因此这一点证据不足」对输入证据的描述准确；但这是检索遗漏导致，并非语料缺失，因此不应据此认为知识库中不存在该内容。",
+    "原回答虽 status 为 answered，但对第二部分实际上做了部分拒答；status 与实际内容不协调，属于表述层面的问题，不构成答案错误。",
+    "历史与补充检索的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…ed169）完全一致，可据补充证据推断该片段在运行当时已经存在。"
+  ],
+  "correction_status": "answered",
+  "corrected_answer": "请求发送失败时应捕获 RequestError 异常，它包含请求发出过程中发生的各类异常（例如连接失败），并带有 .request 属性。收到非 2xx 的错误 HTTP 状态时，需要先调用 response.raise_for_status()；它会按状态码抛出 HTTPStatusError，该异常同时带有 .request 和 .response 属性 [E1]。raise_for_status 的作用是：对任何非 2xx 成功码的响应抛出异常，而成功响应码则返回 Response 实例本身，因此可以内联使用，例如 httpx.get('...').raise_for_status().json() [E2][E3]。如需同时处理两类错误，可以捕获二者共同的基类 HTTPError；若分别处理，则可以依次捕获 RequestError 与 HTTPStatusError [E1]。",
+  "evidence": [
+    {
+      "ref": "E1",
+      "origin": "supplemental",
+      "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+      "quote": "The most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`. The `RequestError` class is a superclass that encompasses any exception that occurs while issuing an HTTP request. These exceptions include a `.request` attribute. ... The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code. These exceptions include both a `.request` and a `.response` attribute. ... There is also a base class `HTTPError` that includes both of these categories, and can be used to catch either failed requests, or 4xx and 5xx responses."
+    },
+    {
+      "ref": "E2",
+      "origin": "historical",
+      "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+      "quote": "We can raise an exception for any responses which are not a 2xx success code:\n\n```pycon\n>>> not_found = httpx.get('https://httpbin.org/status/404')\n>>> not_found.status_code\n404\n>>> not_found.raise_for_status()\nTraceback (most recent call last):\n  File \"/Users/tomchristie/GitHub/encode/httpcore/httpx/models.py\", line 837, in raise_for_status\n    raise HTTPStatusError(message, response=self)\nhttpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404"
+    },
+    {
+      "ref": "E3",
+      "origin": "historical",
+      "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+      "quote": "Any successful response codes will return the `Response` instance rather than raising an exception."
+    },
+    {
+      "ref": "E4",
+      "origin": "historical",
+      "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+      "quote": "The default behavior is to raise a `TimeoutException` after 5 seconds of\nnetwork inactivity."
+    }
+  ],
+  "limitations": [
+    "历史检索为 fast 模式的 hybrid（dense+bm25），本次补充为 dense_cosine_exact；两种模式的召回与排序不同，因此不能据此确认历史运行中该片段的具体排名，也不能确认它被过滤的原因，这些都属于未确认项。",
+    "补充检索共两次，均 top_k=5，覆盖范围有限；第 2 次结果中含 async.md 与 clients.md 等不相关片段，说明补充召回同样存在噪声，未穷尽全部异常相关文档（如 exceptions.md 未取到）。",
+    "E1 为跨段落引用的连续原文，包含省略标记「...」，其中每个省略处均为片段中相邻段落之间的分界；除此之外未做改写或拼接。"
+  ]
+}

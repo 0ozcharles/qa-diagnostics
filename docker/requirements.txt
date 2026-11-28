@@ -1,0 +1,57 @@
+# 由 rag_api.py.lock 导出，去掉 torch 与 GPU 依赖（torch 在 Dockerfile 里单独装 CPU 版）。重新生成：
+#   uv export --script rag_api.py --locked --format requirements-txt --no-hashes --no-header --no-annotate \
+#     | grep -vE '^(torch|triton|nvidia-|cuda-)' >> docker/requirements.txt
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+certifi==2026.10.19
+click==8.5.0
+cloudpickle==3.1.2
+colorama==0.4.6 ; sys_platform == 'win32'
+fastapi==0.157.0
+filelock==4.2.4
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.7.0 ; platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'
+httpcore==1.0.9
+httpcore2==2.16.0 ; sys_platform != 'emscripten'
+httpx==0.28.1
+httpx2==2.16.0
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten'
+huggingface-hub==2.2.0
+idna==3.20
+jieba==0.42.1
+jinja2==3.1.6
+joblib==1.6.0
+markdown-it-py==4.2.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mpmath==1.3.0
+narwhals==2.27.1
+networkx==3.7
+numpy==2.5.4
+opentelemetry-api==1.45.1
+packaging==26.3
+pydantic==2.14.1
+pydantic-core==2.50.1
+pygments==2.21.0
+pyyaml==6.0.3
+regex==2026.9.29
+rich==15.0.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+sentence-transformers==6.2.0
+setuptools==84.2.1
+shellingham==1.5.4
+starlette==1.9.0
+sympy==1.14.0
+threadpoolctl==3.7.0
+tokenizers==0.23.3
+tqdm==4.70.1
+transformers==5.20.2
+truststore==0.10.5 ; sys_platform != 'emscripten'
+typer==0.27.3
+typing-extensions==4.16.0
+typing-inspection==0.4.4
+uvicorn==0.54.0

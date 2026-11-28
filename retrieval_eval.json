@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "snapshot_id": "httpx-0.28.1-a85542731e95-sections-v1",
+  "chunks_sha256": "950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169",
+  "cases": [
+    {
+      "case_id": "D01",
+      "split": "dev",
+      "question": "我不想让 HTTPX 使用系统环境变量中配置的代理。请给出配置参数，以及客户端和单次请求的写法。",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10"]
+      ]
+    },
+    {
+      "case_id": "D02",
+      "split": "dev",
+      "question": "我要连续请求同一个网站很多次。一直用 httpx.get 和复用一个 Client，在连接复用和性能方面有什么区别？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31"]
+      ]
+    },
+    {
+      "case_id": "D03",
+      "split": "dev",
+      "question": "建立连接可以等 60 秒，但读取、写入和等待连接池都只允许等 10 秒，HTTPX 应该怎么配置？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"]
+      ]
+    },
+    {
+      "case_id": "D04",
+      "split": "dev",
+      "question": "HTTPX 怎样把连接总数限制为 10，最多保留 5 个空闲连接？空闲连接默认多久过期？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"]
+      ]
+    },
+    {
+      "case_id": "D05",
+      "split": "dev",
+      "question": "使用 AsyncClient.send(..., stream=True) 手动转发响应时，怎样避免连接泄漏？另外，并发请求等待连接池中的连接时，由哪种超时控制等待时间？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"],
+        ["httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"]
+      ]
+    },
+    {
+      "case_id": "D06",
+      "split": "dev",
+      "question": "Client 配置了一组 headers 和 params，单次请求又传入其他 headers 和 params，它们会合并吗？如果两处都设置 auth，又以哪个为准？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"]
+      ]
+    },
+    {
+      "case_id": "D07",
+      "split": "dev",
+      "question": "HTTPX 请求返回了 301，却没有继续访问新地址。怎样开启自动跳转，并查看中间经过了哪些重定向响应？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"]
+      ]
+    },
+    {
+      "case_id": "D08",
+      "split": "dev",
+      "question": "HTTPX 要通过 SOCKS5 代理发请求，需要额外安装什么？客户端的代理地址怎么写？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83"]
+      ]
+    },
+    {
+      "case_id": "T01",
+      "split": "test",
+      "question": "用 HTTPX 上传文件时，怎样指定上传后的文件名和内容类型，同时附带普通表单字段？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223"]
+      ]
+    },
+    {
+      "case_id": "T02",
+      "split": "test",
+      "question": "用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"]
+      ]
+    },
+    {
+      "case_id": "T03",
+      "split": "test",
+      "question": "我要提交一个包含布尔值和列表的嵌套数据结构，希望服务端收到 JSON，httpx.post 应该使用哪个参数？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247"]
+      ]
+    },
+    {
+      "case_id": "T04",
+      "split": "test",
+      "question": "HTTPX 中请求发送失败和收到错误 HTTP 状态，分别应该捕获什么异常？raise_for_status 在这里起什么作用？",
+      "evidence_groups": [
+        ["httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"]
+      ]
+    }
+  ]
+}

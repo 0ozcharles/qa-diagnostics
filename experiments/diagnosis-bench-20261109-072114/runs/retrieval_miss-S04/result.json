@@ -1,0 +1,68 @@
+{
+  "key": "retrieval_miss-S04",
+  "elapsed_seconds": 13.569,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 80609,
+      "output": 1199,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "51b37f71-7f27-48e8-bc73-9f0f0a9a582d",
+    "primary_issue": "retrieval_miss",
+    "summary": "问题问 HTTPX 自动解压哪些压缩格式、brotli/zstd 需装什么。历史 fast/hybrid top-5 命中 Streaming Responses、Response Content（讲文本编码）、环境变量、代理、async 环境等无关片段，唯一相关的只有 S1 提到 iter_raw() 不做内容解码的否定性说明；真正答案所在的 quickstart.md「Binary Response Content」块（L92-L113）未进入历史检索。模型据 S1 部分作答并声明其余未说明，拒答方向合理，但属检索召回缺口。补充检索在同一 snapshot 下把 L92-L113 排到第 1 位，证明证据存在。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答用「提供的资料中没有说明」的表述，是对本次输入范围的准确描述；但它未意识到 S1 中 gzip/deflate/brotli/zstd 的列举只是 iter_raw() 情形下的否定性说明，不能反推默认支持范围，这部分表述保持了克制，未构成 unsupported_claim。",
+      "回答了「未涉及额外安装依赖」这一否定结论：就历史输入而言成立，但该结论与同版本语料中实际存在的安装说明相反，属于输入不足下的合理推断而非明确错误，最终由检索缺口主导。",
+      "历史 bm25_rank 在 rank2 至 rank5 均为 null（bm25_score 为 0.0），说明这几条仅由向量通道召回；rank1 的 bm25_rank 为 2。是否需要修复混合排序或分块策略，本次检查无法确认。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "HTTPX 会自动解码 gzip 和 deflate 两类响应编码；如果安装了 brotlipy，则还支持 brotli 响应编码；如果安装了 zstandard，则还支持 zstd 响应编码 [E1]。需要注意，在使用 iter_raw() 读取原始字节、不做 HTTP 内容解码时，服务器设置的 gzip、deflate、brotli、zstd 等内容编码都不会被自动解码 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+        "quote": "Any `gzip` and `deflate` HTTP response encodings will automatically\nbe decoded for you. If `brotlipy` is installed, then the `brotli` response\nencoding will be supported. If `zstandard` is installed, then `zstd`\nresponse encodings will also be supported."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+        "quote": "In some cases you might want to access the raw bytes on the response without applying any HTTP content decoding. In this case any content encoding that the web server has applied such as `gzip`, `deflate`, `brotli`, or `zstd` will\nnot be automatically decoded."
+      }
+    ],
+    "limitations": [
+      "历史运行使用 fast/hybrid（dense+bm25），补充检索使用 dense_cosine_exact 单通道；两次的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…ed169）一致，因此可以确认证据在同版本语料中存在，但 E1 是补充证据，不能视为历史运行实际取得的输入。",
+      "补充检索只调用了一次、top_k=5，覆盖有限，未穷举语料中其他与压缩/依赖安装相关的片段（如安装章节）。",
+      "L92-L113 未进历史 top-5 的原因是排序、分块还是其他机制，本次检查无法确认，以上未作断言。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

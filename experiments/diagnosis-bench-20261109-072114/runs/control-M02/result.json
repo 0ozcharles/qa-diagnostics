@@ -1,0 +1,73 @@
+{
+  "key": "control-M02",
+  "elapsed_seconds": 11.571,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 87947,
+      "output": 1216,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "f18b6636-c7ff-4b30-9a59-1c260e1a988c",
+    "primary_issue": "no_issue",
+    "summary": "原问题问三件事：Basic 是否加密、Digest 是否加密、Digest 为什么多一次往返。历史检索 hybrid 排名前 3 的片段（L29-L42、L469-L491、L17-L28）覆盖全部三个要点，并全部进入实际模型输入（S1/S3/S2），与问题所指版本（snapshot httpx-0.28.1-a85542731e95-sections-v1，chunks_sha256 950b6fc1…）一致。回答逐条复述这些要点，两条引用均为连续原文，citation_check 通过，未发现冲突或无据断言。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答中“它只是把用户名和密码做简单编码后放入请求的 Authorization 头”一句是对 S3“simple encoding”的中文概括，属于措辞层面的轻微延伸，不构成事实错误。",
+      "Digest“多一次往返”的机制描述与 S1 原文“in order to negotiate the authentication”和示例中的 401 history 一致，但回答未复述示例细节，可在修正答案中补上，以提高可读性。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "Basic 认证是不加密的认证方案：它把用户名和密码做简单编码后放入请求的 Authorization 头，因此通常只应在 https 上使用（文档说明这一限制并非强制）[E2]。Digest 认证是挑战-应答（challenge-response）方案，与 Basic 不同，它提供加密，可用于未加密的 http 连接 [E1]。Digest 需要额外一次往返来完成认证协商，因此比 Basic 多一次往返 [E1]；示例中最终请求返回 200 OK，而 response.history 中保留了协商阶段出现的 401 UNAUTHORIZED 响应，这正是多出的那次往返 [E1]。两者在用法上的区别是：Basic 可直接传二元组（或 BasicAuth 实例），Digest 需要实例化 DigestAuth 对象 [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+        "quote": "HTTP digest authentication is a challenge-response authentication scheme. Unlike basic authentication it provides encryption, and can be used over unencrypted `http` connections. It requires an additional round-trip in order to negotiate the authentication."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+        "quote": "HTTP basic authentication is an unencrypted authentication scheme that uses a simple encoding of the username and password in the request `Authorization` header. Since it is unencrypted it should typically only be used over `https`, although this is not strictly enforced."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+        "quote": "To provide Basic authentication credentials, pass a 2-tuple of\nplaintext `str` or `bytes` objects as the `auth` argument to the request\nfunctions:"
+      }
+    ],
+    "limitations": [
+      "历史运行使用 hybrid（dense+bm25）检索；本次补充检索为 dense_cosine_exact，两者 retrieved_mode 不同，但 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…）完全一致，前 3 名 chunk 与历史相同，因此不影响结论。",
+      "补充检索新增返回了 quickstart.md L415-L447（Redirection and History）与 authentication.md L1-L16，前者与认证加密无关，后者只讲 auth 的传入方式，未被用作本次结论证据。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": null,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

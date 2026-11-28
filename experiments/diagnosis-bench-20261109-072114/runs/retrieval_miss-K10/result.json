@@ -1,0 +1,20 @@
+{
+  "key": "retrieval_miss-K10",
+  "elapsed_seconds": 13.567,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 2,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 4,
+    "tokens": {
+      "input": 109555,
+      "output": 1184,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "schema_error",
+  "error": "ValidationError: 1 validation error for Diagnosis\n_note\n  Extra inputs are not permitted [type=extra_forbidden, input_value='历史与补充检索的...ed169，版本一致。', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+}

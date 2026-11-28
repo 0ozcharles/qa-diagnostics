@@ -1,0 +1,75 @@
+{
+  "key": "context_loss-K04",
+  "elapsed_seconds": 12.646,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 82288,
+      "output": 1300,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "0cf0ead1-9b0b-49d7-934b-7cbf9bff7de7",
+    "primary_issue": "context_loss",
+    "summary": "问题是 num_bytes_downloaded 属性的用途。历史 hybrid 检索（fast 模式，快照 httpx-0.28.1-a85542731e95-sections-v1，chunks_sha256 950b6fc1…ed169）的 rank 1 正是 clients.md 的「Monitoring download progress」片段（dense 0.6400、bm25 rank 1），该片段逐字说明了该属性用于监测下载进度；但实际注入模型的是 S1=clients.md L234-L265（上传进度）、S2=quickstart.md L336-L383、S3=quickstart.md L92-L113、S4=authentication.md L29-L42 四段，rank 1 的答案片段被替换为 rank 2 的同文件相邻片段。四段输入都不含该属性，模型因此返回 insufficient_evidence。这属于历史检索已取得证据、实际输入却遗漏了它的 context_loss；拒留在给定输入下是合理的。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "回答称“提供的资料中没有提到 num_bytes_downloaded 属性”，这与实际注入的 S1-S4 一致，属于对输入范围的正确描述，没有越界改写成“整个知识库没有”。",
+      "rank 1 片段被替换成同文档紧邻的 L234-L265（上传进度）而 rank 2-rank 5 依序保留，这种输入损失看起来有截断或重排的迹象，但缺少流水线日志，无法确认具体发生在哪个阶段。",
+      "本次补充检索为 dense_cosine_exact 单路，历史为 hybrid dense+bm25 fast 模式；两者 top-5 的 chunk_id 完全一致（rank 1 都是 L179-L233），但补充结果不代表历史运行时的证据，仅用于确认该片段在同一快照内仍可检索到。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "`response.num_bytes_downloaded` 用于监测大响应的下载进度：在流式下载时读取该属性，就能得到已下载的字节数，可以用来驱动进度条（例如 tqdm 或 rich 的例子中，用两次读取的差值更新进度）[E1]。文档还说明，这个接口是正确判断下载进度所必需的，因为在使用 HTTP 响应压缩时，`response.content` 或 `response.iter_content()` 返回的总字节数并不总等于响应的原始内容长度 [E1]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+        "quote": "If you need to monitor download progress of large responses, you can use response streaming and inspect the `response.num_bytes_downloaded` property.\n\nThis interface is required for properly determining download progress, because the total number of bytes returned by `response.content` or `response.iter_content()` will not always correspond with the raw content length of the response if HTTP response compression is being used."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+        "quote": "If you need to monitor upload progress of large responses, you can use request content generator streaming."
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+        "quote": "If you're using streaming responses in any of these ways then the `response.content` and `response.text` attributes will not be available, and will raise errors if accessed."
+      }
+    ],
+    "limitations": [
+      "历史检索结果与本次补充检索结果都属于同一份快照（snapshot_id 与 chunks_sha256 一致），但历史运行是 hybrid fast 模式，而补充检索只采用了 dense_cosine_exact 这一种检索方式，两路具体如何排序以及补充结果覆盖的范围都受 top_k=5 截断限制。",
+      "rank 1 片段为何被排除在模型输入之外（截断、上下文组装、过滤或重排）没有日志佐证，具体环节未确认。",
+      "证据 E3 来自补充检索，仅用于说明流式响应下 content 与 text 不可用的上下文，不构成历史运行的输入证据。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

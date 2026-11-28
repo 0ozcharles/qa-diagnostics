@@ -1,0 +1,2283 @@
+﻿sample_id,question,gold_evidence,system_answer,human_verdict(correct/partially_correct/incorrect),note
+H001,响应没有声明编码时 HTTPX 怎么处理？我能手动指定解码用的编码吗？,"## Response Content
+
+HTTPX will automatically handle decoding the response content into Unicode text.
+
+```pycon
+>>> r = httpx.get('https://www.example.org/')
+>>> r.text
+'<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
+```
+
+You can inspect what encoding will be used to decode the response.
+
+```pycon
+>>> r.encoding
+'UTF-8'
+```
+
+In some cases the response may not contain an explicit encoding, in which case HTTPX
+will attempt to automatically determine an encoding to use.
+
+```pycon
+>>> r.encoding
+None
+>>> r.text
+'<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
+```
+
+If you need to override the standard behaviour and explicitly set the encoding to
+use, then you can do that too.
+
+```pycon
+>>> r.encoding = 'ISO-8859-1'
+```
+
+",当响应没有声明编码时，HTTPX 会尝试自动确定要使用的编码，此时 r.encoding 为 None，但 r.text 仍能正常解码出文本 [S1]。你也可以手动指定解码所用的编码，例如 r.encoding = 'ISO-8859-1' [S1]。,,
+H002,我从 requests 迁移过来，requests.Session 在 HTTPX 中对应什么？,"!!! hint
+    If you are coming from Requests, `httpx.Client()` is what you can use instead of `requests.Session()`.
+
+",从 Requests 迁移时，`requests.Session()` 在 HTTPX 中对应 `httpx.Client()` [S1]。,,
+H003,HTTPX 要通过 SOCKS5 代理发请求，需要额外安装什么？客户端的代理地址怎么写？,"## SOCKS
+
+In addition to HTTP proxies, `httpcore` also supports proxies using the SOCKS protocol.
+This is an optional feature that requires an additional third-party library be installed before use.
+
+You can install SOCKS support using `pip`:
+
+```shell
+$ pip install httpx[socks]
+```
+
+You can now configure a client to make requests via a proxy using the SOCKS protocol:
+
+```python
+httpx.Client(proxy='socks5://user:pass@host:port')
+```
+",要通过 SOCKS5 代理发送请求，需要额外安装第三方库，可以使用 `pip install httpx[socks]` 来安装 SOCKS 支持 [S1]。安装后，在初始化客户端时通过 `proxy` 参数配置代理地址，格式为 `socks5://user:pass@host:port`，例如 `httpx.Client(proxy='socks5://user:pass@host:port')` [S1]。,,
+H004,自定义认证类需要读取请求体时，要额外设置什么？,"## Custom authentication schemes
+
+When issuing requests or instantiating a client, the `auth` argument can be used to pass an authentication scheme to use. The `auth` argument may be one of the following...
+
+* A two-tuple of `username`/`password`, to be used with basic authentication.
+* An instance of `httpx.BasicAuth()`, `httpx.DigestAuth()`, or `httpx.NetRCAuth()`.
+* A callable, accepting a request and returning an authenticated request instance.
+* An instance of subclasses of `httpx.Auth`.
+
+The most involved of these is the last, which allows you to create authentication flows involving one or more requests. A subclass of `httpx.Auth` should implement `def auth_flow(request)`, and yield any requests that need to be made...
+
+```python
+class MyCustomAuth(httpx.Auth):
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+        # Send the request, with a custom `X-Authentication` header.
+        request.headers['X-Authentication'] = self.token
+        yield request
+```
+
+If the auth flow requires more than one request, you can issue multiple yields, and obtain the response in each case...
+
+```python
+class MyCustomAuth(httpx.Auth):
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+      response = yield request
+      if response.status_code == 401:
+          # If the server issues a 401 response then resend the request,
+          # with a custom `X-Authentication` header.
+          request.headers['X-Authentication'] = self.token
+          yield request
+```
+
+Custom authentication classes are designed to not perform any I/O, so that they may be used with both sync and async client instances. If you are implementing an authentication scheme that requires the request body, then you need to indicate this on the class using a `requires_request_body` property.
+
+You will then be able to access `request.content` inside the `.auth_flow()` method.
+
+```python
+class MyCustomAuth(httpx.Auth):
+    requires_request_body = True
+
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+      response = yield request
+      if response.status_code == 401:
+          # If the server issues a 401 response then resend the request,
+          # with a custom `X-Authentication` header.
+          request.headers['X-Authentication'] = self.sign_request(...)
+          yield request
+
+    def sign_request(self, request):
+        # Create a request signature, based on `request.method`, `request.url`,
+        # `request.headers`, and `request.content`.
+        ...
+```
+
+Similarly, if you are implementing a scheme that requires access to the response body, then use the `requires_response_body` property.   You will then be able to access response body properties and methods such as `response.content`, `response.text`, `response.json()`, etc.
+
+```python
+class MyCustomAuth(httpx.Auth):
+    requires_response_body = True
+
+    def __init__(self, access_token, refresh_token, refresh_url):
+        self.access_token = access_token
+        self.refresh_token = refresh_token
+        self.refresh_url = refresh_url
+
+    def auth_flow(self, request):
+        request.headers[""X-Authentication""] = self.access_token
+        response = yield request
+
+        if response.status_code == 401:
+            # If the server issues a 401 response, then issue a request to
+            # refresh tokens, and resend the request.
+            refresh_response = yield self.build_refresh_request()
+            self.update_tokens(refresh_response)
+
+            request.headers[""X-Authentication""] = self.access_token
+            yield request
+
+    def build_refresh_request(self):
+        # Return an `httpx.Request` for refreshing tokens.
+        ...
+
+    def update_tokens(self, response):
+        # Update the `.access_token` and `.refresh_token` tokens
+        # based on a refresh response.
+        data = response.json()
+        ...
+```
+
+If you _do_ need to perform I/O other than HTTP requests, such as accessing a disk-based cache, or you need to use concurrency primitives, such as locks, then you should override `.sync_auth_flow()` and `.async_auth_flow()` (instead of `.auth_flow()`). The former will be used by `httpx.Client`, while the latter will be used by `httpx.AsyncClient`.
+
+```python
+import asyncio
+import threading
+import httpx
+
+
+class MyCustomAuth(httpx.Auth):
+    def __init__(self):
+        self._sync_lock = threading.RLock()
+        self._async_lock = asyncio.Lock()
+
+    def sync_get_token(self):
+        with self._sync_lock:
+            ...
+
+    def sync_auth_flow(self, request):
+        token = self.sync_get_token()
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+
+    async def async_get_token(self):
+        async with self._async_lock:
+            ...
+
+    async def async_auth_flow(self, request):
+        token = await self.async_get_token()
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+```
+
+If you only want to support one of the two methods, then you should still override it, but raise an explicit `RuntimeError`.
+
+```python
+import httpx
+import sync_only_library
+
+
+class MyCustomAuth(httpx.Auth):
+    def sync_auth_flow(self, request):
+        token = sync_only_library.get_token(...)
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+
+    async def async_auth_flow(self, request):
+        raise RuntimeError(""Cannot use a sync authentication class with httpx.AsyncClient"")
+```",自定义认证类默认不执行任何 I/O，以便同时用于同步和异步客户端。如果认证方案需要读取请求体，需要在类上通过 `requires_request_body` 属性声明这一点 [S2]。声明后即可在 `.auth_flow()` 方法中访问 `request.content` [S2]。,,
+H005,网络错误和 4xx/5xx 错误分别抛什么异常？开启自动跳转后，怎么查看中间的跳转响应？,"## Exceptions
+
+HTTPX will raise exceptions if an error occurs.
+
+The most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`.
+
+The `RequestError` class is a superclass that encompasses any exception that occurs
+while issuing an HTTP request. These exceptions include a `.request` attribute.
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+```
+
+The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.
+These exceptions include both a `.request` and a `.response` attribute.
+
+```python
+response = httpx.get(""https://www.example.com/"")
+try:
+    response.raise_for_status()
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+There is also a base class `HTTPError` that includes both of these categories, and can be used
+to catch either failed requests, or 4xx and 5xx responses.
+
+You can either use this base class to catch both categories...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.HTTPError as exc:
+    print(f""Error while requesting {exc.request.url!r}."")
+```
+
+Or handle each case explicitly...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+For a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).
+
+---
+## Redirection and History
+
+By default, HTTPX will **not** follow redirects for all HTTP methods, although
+this can be explicitly enabled.
+
+For example, GitHub redirects all HTTP requests to HTTPS.
+
+```pycon
+>>> r = httpx.get('http://github.com/')
+>>> r.status_code
+301
+>>> r.history
+[]
+>>> r.next_request
+<Request('GET', 'https://github.com/')>
+```
+
+You can modify the default redirection handling with the `follow_redirects` parameter:
+
+```pycon
+>>> r = httpx.get('http://github.com/', follow_redirects=True)
+>>> r.url
+URL('https://github.com/')
+>>> r.status_code
+200
+>>> r.history
+[<Response [301 Moved Permanently]>]
+```
+
+The `history` property of the response can be used to inspect any followed redirects.
+It contains a list of any redirect responses that were followed, in the order
+in which they were made.
+
+",网络请求过程中发生的错误会抛出 RequestError（它是所有请求阶段异常的父类，包含 .request 属性）；而 4xx/5xx 这类非 2xx 响应，需要调用 response.raise_for_status() 才会抛出 HTTPStatusError（包含 .request 和 .response 属性）。两者共同的基类是 HTTPError，可以用它统一捕获这两类错误 [S4]。关于开启自动跳转后如何查看中间的跳转响应，提供的资料中没有相关内容，无法回答。,,
+H006,账号密码不想写在代码里，想放在家目录的配置文件中按主机自动匹配。,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+","可以使用 HTTPX 的 NetRC 认证：`.netrc` 配置文件允许将认证凭据与指定主机关联，当请求的主机在 netrc 文件中时，会自动使用 HTTP basic authentication 携带用户名和密码 [S1]。默认会使用用户家目录下的 `.netrc` 文件，配置方式为 `auth = httpx.NetRCAuth()`，然后 `client = httpx.Client(auth=auth)` [S1]。也可以显式指定文件路径：`auth = httpx.NetRCAuth(file=""/path/to/.netrc"")` [S1]。",,
+H007,我在一个 for 循环里每次都新建客户端去发请求，这样写有问题吗？,"### Opening and closing clients
+
+Use `async with httpx.AsyncClient()` if you want a context-managed client...
+
+```python
+async with httpx.AsyncClient() as client:
+    ...
+```
+
+!!! warning
+    In order to get the most benefit from connection pooling, make sure you're not instantiating multiple client instances - for example by using `async with` inside a ""hot loop"". This can be achieved either by having a single scoped client that's passed throughout wherever it's needed, or by having a single global client instance.
+
+Alternatively, use `await client.aclose()` if you want to close a client explicitly:
+
+```python
+client = httpx.AsyncClient()
+...
+await client.aclose()
+```
+
+
+---
+## Why use a Client?
+
+!!! note ""TL;DR""
+    If you do anything more than experimentation, one-off scripts, or prototypes, then you should use a `Client` instance.
+
+**More efficient usage of network resources**
+
+When you make requests using the top-level API as documented in the [Quickstart](../quickstart.md) guide, HTTPX has to establish a new connection _for every single request_ (connections are not reused). As the number of requests to a host increases, this quickly becomes inefficient.
+
+On the other hand, a `Client` instance uses [HTTP connection pooling](https://en.wikipedia.org/wiki/HTTP_persistent_connection). This means that when you make several requests to the same host, the `Client` will reuse the underlying TCP connection, instead of recreating one for every single request.
+
+This can bring **significant performance improvements** compared to using the top-level API, including:
+
+- Reduced latency across requests (no handshaking).
+- Reduced CPU usage and round-trips.
+- Reduced network congestion.
+
+**Extra features**
+
+`Client` instances also support features that aren't available at the top-level API, such as:
+
+- Cookie persistence across requests.
+- Applying configuration across all outgoing requests.
+- Sending requests through HTTP proxies.
+- Using [HTTP/2](../http2.md).
+
+The other sections on this page go into further detail about what you can do with a `Client` instance.
+
+",有问题。在循环里每次新建客户端，就无法复用连接池，每个请求都要重新建立连接，请求越多效率越低。文档建议：只要不是实验、一次性脚本或原型，就应该使用 Client 实例 [S1]。Client 实例使用 HTTP 连接池，对同一主机的多个请求会复用底层 TCP 连接，而不是每个请求都重建连接，因此能显著降低延迟、减少 CPU 开销和往返次数、减轻网络拥塞 [S1]。正确做法是在循环外创建一个 Client，并在循环内复用它发请求，例如用 with httpx.Client() as client: 然后调用 client.get(...) [S2]。,,
+H008,怎样显示下载进度？为什么不能直接拿 response.content 的长度和 Content-Length 比较？,"## Monitoring download progress
+
+If you need to monitor download progress of large responses, you can use response streaming and inspect the `response.num_bytes_downloaded` property.
+
+This interface is required for properly determining download progress, because the total number of bytes returned by `response.content` or `response.iter_content()` will not always correspond with the raw content length of the response if HTTP response compression is being used.
+
+For example, showing a progress bar using the [`tqdm`](https://github.com/tqdm/tqdm) library while a response is being downloaded could be done like this…
+
+```python
+import tempfile
+
+import httpx
+from tqdm import tqdm
+
+with tempfile.NamedTemporaryFile() as download_file:
+    url = ""https://speed.hetzner.de/100MB.bin""
+    with httpx.stream(""GET"", url) as response:
+        total = int(response.headers[""Content-Length""])
+
+        with tqdm(total=total, unit_scale=True, unit_divisor=1024, unit=""B"") as progress:
+            num_bytes_downloaded = response.num_bytes_downloaded
+            for chunk in response.iter_bytes():
+                download_file.write(chunk)
+                progress.update(response.num_bytes_downloaded - num_bytes_downloaded)
+                num_bytes_downloaded = response.num_bytes_downloaded
+```
+
+![tqdm progress bar](../img/tqdm-progress.gif)
+
+Or an alternate example, this time using the [`rich`](https://github.com/willmcgugan/rich) library…
+
+```python
+import tempfile
+import httpx
+import rich.progress
+
+with tempfile.NamedTemporaryFile() as download_file:
+    url = ""https://speed.hetzner.de/100MB.bin""
+    with httpx.stream(""GET"", url) as response:
+        total = int(response.headers[""Content-Length""])
+
+        with rich.progress.Progress(
+            ""[progress.percentage]{task.percentage:>3.0f}%"",
+            rich.progress.BarColumn(bar_width=None),
+            rich.progress.DownloadColumn(),
+            rich.progress.TransferSpeedColumn(),
+        ) as progress:
+            download_task = progress.add_task(""Download"", total=total)
+            for chunk in response.iter_bytes():
+                download_file.write(chunk)
+                progress.update(download_task, completed=response.num_bytes_downloaded)
+```
+
+![rich progress bar](../img/rich-progress.gif)
+
+","要监控大响应的下载进度，应使用响应流式传输，并检查 `response.num_bytes_downloaded` 属性 [S1]。文档指出，这个接口是正确判断下载进度的必要条件，因为在使用 HTTP 响应压缩时，`response.content` 或 `response.iter_content()` 返回的总字节数并不总是与响应的原始内容长度相对应 [S1]。示例做法是：用 `httpx.stream(""GET"", url)` 打开流式响应，从 `response.headers[""Content-Length""]` 取得总长度，然后遍历 `response.iter_bytes()`，每收到一个 chunk 就写入文件，并用 `response.num_bytes_downloaded` 的增量更新进度条 [S1]。",,
+H009,一次请求要在同一个表单字段 images 下上传两张图片，files 参数怎么写？,"## Multipart file encoding
+
+As mentioned in the [quickstart](../quickstart.md#sending-multipart-file-uploads)
+multipart file encoding is available by passing a dictionary with the
+name of the payloads as keys and either tuple of elements or a file-like object or a string as values.
+
+```pycon
+>>> files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+More specifically, if a tuple is used as a value, it must have between 2 and 3 elements:
+
+- The first element is an optional file name which can be set to `None`.
+- The second element may be a file-like object or a string which will be automatically
+encoded in UTF-8.
+- An optional third element can be used to specify the
+[MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_Types)
+of the file being uploaded. If not specified HTTPX will attempt to guess the MIME type based
+on the file name, with unknown file extensions defaulting to ""application/octet-stream"".
+If the file name is explicitly set to `None` then HTTPX will not include a content-type
+MIME header field.
+
+```pycon
+>>> files = {'upload-file': (None, 'text content', 'text/plain')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {},
+  ""form"": {
+    ""upload-file"": ""text-content""
+  },
+  ...
+}
+```
+
+!!! tip
+    It is safe to upload large files this way. File uploads are streaming by default, meaning that only one chunk will be loaded into memory at a time.
+
+ Non-file data fields can be included in the multipart form using by passing them to `data=...`.
+
+You can also send multiple files in one go with a multiple file field form.
+To do that, pass a list of `(field, <file>)` items instead of a dictionary, allowing you to pass multiple items with the same `field`.
+For instance this request sends 2 files, `foo.png` and `bar.png` in one request on the `images` form field:
+
+```pycon
+>>> files = [('images', ('foo.png', open('foo.png', 'rb'), 'image/png')),
+                      ('images', ('bar.png', open('bar.png', 'rb'), 'image/png'))]
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+```
+","要在同一个表单字段 images 下上传两张图片，需要把 files 写成由 (field, <file>) 组成的列表，而不是字典，这样同一个 field 就可以出现多次。文档给出的示例是：files = [('images', ('foo.png', open('foo.png', 'rb'), 'image/png')), ('images', ('bar.png', open('bar.png', 'rb'), 'image/png'))]，然后用 httpx.post(""https://httpbin.org/post"", files=files) 发送，这样一次请求就会在 images 表单字段上发送 foo.png 和 bar.png 两个文件 [S1]。",,
+H010,使用 trio 作为异步后端需要满足什么前提？,"### [Trio](https://github.com/python-trio/trio)
+
+Trio is [an alternative async library](https://trio.readthedocs.io/en/stable/),
+designed around the [the principles of structured concurrency](https://en.wikipedia.org/wiki/Structured_concurrency).
+
+```python
+import httpx
+import trio
+
+async def main():
+    async with httpx.AsyncClient() as client:
+        response = await client.get('https://www.example.com/')
+        print(response)
+
+trio.run(main)
+```
+
+!!! important
+    The `trio` package must be installed to use the Trio backend.
+
+
+",使用 Trio 作为异步后端的前提是必须安装 `trio` 包 [S1]。HTTPX 支持 `asyncio` 或 `trio` 作为异步环境，并会自动检测使用哪一个作为套接字操作和并发原语的后端 [S3]。,,
+H011,AsyncClient 不使用 async with 时，怎样显式关闭？,"### Opening and closing clients
+
+Use `async with httpx.AsyncClient()` if you want a context-managed client...
+
+```python
+async with httpx.AsyncClient() as client:
+    ...
+```
+
+!!! warning
+    In order to get the most benefit from connection pooling, make sure you're not instantiating multiple client instances - for example by using `async with` inside a ""hot loop"". This can be achieved either by having a single scoped client that's passed throughout wherever it's needed, or by having a single global client instance.
+
+Alternatively, use `await client.aclose()` if you want to close a client explicitly:
+
+```python
+client = httpx.AsyncClient()
+...
+await client.aclose()
+```
+
+",不使用 async with 时，可以调用 `await client.aclose()` 显式关闭 AsyncClient [S1]。示例：先创建 `client = httpx.AsyncClient()`，使用完毕后执行 `await client.aclose()` [S1]。,,
+H012,HTTPX 默认会跟随重定向吗？默认超时又是多少？,"## Redirection and History
+
+By default, HTTPX will **not** follow redirects for all HTTP methods, although
+this can be explicitly enabled.
+
+For example, GitHub redirects all HTTP requests to HTTPS.
+
+```pycon
+>>> r = httpx.get('http://github.com/')
+>>> r.status_code
+301
+>>> r.history
+[]
+>>> r.next_request
+<Request('GET', 'https://github.com/')>
+```
+
+You can modify the default redirection handling with the `follow_redirects` parameter:
+
+```pycon
+>>> r = httpx.get('http://github.com/', follow_redirects=True)
+>>> r.url
+URL('https://github.com/')
+>>> r.status_code
+200
+>>> r.history
+[<Response [301 Moved Permanently]>]
+```
+
+The `history` property of the response can be used to inspect any followed redirects.
+It contains a list of any redirect responses that were followed, in the order
+in which they were made.
+
+
+---
+## Timeouts
+
+HTTPX defaults to including reasonable timeouts for all network operations,
+meaning that if a connection is not properly established then it should always
+raise an error rather than hanging indefinitely.
+
+The default timeout for network inactivity is five seconds. You can modify the
+value to be more or less strict:
+
+```pycon
+>>> httpx.get('https://github.com/', timeout=0.001)
+```
+
+You can also disable the timeout behavior completely...
+
+```pycon
+>>> httpx.get('https://github.com/', timeout=None)
+```
+
+For advanced timeout management, see [Timeout fine-tuning](advanced/timeouts.md#fine-tuning-the-configuration).
+
+
+---
+HTTPX is careful to enforce timeouts everywhere by default.
+
+The default behavior is to raise a `TimeoutException` after 5 seconds of
+network inactivity.
+
+",HTTPX 默认不会跟随重定向，所有 HTTP 方法默认都不跟随，需要显式启用，例如通过 `follow_redirects=True` 参数 [S2]。默认超时方面，HTTPX 默认对所有网络操作启用超时，网络不活动的默认超时为 5 秒，超过后会抛出 `TimeoutException` [S1][S3]。,,
+H013,怎样把 HTTP 和 HTTPS 流量分别发给两个不同的代理？另外 SOCKS 代理需要额外安装什么？,"## HTTP Proxies
+
+To route all traffic (HTTP and HTTPS) to a proxy located at `http://localhost:8030`, pass the proxy URL to the client...
+
+```python
+with httpx.Client(proxy=""http://localhost:8030"") as client:
+    ...
+```
+
+For more advanced use cases, pass a mounts `dict`. For example, to route HTTP and HTTPS requests to 2 different proxies, respectively located at `http://localhost:8030`, and `http://localhost:8031`, pass a `dict` of proxy URLs:
+
+```python
+proxy_mounts = {
+    ""http://"": httpx.HTTPTransport(proxy=""http://localhost:8030""),
+    ""https://"": httpx.HTTPTransport(proxy=""http://localhost:8031""),
+}
+
+with httpx.Client(mounts=proxy_mounts) as client:
+    ...
+```
+
+For detailed information about proxy routing, see the [Routing](#routing) section.
+
+!!! tip ""Gotcha""
+    In most cases, the proxy URL for the `https://` key _should_ use the `http://` scheme (that's not a typo!).
+
+    This is because HTTP proxying requires initiating a connection with the proxy server. While it's possible that your proxy supports doing it via HTTPS, most proxies only support doing it via HTTP.
+
+    For more information, see [FORWARD vs TUNNEL](#forward-vs-tunnel).
+
+
+---
+## SOCKS
+
+In addition to HTTP proxies, `httpcore` also supports proxies using the SOCKS protocol.
+This is an optional feature that requires an additional third-party library be installed before use.
+
+You can install SOCKS support using `pip`:
+
+```shell
+$ pip install httpx[socks]
+```
+
+You can now configure a client to make requests via a proxy using the SOCKS protocol:
+
+```python
+httpx.Client(proxy='socks5://user:pass@host:port')
+```
+","要把 HTTP 和 HTTPS 流量分别发给两个不同的代理，可以给客户端传入一个 mounts 字典，为 ""http://"" 和 ""https://"" 分别指定不同的代理传输层。例如将 HTTP 请求路由到 http://localhost:8030、HTTPS 请求路由到 http://localhost:8031：
+
+proxy_mounts = {
+    ""http://"": httpx.HTTPTransport(proxy=""http://localhost:8030""),
+    ""https://"": httpx.HTTPTransport(proxy=""http://localhost:8031""),
+}
+
+with httpx.Client(mounts=proxy_mounts) as client:
+    ...
+
+需要注意，https:// 键对应的代理 URL 通常应使用 http:// 方案，因为大多数代理只支持通过 HTTP 建立连接 [S2]。
+
+关于 SOCKS 代理：它是可选功能，使用前需要额外安装第三方库，可通过 pip 安装：pip install httpx[socks]；安装后即可用 httpx.Client(proxy='socks5://user:pass@host:port') 通过 SOCKS 代理发起请求 [S1]。",,
+H014,在异步代码中发 HTTP 请求需要用 HTTPX 的哪个类？,"## Making Async requests
+
+To make asynchronous requests, you'll need an `AsyncClient`.
+
+```pycon
+>>> async with httpx.AsyncClient() as client:
+...     r = await client.get('https://www.example.com/')
+...
+>>> r
+<Response [200 OK]>
+```
+
+!!! tip
+    Use [IPython](https://ipython.readthedocs.io/en/stable/) or Python 3.8+ with `python -m asyncio` to try this code interactively, as they support executing `async`/`await` expressions in the console.
+
+",在异步代码中发送 HTTP 请求时，应使用异步客户端 `httpx.AsyncClient`。文档说明 HTTPX 默认提供同步 API，但也提供异步客户端选项；如果使用异步 Web 框架，也应使用异步客户端发送出站 HTTP 请求 [S3]。此外，文档在说明自定义认证时明确指出，`httpx.AsyncClient` 会使用 `.async_auth_flow()` [S4]。,,
+H015,建立连接可以等 60 秒，但读取、写入和等待连接池都只允许等 10 秒，HTTPX 应该怎么配置？,"## Fine tuning the configuration
+
+HTTPX also allows you to specify the timeout behavior in more fine grained detail.
+
+There are four different types of timeouts that may occur. These are **connect**,
+**read**, **write**, and **pool** timeouts.
+
+* The **connect** timeout specifies the maximum amount of time to wait until
+a socket connection to the requested host is established. If HTTPX is unable to connect
+within this time frame, a `ConnectTimeout` exception is raised.
+* The **read** timeout specifies the maximum duration to wait for a chunk of
+data to be received (for example, a chunk of the response body). If HTTPX is
+unable to receive data within this time frame, a `ReadTimeout` exception is raised.
+* The **write** timeout specifies the maximum duration to wait for a chunk of
+data to be sent (for example, a chunk of the request body). If HTTPX is unable
+to send data within this time frame, a `WriteTimeout` exception is raised.
+* The **pool** timeout specifies the maximum duration to wait for acquiring
+a connection from the connection pool. If HTTPX is unable to acquire a connection
+within this time frame, a `PoolTimeout` exception is raised. A related
+configuration here is the maximum number of allowable connections in the
+connection pool, which is configured by the `limits` argument.
+
+You can configure the timeout behavior for any of these values...
+
+```python
+# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+
+response = client.get('http://example.com/')
+```","可以使用 httpx.Timeout 分别设置各类超时：将默认超时设为 10 秒，并通过 connect 参数把连接超时单独设为 60 秒，这样连接可等 60 秒，而读取、写入和等待连接池均为 10 秒 [S1]。示例：
+
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+
+文档说明该配置即“A client with a 60s timeout for connecting, and a 10s timeout elsewhere.” [S1]",,
+H016,怎样显示下载进度？为什么不能直接拿 response.content 的长度和 Content-Length 比较？,"## Monitoring download progress
+
+If you need to monitor download progress of large responses, you can use response streaming and inspect the `response.num_bytes_downloaded` property.
+
+This interface is required for properly determining download progress, because the total number of bytes returned by `response.content` or `response.iter_content()` will not always correspond with the raw content length of the response if HTTP response compression is being used.
+
+For example, showing a progress bar using the [`tqdm`](https://github.com/tqdm/tqdm) library while a response is being downloaded could be done like this…
+
+```python
+import tempfile
+
+import httpx
+from tqdm import tqdm
+
+with tempfile.NamedTemporaryFile() as download_file:
+    url = ""https://speed.hetzner.de/100MB.bin""
+    with httpx.stream(""GET"", url) as response:
+        total = int(response.headers[""Content-Length""])
+
+        with tqdm(total=total, unit_scale=True, unit_divisor=1024, unit=""B"") as progress:
+            num_bytes_downloaded = response.num_bytes_downloaded
+            for chunk in response.iter_bytes():
+                download_file.write(chunk)
+                progress.update(response.num_bytes_downloaded - num_bytes_downloaded)
+                num_bytes_downloaded = response.num_bytes_downloaded
+```
+
+![tqdm progress bar](../img/tqdm-progress.gif)
+
+Or an alternate example, this time using the [`rich`](https://github.com/willmcgugan/rich) library…
+
+```python
+import tempfile
+import httpx
+import rich.progress
+
+with tempfile.NamedTemporaryFile() as download_file:
+    url = ""https://speed.hetzner.de/100MB.bin""
+    with httpx.stream(""GET"", url) as response:
+        total = int(response.headers[""Content-Length""])
+
+        with rich.progress.Progress(
+            ""[progress.percentage]{task.percentage:>3.0f}%"",
+            rich.progress.BarColumn(bar_width=None),
+            rich.progress.DownloadColumn(),
+            rich.progress.TransferSpeedColumn(),
+        ) as progress:
+            download_task = progress.add_task(""Download"", total=total)
+            for chunk in response.iter_bytes():
+                download_file.write(chunk)
+                progress.update(download_task, completed=response.num_bytes_downloaded)
+```
+
+![rich progress bar](../img/rich-progress.gif)
+
+","要监控大响应的下载进度，应使用响应流式传输，并检查 `response.num_bytes_downloaded` 属性 [S1]。文档指出，这个接口是正确判断下载进度的必要条件，因为在使用 HTTP 响应压缩时，`response.content` 或 `response.iter_content()` 返回的总字节数并不总是与响应的原始内容长度相对应 [S1]。示例做法是：用 `httpx.stream(""GET"", url)` 打开流式响应，从 `response.headers[""Content-Length""]` 取得总长度，然后遍历 `response.iter_bytes()` 写入文件，并用 `response.num_bytes_downloaded` 的增量更新进度条 [S1]。",,
+H017,用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+","HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。要指定 `.netrc` 文件的路径，可以向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=""/path/to/.netrc"")`，然后将其传给客户端 `client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量指定路径，例如 `auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))` [S1]。",,
+H018,用 HTTPX 上传文件时，怎样指定上传后的文件名和内容类型，同时附带普通表单字段？,"## Sending Multipart File Uploads
+
+You can also upload files, using HTTP multipart encoding:
+
+```pycon
+>>> files = {'upload-file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+You can also explicitly set the filename and content type, by using a tuple
+of items for the file value:
+
+```pycon
+>>> files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+If you need to include non-file data fields in the multipart form, use the `data=...` parameter:
+
+```pycon
+>>> data = {'message': 'Hello, world!'}
+>>> files = {'file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", data=data, files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""file"": ""<... binary content ...>""
+  },
+  ""form"": {
+    ""message"": ""Hello, world!"",
+  },
+  ...
+}
+```
+
+","在 HTTPX 中，可以通过给 files 字典的值传入一个元组来指定上传后的文件名和内容类型：元组的第一个元素是文件名，第二个元素是文件对象或字符串，可选的第三个元素是 MIME 类型 [S1][S5]。例如：files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}，然后调用 httpx.post(""https://httpbin.org/post"", files=files) [S1][S5]。如果未指定 MIME 类型，HTTPX 会根据文件名猜测；如果文件名显式设为 None，则不会包含 content-type MIME 头字段 [S5]。要同时附带普通表单字段，可以使用 data=... 参数，例如 data = {'message': 'Hello, world!'}，再调用 httpx.post(""https://httpbin.org/post"", data=data, files=files) [S1][S5]。",,
+H019,AsyncClient 不使用 async with 时，怎样显式关闭？,"### Opening and closing clients
+
+Use `async with httpx.AsyncClient()` if you want a context-managed client...
+
+```python
+async with httpx.AsyncClient() as client:
+    ...
+```
+
+!!! warning
+    In order to get the most benefit from connection pooling, make sure you're not instantiating multiple client instances - for example by using `async with` inside a ""hot loop"". This can be achieved either by having a single scoped client that's passed throughout wherever it's needed, or by having a single global client instance.
+
+Alternatively, use `await client.aclose()` if you want to close a client explicitly:
+
+```python
+client = httpx.AsyncClient()
+...
+await client.aclose()
+```
+
+",不使用 async with 时，可以调用 `await client.aclose()` 显式关闭 AsyncClient [S1]。示例：先创建 `client = httpx.AsyncClient()`，使用完毕后执行 `await client.aclose()` [S1]。,,
+H020,接口返回 404 的时候，我希望程序直接报错，而不是当成正常结果继续往下走。,"## Response Status Codes
+
+We can inspect the HTTP status code of the response:
+
+```pycon
+>>> r = httpx.get('https://httpbin.org/get')
+>>> r.status_code
+200
+```
+
+HTTPX also includes an easy shortcut for accessing status codes by their text phrase.
+
+```pycon
+>>> r.status_code == httpx.codes.OK
+True
+```
+
+We can raise an exception for any responses which are not a 2xx success code:
+
+```pycon
+>>> not_found = httpx.get('https://httpbin.org/status/404')
+>>> not_found.status_code
+404
+>>> not_found.raise_for_status()
+Traceback (most recent call last):
+  File ""/Users/tomchristie/GitHub/encode/httpcore/httpx/models.py"", line 837, in raise_for_status
+    raise HTTPStatusError(message, response=self)
+httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+```
+
+Any successful response codes will return the `Response` instance rather than raising an exception.
+
+```pycon
+>>> r.raise_for_status()
+```
+
+The method returns the response instance, allowing you to use it inline. For example:
+
+```pycon
+>>> r = httpx.get('...').raise_for_status()
+>>> data = httpx.get('...').raise_for_status().json()
+```
+
+
+---
+## Exceptions
+
+HTTPX will raise exceptions if an error occurs.
+
+The most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`.
+
+The `RequestError` class is a superclass that encompasses any exception that occurs
+while issuing an HTTP request. These exceptions include a `.request` attribute.
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+```
+
+The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.
+These exceptions include both a `.request` and a `.response` attribute.
+
+```python
+response = httpx.get(""https://www.example.com/"")
+try:
+    response.raise_for_status()
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+There is also a base class `HTTPError` that includes both of these categories, and can be used
+to catch either failed requests, or 4xx and 5xx responses.
+
+You can either use this base class to catch both categories...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.HTTPError as exc:
+    print(f""Error while requesting {exc.request.url!r}."")
+```
+
+Or handle each case explicitly...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+For a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).
+",可以调用响应的 `raise_for_status()` 方法：当响应不是 2xx 成功状态码时，它会抛出 `HTTPStatusError` 异常，因此 404 会直接报错，而不会被当作正常结果继续处理 [S2][S4]。成功响应则返回 `Response` 实例本身，便于链式调用 [S2]。捕获异常时可使用 `httpx.HTTPStatusError`，也可用基类 `httpx.HTTPError` 同时覆盖请求失败与 4xx/5xx 响应 [S4]。,,
+H021,只想给某一个请求去掉客户端上统一设置的某个请求头，怎么做？,"## Request instances
+
+For maximum control on what gets sent over the wire, HTTPX supports building explicit [`Request`](../api.md#request) instances:
+
+```python
+request = httpx.Request(""GET"", ""https://example.com"")
+```
+
+To dispatch a `Request` instance across to the network, create a [`Client` instance](#client-instances) and use `.send()`:
+
+```python
+with httpx.Client() as client:
+    response = client.send(request)
+    ...
+```
+
+If you need to mix client-level and request-level options in a way that is not supported by the default [Merging of parameters](#merging-of-parameters), you can use `.build_request()` and then make arbitrary modifications to the `Request` instance. For example:
+
+```python
+headers = {""X-Api-Key"": ""..."", ""X-Client-ID"": ""ABC123""}
+
+with httpx.Client(headers=headers) as client:
+    request = client.build_request(""GET"", ""https://api.example.com"")
+
+    print(request.headers[""X-Client-ID""])  # ""ABC123""
+
+    # Don't send the API key for this particular request.
+    del request.headers[""X-Api-Key""]
+
+    response = client.send(request)
+    ...
+```
+
+","可以先用 `client.build_request()` 构建请求，再直接删除该请求实例上的请求头，最后用 `client.send()` 发送。文档示例中，客户端统一设置了 `X-Api-Key`，但针对某个请求，通过 `del request.headers[""X-Api-Key""]` 去掉该头，从而“不为这个特定请求发送 API key”[S2]。",,
+H022,每次请求都要带同一个令牌，我不想在每个请求里都手写一遍。,"## Sharing configuration across requests
+
+Clients allow you to apply configuration to all outgoing requests by passing parameters to the `Client` constructor.
+
+For example, to apply a set of custom headers _on every request_:
+
+```pycon
+>>> url = 'http://httpbin.org/headers'
+>>> headers = {'user-agent': 'my-app/0.0.1'}
+>>> with httpx.Client(headers=headers) as client:
+...     r = client.get(url)
+...
+>>> r.json()['headers']['User-Agent']
+'my-app/0.0.1'
+```
+
+
+---
+## Merging of configuration
+
+When a configuration option is provided at both the client-level and request-level, one of two things can happen:
+
+- For headers, query parameters and cookies, the values are combined together. For example:
+
+```pycon
+>>> headers = {'X-Auth': 'from-client'}
+>>> params = {'client_id': 'client1'}
+>>> with httpx.Client(headers=headers, params=params) as client:
+...     headers = {'X-Custom': 'from-request'}
+...     params = {'request_id': 'request1'}
+...     r = client.get('https://example.com', headers=headers, params=params)
+...
+>>> r.request.url
+URL('https://example.com?client_id=client1&request_id=request1')
+>>> r.request.headers['X-Auth']
+'from-client'
+>>> r.request.headers['X-Custom']
+'from-request'
+```
+
+- For all other parameters, the request-level value takes priority. For example:
+
+```pycon
+>>> with httpx.Client(auth=('tom', 'mot123')) as client:
+...     r = client.get('https://example.com', auth=('alice', 'ecila123'))
+...
+>>> _, _, auth = r.request.headers['Authorization'].partition(' ')
+>>> import base64
+>>> base64.b64decode(auth)
+b'alice:ecila123'
+```
+
+If you need finer-grained control on the merging of client-level and request-level parameters, see [Request instances](#request-instances).
+
+
+---
+Authentication can either be included on a per-request basis...
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""username"", password=""secret"")
+>>> client = httpx.Client()
+>>> response = client.get(""https://www.example.com/"", auth=auth)
+```
+
+Or configured on the client instance, ensuring that all outgoing requests will include authentication credentials...
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""username"", password=""secret"")
+>>> client = httpx.Client(auth=auth)
+>>> response = client.get(""https://www.example.com/"")
+```
+
+","可以在创建 Client 时统一配置请求头，这样每个请求都会自动带上该令牌，无需逐个手写。文档示例中通过 `httpx.Client(headers=headers)` 传入包含 `X-Api-Key` 的 headers，之后用 `client.build_request(...)` 构建的请求会自动包含这些头（示例中 `request.headers[""X-Client-ID""]` 为 ""ABC123""）[S2]。文档也指出 Client 支持“Applying configuration across all outgoing requests”，即对所有发出的请求应用统一配置 [S3]。如果令牌属于认证场景，还可以使用 `auth` 参数传入自定义的 `httpx.Auth` 子类，在 `auth_flow` 中为每个请求设置认证头，例如 `request.headers['X-Authentication'] = self.token` [S4]。",,
+H023,Client 配置了一组 headers 和 params，单次请求又传入其他 headers 和 params，它们会合并吗？如果两处都设置 auth，又以哪个为准？,"## Merging of configuration
+
+When a configuration option is provided at both the client-level and request-level, one of two things can happen:
+
+- For headers, query parameters and cookies, the values are combined together. For example:
+
+```pycon
+>>> headers = {'X-Auth': 'from-client'}
+>>> params = {'client_id': 'client1'}
+>>> with httpx.Client(headers=headers, params=params) as client:
+...     headers = {'X-Custom': 'from-request'}
+...     params = {'request_id': 'request1'}
+...     r = client.get('https://example.com', headers=headers, params=params)
+...
+>>> r.request.url
+URL('https://example.com?client_id=client1&request_id=request1')
+>>> r.request.headers['X-Auth']
+'from-client'
+>>> r.request.headers['X-Custom']
+'from-request'
+```
+
+- For all other parameters, the request-level value takes priority. For example:
+
+```pycon
+>>> with httpx.Client(auth=('tom', 'mot123')) as client:
+...     r = client.get('https://example.com', auth=('alice', 'ecila123'))
+...
+>>> _, _, auth = r.request.headers['Authorization'].partition(' ')
+>>> import base64
+>>> base64.b64decode(auth)
+b'alice:ecila123'
+```
+
+If you need finer-grained control on the merging of client-level and request-level parameters, see [Request instances](#request-instances).
+
+","会合并。对于 headers、query parameters 和 cookies，client 级与 request 级的值会合并在一起；例如 client 设置 headers={'X-Auth': 'from-client'}、params={'client_id': 'client1'}，请求时再传入 headers={'X-Custom': 'from-request'}、params={'request_id': 'request1'}，最终 URL 同时包含 client_id=client1 和 request_id=request1，请求头同时包含 X-Auth 和 X-Custom [S1]。对于其他所有参数，request 级的值优先。因此如果 client 和 request 都设置 auth，以 request 级的 auth 为准；文档示例中 client 使用 ('tom', 'mot123')、请求使用 ('alice', 'ecila123')，最终 Authorization 解码为 alice:ecila123 [S1]。",,
+H024,用 .netrc 认证时怎么通过 NETRC 环境变量指定路径？另外怎样让 Client 的所有请求都带上认证？,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+
+---
+Authentication can either be included on a per-request basis...
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""username"", password=""secret"")
+>>> client = httpx.Client()
+>>> response = client.get(""https://www.example.com/"", auth=auth)
+```
+
+Or configured on the client instance, ensuring that all outgoing requests will include authentication credentials...
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""username"", password=""secret"")
+>>> client = httpx.Client(auth=auth)
+>>> response = client.get(""https://www.example.com/"")
+```
+
+","使用 NETRC 环境变量指定 .netrc 路径时，可以这样配置：auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))，然后 client = httpx.Client(auth=auth)；如果 NETRC 未设置，则回退到默认的 .netrc 文件 [S1]。要让 Client 的所有请求都带上认证，可以在构造 Client 时传入 auth 参数，例如 client = httpx.Client(auth=auth)，这样所有发出的请求都会包含认证凭据 [S2]。",,
+H025,读取超时和连接池等待超时分别是什么意思？连接池最大连接数又在哪里配置？,"## Fine tuning the configuration
+
+HTTPX also allows you to specify the timeout behavior in more fine grained detail.
+
+There are four different types of timeouts that may occur. These are **connect**,
+**read**, **write**, and **pool** timeouts.
+
+* The **connect** timeout specifies the maximum amount of time to wait until
+a socket connection to the requested host is established. If HTTPX is unable to connect
+within this time frame, a `ConnectTimeout` exception is raised.
+* The **read** timeout specifies the maximum duration to wait for a chunk of
+data to be received (for example, a chunk of the response body). If HTTPX is
+unable to receive data within this time frame, a `ReadTimeout` exception is raised.
+* The **write** timeout specifies the maximum duration to wait for a chunk of
+data to be sent (for example, a chunk of the request body). If HTTPX is unable
+to send data within this time frame, a `WriteTimeout` exception is raised.
+* The **pool** timeout specifies the maximum duration to wait for acquiring
+a connection from the connection pool. If HTTPX is unable to acquire a connection
+within this time frame, a `PoolTimeout` exception is raised. A related
+configuration here is the maximum number of allowable connections in the
+connection pool, which is configured by the `limits` argument.
+
+You can configure the timeout behavior for any of these values...
+
+```python
+# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+
+response = client.get('http://example.com/')
+```
+---
+You can control the connection pool size using the `limits` keyword
+argument on the client. It takes instances of `httpx.Limits` which define:
+
+- `max_keepalive_connections`, number of allowable keep-alive connections, or `None` to always
+allow. (Defaults 20)
+- `max_connections`, maximum number of allowable connections, or `None` for no limits.
+(Default 100)
+- `keepalive_expiry`, time limit on idle keep-alive connections in seconds, or `None` for no limits. (Default 5)
+
+```python
+limits = httpx.Limits(max_keepalive_connections=5, max_connections=10)
+client = httpx.Client(limits=limits)
+```",读取超时（read timeout）指等待接收一块数据（例如响应体的一块）的最长持续时间；若在该时间内未能收到数据，就会抛出 ReadTimeout 异常 [S1]。连接池等待超时（pool timeout）指从连接池中获取连接的最长等待时间；若在该时间内未能获取连接，就会抛出 PoolTimeout 异常 [S1]。连接池最大连接数通过客户端上的 limits 参数配置，具体是 httpx.Limits 的 max_connections 项，默认值为 100 [S2]。,,
+H026,httpx.Auth 子类的 auth_flow 方法里，yield 起什么作用？,"## Custom authentication schemes
+
+When issuing requests or instantiating a client, the `auth` argument can be used to pass an authentication scheme to use. The `auth` argument may be one of the following...
+
+* A two-tuple of `username`/`password`, to be used with basic authentication.
+* An instance of `httpx.BasicAuth()`, `httpx.DigestAuth()`, or `httpx.NetRCAuth()`.
+* A callable, accepting a request and returning an authenticated request instance.
+* An instance of subclasses of `httpx.Auth`.
+
+The most involved of these is the last, which allows you to create authentication flows involving one or more requests. A subclass of `httpx.Auth` should implement `def auth_flow(request)`, and yield any requests that need to be made...
+
+```python
+class MyCustomAuth(httpx.Auth):
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+        # Send the request, with a custom `X-Authentication` header.
+        request.headers['X-Authentication'] = self.token
+        yield request
+```
+
+If the auth flow requires more than one request, you can issue multiple yields, and obtain the response in each case...
+
+```python
+class MyCustomAuth(httpx.Auth):
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+      response = yield request
+      if response.status_code == 401:
+          # If the server issues a 401 response then resend the request,
+          # with a custom `X-Authentication` header.
+          request.headers['X-Authentication'] = self.token
+          yield request
+```
+
+Custom authentication classes are designed to not perform any I/O, so that they may be used with both sync and async client instances. If you are implementing an authentication scheme that requires the request body, then you need to indicate this on the class using a `requires_request_body` property.
+
+You will then be able to access `request.content` inside the `.auth_flow()` method.
+
+```python
+class MyCustomAuth(httpx.Auth):
+    requires_request_body = True
+
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+      response = yield request
+      if response.status_code == 401:
+          # If the server issues a 401 response then resend the request,
+          # with a custom `X-Authentication` header.
+          request.headers['X-Authentication'] = self.sign_request(...)
+          yield request
+
+    def sign_request(self, request):
+        # Create a request signature, based on `request.method`, `request.url`,
+        # `request.headers`, and `request.content`.
+        ...
+```
+
+Similarly, if you are implementing a scheme that requires access to the response body, then use the `requires_response_body` property.   You will then be able to access response body properties and methods such as `response.content`, `response.text`, `response.json()`, etc.
+
+```python
+class MyCustomAuth(httpx.Auth):
+    requires_response_body = True
+
+    def __init__(self, access_token, refresh_token, refresh_url):
+        self.access_token = access_token
+        self.refresh_token = refresh_token
+        self.refresh_url = refresh_url
+
+    def auth_flow(self, request):
+        request.headers[""X-Authentication""] = self.access_token
+        response = yield request
+
+        if response.status_code == 401:
+            # If the server issues a 401 response, then issue a request to
+            # refresh tokens, and resend the request.
+            refresh_response = yield self.build_refresh_request()
+            self.update_tokens(refresh_response)
+
+            request.headers[""X-Authentication""] = self.access_token
+            yield request
+
+    def build_refresh_request(self):
+        # Return an `httpx.Request` for refreshing tokens.
+        ...
+
+    def update_tokens(self, response):
+        # Update the `.access_token` and `.refresh_token` tokens
+        # based on a refresh response.
+        data = response.json()
+        ...
+```
+
+If you _do_ need to perform I/O other than HTTP requests, such as accessing a disk-based cache, or you need to use concurrency primitives, such as locks, then you should override `.sync_auth_flow()` and `.async_auth_flow()` (instead of `.auth_flow()`). The former will be used by `httpx.Client`, while the latter will be used by `httpx.AsyncClient`.
+
+```python
+import asyncio
+import threading
+import httpx
+
+
+class MyCustomAuth(httpx.Auth):
+    def __init__(self):
+        self._sync_lock = threading.RLock()
+        self._async_lock = asyncio.Lock()
+
+    def sync_get_token(self):
+        with self._sync_lock:
+            ...
+
+    def sync_auth_flow(self, request):
+        token = self.sync_get_token()
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+
+    async def async_get_token(self):
+        async with self._async_lock:
+            ...
+
+    async def async_auth_flow(self, request):
+        token = await self.async_get_token()
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+```
+
+If you only want to support one of the two methods, then you should still override it, but raise an explicit `RuntimeError`.
+
+```python
+import httpx
+import sync_only_library
+
+
+class MyCustomAuth(httpx.Auth):
+    def sync_auth_flow(self, request):
+        token = sync_only_library.get_token(...)
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+
+    async def async_auth_flow(self, request):
+        raise RuntimeError(""Cannot use a sync authentication class with httpx.AsyncClient"")
+```",在 httpx.Auth 子类的 auth_flow 方法中，yield 用于产出需要发出的请求：每次 yield 一个请求，httpx 就会发送该请求，并把对应的响应回传给生成器。因此，如果认证流程只需要一个请求，就 yield 一次 request；如果认证流程需要多个请求，就可以多次 yield，并在每次 yield 后取得响应，例如先 yield request，再检查 response.status_code 是否为 401，若为 401 则修改请求头后再次 yield request [S1]。,,
+H027,HTTP 代理的 forwarding 和 tunnelling 有什么区别？访问 HTTPS 网站用的是哪种？,"### FORWARD vs TUNNEL
+
+In general, the flow for making an HTTP request through a proxy is as follows:
+
+1. The client connects to the proxy (initial connection request).
+2. The proxy transfers data to the server on your behalf.
+
+How exactly step 2/ is performed depends on which of two proxying mechanisms is used:
+
+* **Forwarding**: the proxy makes the request for you, and sends back the response it obtained from the server.
+* **Tunnelling**: the proxy establishes a TCP connection to the server on your behalf, and the client reuses this connection to send the request and receive the response. This is known as an [HTTP Tunnel](https://en.wikipedia.org/wiki/HTTP_tunnel). This mechanism is how you can access websites that use HTTPS from an HTTP proxy (the client ""upgrades"" the connection to HTTPS by performing the TLS handshake with the server over the TCP connection provided by the proxy).
+
+",两者的区别在于代理转发请求的方式：Forwarding 是代理替你发出请求，并把从服务器得到的响应发回给你；Tunnelling 是代理替你与服务器建立一条 TCP 连接，客户端复用这条连接来发送请求和接收响应，也就是 HTTP Tunnel [S1]。访问 HTTPS 网站时使用的是 Tunnelling：客户端在代理提供的 TCP 连接上与服务器进行 TLS 握手，把连接“升级”为 HTTPS，因此可以通过 HTTP 代理访问使用 HTTPS 的网站 [S1]。,,
+H028,想直接把原始字节作为请求体发送，应该用哪个参数？,"## Sending Binary Request Data
+
+For other encodings, you should use the `content=...` parameter, passing
+either a `bytes` type or a generator that yields `bytes`.
+
+```pycon
+>>> content = b'Hello, world'
+>>> r = httpx.post(""https://httpbin.org/post"", content=content)
+```
+
+You may also want to set a custom `Content-Type` header when uploading
+binary data.
+
+",应使用 `content=...` 参数，传入 `bytes` 类型或一个产出 `bytes` 的生成器；上传二进制数据时还可以设置自定义的 `Content-Type` 请求头。[S1],,
+H029,推荐用什么方式确保 Client 的连接被正确清理？,"## Usage
+
+The recommended way to use a `Client` is as a context manager. This will ensure that connections are properly cleaned up when leaving the `with` block:
+
+```python
+with httpx.Client() as client:
+    ...
+```
+
+Alternatively, you can explicitly close the connection pool without block-usage using `.close()`:
+
+```python
+client = httpx.Client()
+try:
+    ...
+finally:
+    client.close()
+```
+
+",推荐将 `Client` 用作上下文管理器，这样可以确保离开 `with` 块时连接被正确清理 [S1]。例如：`with httpx.Client() as client: ...` [S1]。如果不使用上下文管理器，也可以显式调用 `.close()` 关闭连接池 [S1]。对于异步客户端，可以使用 `async with httpx.AsyncClient()` 进行上下文管理，或使用 `await client.aclose()` 显式关闭 [S2]。,,
+H030,服务端用的是 Starlette，要把上游的响应一边接收一边转发给浏览器。,"### Streaming responses
+
+The `AsyncClient.stream(method, url, ...)` method is an async context block.
+
+```pycon
+>>> client = httpx.AsyncClient()
+>>> async with client.stream('GET', 'https://www.example.com/') as response:
+...     async for chunk in response.aiter_bytes():
+...         ...
+```
+
+The async response streaming methods are:
+
+* `Response.aread()` - For conditionally reading a response inside a stream block.
+* `Response.aiter_bytes()` - For streaming the response content as bytes.
+* `Response.aiter_text()` - For streaming the response content as text.
+* `Response.aiter_lines()` - For streaming the response content as lines of text.
+* `Response.aiter_raw()` - For streaming the raw response bytes, without applying content decoding.
+* `Response.aclose()` - For closing the response. You don't usually need this, since `.stream` block closes the response automatically on exit.
+
+For situations when context block usage is not practical, it is possible to enter ""manual mode"" by sending a [`Request` instance](advanced/clients.md#request-instances) using `client.send(..., stream=True)`.
+
+Example in the context of forwarding the response to a streaming web endpoint with [Starlette](https://www.starlette.io):
+
+```python
+import httpx
+from starlette.background import BackgroundTask
+from starlette.responses import StreamingResponse
+
+client = httpx.AsyncClient()
+
+async def home(request):
+    req = client.build_request(""GET"", ""https://www.example.com/"")
+    r = await client.send(req, stream=True)
+    return StreamingResponse(r.aiter_text(), background=BackgroundTask(r.aclose))
+```
+
+!!! warning
+    When using this ""manual streaming mode"", it is your duty as a developer to make sure that `Response.aclose()` is called eventually. Failing to do so would leave connections open, most likely resulting in resource leaks down the line.
+
+","可以用 httpx 的“手动流式模式”配合 Starlette 的 StreamingResponse 实现边接收边转发：先用 client.build_request 构造请求，再用 await client.send(req, stream=True) 拿到流式响应，然后把 r.aiter_text() 交给 StreamingResponse，并通过 BackgroundTask(r.aclose) 在响应结束后关闭上游连接 [S1]。示例代码如下 [S1]：
+
+```python
+import httpx
+from starlette.background import BackgroundTask
+from starlette.responses import StreamingResponse
+
+client = httpx.AsyncClient()
+
+async def home(request):
+    req = client.build_request(""GET"", ""https://www.example.com/"")
+    r = await client.send(req, stream=True)
+    return StreamingResponse(r.aiter_text(), background=BackgroundTask(r.aclose))
+```
+
+注意：使用这种手动流式模式时，开发者必须确保最终调用 Response.aclose()，否则连接会保持打开，很可能导致资源泄漏 [S1]。另外，可用的异步流式方法包括 aiter_bytes()、aiter_text()、aiter_lines()、aiter_raw() 等，可按需选择 [S1]。",,
+H031,Basic 认证是加密的吗？一般应该在什么条件下使用？,"## Basic authentication
+
+HTTP basic authentication is an unencrypted authentication scheme that uses a simple encoding of the username and password in the request `Authorization` header. Since it is unencrypted it should typically only be used over `https`, although this is not strictly enforced.
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""finley"", password=""secret"")
+>>> client = httpx.Client(auth=auth)
+>>> response = client.get(""https://httpbin.org/basic-auth/finley/secret"")
+>>> response
+<Response [200 OK]>
+```
+
+",Basic 认证不是加密的：文档明确指出它是“an unencrypted authentication scheme”，只是把用户名和密码做简单编码后放进请求的 `Authorization` 头 [S1]。因此一般应只在 `https` 连接上使用，文档也说明这一点并非被强制要求 [S1]。作为对比，Digest 认证提供加密，可用于未加密的 `http` 连接 [S3]。,,
+H032,访问 http 地址被服务器跳到 https，结果拿到的是空内容，这是怎么回事？,"## Redirection and History
+
+By default, HTTPX will **not** follow redirects for all HTTP methods, although
+this can be explicitly enabled.
+
+For example, GitHub redirects all HTTP requests to HTTPS.
+
+```pycon
+>>> r = httpx.get('http://github.com/')
+>>> r.status_code
+301
+>>> r.history
+[]
+>>> r.next_request
+<Request('GET', 'https://github.com/')>
+```
+
+You can modify the default redirection handling with the `follow_redirects` parameter:
+
+```pycon
+>>> r = httpx.get('http://github.com/', follow_redirects=True)
+>>> r.url
+URL('https://github.com/')
+>>> r.status_code
+200
+>>> r.history
+[<Response [301 Moved Permanently]>]
+```
+
+The `history` property of the response can be used to inspect any followed redirects.
+It contains a list of any redirect responses that were followed, in the order
+in which they were made.
+
+",根据文档，HTTPX 默认不会对所有 HTTP 方法自动跟随重定向，需要显式启用。GitHub 会把所有 HTTP 请求重定向到 HTTPS，例如请求 http://github.com/ 会得到 301 状态码，且 r.history 为空，r.next_request 指向 https://github.com/ [S3]。如果希望自动跟随跳转，需要设置 follow_redirects=True，此时 r.url 会变为 https://github.com/，状态码为 200，r.history 中会包含 301 响应 [S3]。因此，访问 http 地址被服务器跳到 https 后拿到空内容，很可能是因为没有启用 follow_redirects，客户端只收到了 301 重定向响应而没有继续请求 https 地址；可以设置 follow_redirects=True 让 HTTPX 自动跟随跳转，并通过 response.history 检查已跟随的重定向 [S3]。,,
+H033,HTTPS_PROXY 和 ALL_PROXY 分别作用于哪些请求？,"### `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`
+
+Valid values: A URL to a proxy
+
+`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` set the proxy to be used for `http`, `https`, or all requests respectively.
+
+```bash
+export HTTP_PROXY=http://my-external-proxy.com:1234
+
+# This request will be sent through the proxy
+python -c ""import httpx; httpx.get('http://example.com')""
+
+# This request will be sent directly, as we set `trust_env=False`
+python -c ""import httpx; httpx.get('http://example.com', trust_env=False)""
+
+```
+
+",根据文档，`HTTPS_PROXY` 用于设置 `https` 请求所使用的代理，`ALL_PROXY` 用于设置所有请求所使用的代理 [S1]。,,
+H034,我要连续请求同一个网站很多次。一直用 httpx.get 和复用一个 Client，在连接复用和性能方面有什么区别？,"## Why use a Client?
+
+!!! note ""TL;DR""
+    If you do anything more than experimentation, one-off scripts, or prototypes, then you should use a `Client` instance.
+
+**More efficient usage of network resources**
+
+When you make requests using the top-level API as documented in the [Quickstart](../quickstart.md) guide, HTTPX has to establish a new connection _for every single request_ (connections are not reused). As the number of requests to a host increases, this quickly becomes inefficient.
+
+On the other hand, a `Client` instance uses [HTTP connection pooling](https://en.wikipedia.org/wiki/HTTP_persistent_connection). This means that when you make several requests to the same host, the `Client` will reuse the underlying TCP connection, instead of recreating one for every single request.
+
+This can bring **significant performance improvements** compared to using the top-level API, including:
+
+- Reduced latency across requests (no handshaking).
+- Reduced CPU usage and round-trips.
+- Reduced network congestion.
+
+**Extra features**
+
+`Client` instances also support features that aren't available at the top-level API, such as:
+
+- Cookie persistence across requests.
+- Applying configuration across all outgoing requests.
+- Sending requests through HTTP proxies.
+- Using [HTTP/2](../http2.md).
+
+The other sections on this page go into further detail about what you can do with a `Client` instance.
+
+",两者在连接复用和性能上有明显区别。使用顶层 API（如 httpx.get）时，HTTPX 必须为每一个请求建立新连接，连接不会被复用；随着对同一主机的请求数量增加，这种方式会很快变得低效 [S1]。而 Client 实例使用 HTTP 连接池，对同一主机发起多次请求时会复用底层 TCP 连接，而不是为每个请求重新创建连接 [S1]。因此，与顶层 API 相比，复用 Client 能带来显著的性能提升，包括减少请求间的延迟（无需握手）、降低 CPU 使用和往返次数、减少网络拥塞 [S1]。文档也建议：如果超出实验、一次性脚本或原型的范围，就应使用 Client 实例 [S1]。,,
+H035,HTTPX 默认会跟随重定向吗？默认超时又是多少？,"## Redirection and History
+
+By default, HTTPX will **not** follow redirects for all HTTP methods, although
+this can be explicitly enabled.
+
+For example, GitHub redirects all HTTP requests to HTTPS.
+
+```pycon
+>>> r = httpx.get('http://github.com/')
+>>> r.status_code
+301
+>>> r.history
+[]
+>>> r.next_request
+<Request('GET', 'https://github.com/')>
+```
+
+You can modify the default redirection handling with the `follow_redirects` parameter:
+
+```pycon
+>>> r = httpx.get('http://github.com/', follow_redirects=True)
+>>> r.url
+URL('https://github.com/')
+>>> r.status_code
+200
+>>> r.history
+[<Response [301 Moved Permanently]>]
+```
+
+The `history` property of the response can be used to inspect any followed redirects.
+It contains a list of any redirect responses that were followed, in the order
+in which they were made.
+
+
+---
+## Timeouts
+
+HTTPX defaults to including reasonable timeouts for all network operations,
+meaning that if a connection is not properly established then it should always
+raise an error rather than hanging indefinitely.
+
+The default timeout for network inactivity is five seconds. You can modify the
+value to be more or less strict:
+
+```pycon
+>>> httpx.get('https://github.com/', timeout=0.001)
+```
+
+You can also disable the timeout behavior completely...
+
+```pycon
+>>> httpx.get('https://github.com/', timeout=None)
+```
+
+For advanced timeout management, see [Timeout fine-tuning](advanced/timeouts.md#fine-tuning-the-configuration).
+
+
+---
+HTTPX is careful to enforce timeouts everywhere by default.
+
+The default behavior is to raise a `TimeoutException` after 5 seconds of
+network inactivity.
+
+","HTTPX 默认不会跟随重定向：""By default, HTTPX will **not** follow redirects for all HTTP methods, although this can be explicitly enabled.""[S3] 如需跟随重定向，可通过 `follow_redirects=True` 参数启用[S3]。默认超时方面，HTTPX 默认对所有网络操作设置合理超时，网络不活动的默认超时为 5 秒，超时后会抛出 `TimeoutException`[S1]；文档也说明 ""The default timeout for network inactivity is five seconds.""[S2]",,
+H036,建立连接可以等 60 秒，但读取、写入和等待连接池都只允许等 10 秒，HTTPX 应该怎么配置？,"## Fine tuning the configuration
+
+HTTPX also allows you to specify the timeout behavior in more fine grained detail.
+
+There are four different types of timeouts that may occur. These are **connect**,
+**read**, **write**, and **pool** timeouts.
+
+* The **connect** timeout specifies the maximum amount of time to wait until
+a socket connection to the requested host is established. If HTTPX is unable to connect
+within this time frame, a `ConnectTimeout` exception is raised.
+* The **read** timeout specifies the maximum duration to wait for a chunk of
+data to be received (for example, a chunk of the response body). If HTTPX is
+unable to receive data within this time frame, a `ReadTimeout` exception is raised.
+* The **write** timeout specifies the maximum duration to wait for a chunk of
+data to be sent (for example, a chunk of the request body). If HTTPX is unable
+to send data within this time frame, a `WriteTimeout` exception is raised.
+* The **pool** timeout specifies the maximum duration to wait for acquiring
+a connection from the connection pool. If HTTPX is unable to acquire a connection
+within this time frame, a `PoolTimeout` exception is raised. A related
+configuration here is the maximum number of allowable connections in the
+connection pool, which is configured by the `limits` argument.
+
+You can configure the timeout behavior for any of these values...
+
+```python
+# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+
+response = client.get('http://example.com/')
+```","可以使用 httpx.Timeout 分别设置各类超时：把默认超时设为 10 秒，并将 connect 单独设为 60 秒，这样连接超时为 60 秒，而读取、写入和连接池超时均为 10 秒。[S1]
+
+示例：
+```python
+timeout = httpx.Timeout(10.0, connect=60.0)
+client = httpx.Client(timeout=timeout)
+```[S1]",,
+H037,NO_PROXY 环境变量的取值格式是什么？,"### `NO_PROXY`
+
+Valid values: a comma-separated list of hostnames/urls
+
+`NO_PROXY` disables the proxy for specific urls
+
+```bash
+export HTTP_PROXY=http://my-external-proxy.com:1234
+export NO_PROXY=http://127.0.0.1,python-httpx.org
+
+# As in the previous example, this request will be sent through the proxy
+python -c ""import httpx; httpx.get('http://example.com')""
+
+# These requests will be sent directly, bypassing the proxy
+python -c ""import httpx; httpx.get('http://127.0.0.1:5000/my-api')""
+python -c ""import httpx; httpx.get('https://www.python-httpx.org')""
+```
+","NO_PROXY 的取值格式是逗号分隔的主机名/URL 列表（a comma-separated list of hostnames/urls），用于对特定 URL 禁用代理 [S1]。例如：export NO_PROXY=http://127.0.0.1,python-httpx.org [S1]。",,
+H038,我从 requests 迁移过来，requests.Session 在 HTTPX 中对应什么？,"!!! hint
+    If you are coming from Requests, `httpx.Client()` is what you can use instead of `requests.Session()`.
+
+",如果你从 Requests 迁移过来，HTTPX 中对应 `requests.Session()` 的是 `httpx.Client()` [S1]。,,
+H039,我在一个 for 循环里每次都新建客户端去发请求，这样写有问题吗？,"### Opening and closing clients
+
+Use `async with httpx.AsyncClient()` if you want a context-managed client...
+
+```python
+async with httpx.AsyncClient() as client:
+    ...
+```
+
+!!! warning
+    In order to get the most benefit from connection pooling, make sure you're not instantiating multiple client instances - for example by using `async with` inside a ""hot loop"". This can be achieved either by having a single scoped client that's passed throughout wherever it's needed, or by having a single global client instance.
+
+Alternatively, use `await client.aclose()` if you want to close a client explicitly:
+
+```python
+client = httpx.AsyncClient()
+...
+await client.aclose()
+```
+
+
+---
+## Why use a Client?
+
+!!! note ""TL;DR""
+    If you do anything more than experimentation, one-off scripts, or prototypes, then you should use a `Client` instance.
+
+**More efficient usage of network resources**
+
+When you make requests using the top-level API as documented in the [Quickstart](../quickstart.md) guide, HTTPX has to establish a new connection _for every single request_ (connections are not reused). As the number of requests to a host increases, this quickly becomes inefficient.
+
+On the other hand, a `Client` instance uses [HTTP connection pooling](https://en.wikipedia.org/wiki/HTTP_persistent_connection). This means that when you make several requests to the same host, the `Client` will reuse the underlying TCP connection, instead of recreating one for every single request.
+
+This can bring **significant performance improvements** compared to using the top-level API, including:
+
+- Reduced latency across requests (no handshaking).
+- Reduced CPU usage and round-trips.
+- Reduced network congestion.
+
+**Extra features**
+
+`Client` instances also support features that aren't available at the top-level API, such as:
+
+- Cookie persistence across requests.
+- Applying configuration across all outgoing requests.
+- Sending requests through HTTP proxies.
+- Using [HTTP/2](../http2.md).
+
+The other sections on this page go into further detail about what you can do with a `Client` instance.
+
+",有问题。在循环里每次新建客户端，就无法复用连接池，每个请求都要重新建立连接，请求越多效率越低。文档建议：只要不是实验、一次性脚本或原型，就应该使用 Client 实例；Client 实例会使用 HTTP 连接池，对同一主机的多次请求会复用底层 TCP 连接，而不是每个请求都重建，因此能显著降低延迟、减少 CPU 开销和往返次数、减轻网络拥塞 [S1]。正确做法是在循环外创建一个 Client 并复用，例如用 with httpx.Client() as client: 在其中循环调用 client.get(...) [S2]。,,
+H040,响应没有声明编码时 HTTPX 怎么处理？我能手动指定解码用的编码吗？,"## Response Content
+
+HTTPX will automatically handle decoding the response content into Unicode text.
+
+```pycon
+>>> r = httpx.get('https://www.example.org/')
+>>> r.text
+'<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
+```
+
+You can inspect what encoding will be used to decode the response.
+
+```pycon
+>>> r.encoding
+'UTF-8'
+```
+
+In some cases the response may not contain an explicit encoding, in which case HTTPX
+will attempt to automatically determine an encoding to use.
+
+```pycon
+>>> r.encoding
+None
+>>> r.text
+'<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
+```
+
+If you need to override the standard behaviour and explicitly set the encoding to
+use, then you can do that too.
+
+```pycon
+>>> r.encoding = 'ISO-8859-1'
+```
+
+",当响应没有声明编码时，HTTPX 会尝试自动确定要使用的编码，此时 r.encoding 为 None，但 r.text 仍能正常解码出文本 [S1]。你也可以手动指定解码所用的编码，例如 r.encoding = 'ISO-8859-1' [S1]。,,
+H041,账号密码不想写在代码里，想放在家目录的配置文件中按主机自动匹配。,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+","可以使用 HTTPX 的 NetRC 认证：`.netrc` 配置文件允许把认证凭据与指定主机关联，当请求的主机在 netrc 文件中时，会自动使用 HTTP basic authentication 携带用户名和密码 [S1]。默认会读取用户家目录下的 `.netrc` 文件，用法为 `auth = httpx.NetRCAuth()`，然后 `client = httpx.Client(auth=auth)` [S1]。也可以显式指定路径：`httpx.NetRCAuth(file=""/path/to/.netrc"")`，或通过 `NETRC` 环境变量配置路径 [S1]。文件内容按主机匹配，例如 `machine example.org` 下写 `login` 和 `password` [S1]。",,
+H042,自定义认证类需要读取请求体时，要额外设置什么？,"## Custom authentication schemes
+
+When issuing requests or instantiating a client, the `auth` argument can be used to pass an authentication scheme to use. The `auth` argument may be one of the following...
+
+* A two-tuple of `username`/`password`, to be used with basic authentication.
+* An instance of `httpx.BasicAuth()`, `httpx.DigestAuth()`, or `httpx.NetRCAuth()`.
+* A callable, accepting a request and returning an authenticated request instance.
+* An instance of subclasses of `httpx.Auth`.
+
+The most involved of these is the last, which allows you to create authentication flows involving one or more requests. A subclass of `httpx.Auth` should implement `def auth_flow(request)`, and yield any requests that need to be made...
+
+```python
+class MyCustomAuth(httpx.Auth):
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+        # Send the request, with a custom `X-Authentication` header.
+        request.headers['X-Authentication'] = self.token
+        yield request
+```
+
+If the auth flow requires more than one request, you can issue multiple yields, and obtain the response in each case...
+
+```python
+class MyCustomAuth(httpx.Auth):
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+      response = yield request
+      if response.status_code == 401:
+          # If the server issues a 401 response then resend the request,
+          # with a custom `X-Authentication` header.
+          request.headers['X-Authentication'] = self.token
+          yield request
+```
+
+Custom authentication classes are designed to not perform any I/O, so that they may be used with both sync and async client instances. If you are implementing an authentication scheme that requires the request body, then you need to indicate this on the class using a `requires_request_body` property.
+
+You will then be able to access `request.content` inside the `.auth_flow()` method.
+
+```python
+class MyCustomAuth(httpx.Auth):
+    requires_request_body = True
+
+    def __init__(self, token):
+        self.token = token
+
+    def auth_flow(self, request):
+      response = yield request
+      if response.status_code == 401:
+          # If the server issues a 401 response then resend the request,
+          # with a custom `X-Authentication` header.
+          request.headers['X-Authentication'] = self.sign_request(...)
+          yield request
+
+    def sign_request(self, request):
+        # Create a request signature, based on `request.method`, `request.url`,
+        # `request.headers`, and `request.content`.
+        ...
+```
+
+Similarly, if you are implementing a scheme that requires access to the response body, then use the `requires_response_body` property.   You will then be able to access response body properties and methods such as `response.content`, `response.text`, `response.json()`, etc.
+
+```python
+class MyCustomAuth(httpx.Auth):
+    requires_response_body = True
+
+    def __init__(self, access_token, refresh_token, refresh_url):
+        self.access_token = access_token
+        self.refresh_token = refresh_token
+        self.refresh_url = refresh_url
+
+    def auth_flow(self, request):
+        request.headers[""X-Authentication""] = self.access_token
+        response = yield request
+
+        if response.status_code == 401:
+            # If the server issues a 401 response, then issue a request to
+            # refresh tokens, and resend the request.
+            refresh_response = yield self.build_refresh_request()
+            self.update_tokens(refresh_response)
+
+            request.headers[""X-Authentication""] = self.access_token
+            yield request
+
+    def build_refresh_request(self):
+        # Return an `httpx.Request` for refreshing tokens.
+        ...
+
+    def update_tokens(self, response):
+        # Update the `.access_token` and `.refresh_token` tokens
+        # based on a refresh response.
+        data = response.json()
+        ...
+```
+
+If you _do_ need to perform I/O other than HTTP requests, such as accessing a disk-based cache, or you need to use concurrency primitives, such as locks, then you should override `.sync_auth_flow()` and `.async_auth_flow()` (instead of `.auth_flow()`). The former will be used by `httpx.Client`, while the latter will be used by `httpx.AsyncClient`.
+
+```python
+import asyncio
+import threading
+import httpx
+
+
+class MyCustomAuth(httpx.Auth):
+    def __init__(self):
+        self._sync_lock = threading.RLock()
+        self._async_lock = asyncio.Lock()
+
+    def sync_get_token(self):
+        with self._sync_lock:
+            ...
+
+    def sync_auth_flow(self, request):
+        token = self.sync_get_token()
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+
+    async def async_get_token(self):
+        async with self._async_lock:
+            ...
+
+    async def async_auth_flow(self, request):
+        token = await self.async_get_token()
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+```
+
+If you only want to support one of the two methods, then you should still override it, but raise an explicit `RuntimeError`.
+
+```python
+import httpx
+import sync_only_library
+
+
+class MyCustomAuth(httpx.Auth):
+    def sync_auth_flow(self, request):
+        token = sync_only_library.get_token(...)
+        request.headers[""Authorization""] = f""Token {token}""
+        yield request
+
+    async def async_auth_flow(self, request):
+        raise RuntimeError(""Cannot use a sync authentication class with httpx.AsyncClient"")
+```",自定义认证类默认不执行任何 I/O，以便同时用于同步和异步客户端。如果认证方案需要读取请求体，需要在类上通过 `requires_request_body` 属性声明这一点 [S2]。声明后即可在 `.auth_flow()` 方法中访问 `request.content` [S2]。,,
+H043,程序有时候卡住不动，好像一直在等服务器回应，我想让它最多等几秒就放弃，怎么办？,"## Timeouts
+
+HTTPX defaults to including reasonable timeouts for all network operations,
+meaning that if a connection is not properly established then it should always
+raise an error rather than hanging indefinitely.
+
+The default timeout for network inactivity is five seconds. You can modify the
+value to be more or less strict:
+
+```pycon
+>>> httpx.get('https://github.com/', timeout=0.001)
+```
+
+You can also disable the timeout behavior completely...
+
+```pycon
+>>> httpx.get('https://github.com/', timeout=None)
+```
+
+For advanced timeout management, see [Timeout fine-tuning](advanced/timeouts.md#fine-tuning-the-configuration).
+
+
+---
+HTTPX is careful to enforce timeouts everywhere by default.
+
+The default behavior is to raise a `TimeoutException` after 5 seconds of
+network inactivity.
+
+
+---
+## Setting and disabling timeouts
+
+You can set timeouts for an individual request:
+
+```python
+# Using the top-level API:
+httpx.get('http://example.com/api/v1/example', timeout=10.0)
+
+# Using a client instance:
+with httpx.Client() as client:
+    client.get(""http://example.com/api/v1/example"", timeout=10.0)
+```
+
+Or disable timeouts for an individual request:
+
+```python
+# Using the top-level API:
+httpx.get('http://example.com/api/v1/example', timeout=None)
+
+# Using a client instance:
+with httpx.Client() as client:
+    client.get(""http://example.com/api/v1/example"", timeout=None)
+```
+
+
+---
+## Setting a default timeout on a client
+
+You can set a timeout on a client instance, which results in the given
+`timeout` being used as the default for requests made with this client:
+
+```python
+client = httpx.Client()              # Use a default 5s timeout everywhere.
+client = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.
+client = httpx.Client(timeout=None)  # Disable all timeouts by default.
+```
+
+","HTTPX 默认对所有网络操作都设置了超时，网络不活跃的默认超时是 5 秒，因此连接未正常建立时会抛出错误而不是无限挂起 [S1][S4]。你可以通过 timeout 参数把等待时间改短，例如 httpx.get('https://github.com/', timeout=0.001) [S1]；也可以在客户端上设置默认超时，例如 httpx.Client(timeout=10.0) 表示所有请求默认最多等 10 秒 [S3]。如果需要更细粒度控制，可以分别设置 connect、read、write、pool 四类超时，例如 httpx.Timeout(10.0, connect=60.0) [S2]。",,
+H044,如何给单次请求设置 URL 查询参数？同一个 key 想传多个值怎么写？,"## Passing Parameters in URLs
+
+To include URL query parameters in the request, use the `params` keyword:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': 'value2'}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+```
+
+To see how the values get encoding into the URL string, we can inspect the
+resulting URL that was used to make the request:
+
+```pycon
+>>> r.url
+URL('https://httpbin.org/get?key2=value2&key1=value1')
+```
+
+You can also pass a list of items as a value:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': ['value2', 'value3']}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+>>> r.url
+URL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')
+```
+
+","给单次请求设置 URL 查询参数，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}`，然后 `httpx.get('https://httpbin.org/get', params=params)` [S5]。同一个 key 想传多个值时，把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `...?key1=value1&key2=value2&key2=value3` [S5]。",,
+H045,HTTPX 的 Basic 认证和 Digest 认证各自是否加密？Digest 为什么会多一次往返？,"## Basic authentication
+
+HTTP basic authentication is an unencrypted authentication scheme that uses a simple encoding of the username and password in the request `Authorization` header. Since it is unencrypted it should typically only be used over `https`, although this is not strictly enforced.
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""finley"", password=""secret"")
+>>> client = httpx.Client(auth=auth)
+>>> response = client.get(""https://httpbin.org/basic-auth/finley/secret"")
+>>> response
+<Response [200 OK]>
+```
+
+
+---
+## Digest authentication
+
+HTTP digest authentication is a challenge-response authentication scheme. Unlike basic authentication it provides encryption, and can be used over unencrypted `http` connections. It requires an additional round-trip in order to negotiate the authentication. 
+
+```pycon
+>>> auth = httpx.DigestAuth(username=""olivia"", password=""secret"")
+>>> client = httpx.Client(auth=auth)
+>>> response = client.get(""https://httpbin.org/digest-auth/auth/olivia/secret"")
+>>> response
+<Response [200 OK]>
+>>> response.history
+[<Response [401 UNAUTHORIZED]>]
+```
+
+",Basic 认证不加密：文档称其为“unencrypted authentication scheme”，只是对用户名和密码做简单编码后放入请求的 Authorization 头，因此通常只应在 https 上使用 [S2]。Digest 认证提供加密，可用于未加密的 http 连接 [S1]。Digest 需要多一次往返，是因为它需要额外的往返来协商认证（challenge-response），文档示例中 response.history 里出现了一个 401 UNAUTHORIZED 响应 [S1]。,,
+H046,每次请求都要带同一个令牌，我不想在每个请求里都手写一遍。,"## Sharing configuration across requests
+
+Clients allow you to apply configuration to all outgoing requests by passing parameters to the `Client` constructor.
+
+For example, to apply a set of custom headers _on every request_:
+
+```pycon
+>>> url = 'http://httpbin.org/headers'
+>>> headers = {'user-agent': 'my-app/0.0.1'}
+>>> with httpx.Client(headers=headers) as client:
+...     r = client.get(url)
+...
+>>> r.json()['headers']['User-Agent']
+'my-app/0.0.1'
+```
+
+
+---
+## Merging of configuration
+
+When a configuration option is provided at both the client-level and request-level, one of two things can happen:
+
+- For headers, query parameters and cookies, the values are combined together. For example:
+
+```pycon
+>>> headers = {'X-Auth': 'from-client'}
+>>> params = {'client_id': 'client1'}
+>>> with httpx.Client(headers=headers, params=params) as client:
+...     headers = {'X-Custom': 'from-request'}
+...     params = {'request_id': 'request1'}
+...     r = client.get('https://example.com', headers=headers, params=params)
+...
+>>> r.request.url
+URL('https://example.com?client_id=client1&request_id=request1')
+>>> r.request.headers['X-Auth']
+'from-client'
+>>> r.request.headers['X-Custom']
+'from-request'
+```
+
+- For all other parameters, the request-level value takes priority. For example:
+
+```pycon
+>>> with httpx.Client(auth=('tom', 'mot123')) as client:
+...     r = client.get('https://example.com', auth=('alice', 'ecila123'))
+...
+>>> _, _, auth = r.request.headers['Authorization'].partition(' ')
+>>> import base64
+>>> base64.b64decode(auth)
+b'alice:ecila123'
+```
+
+If you need finer-grained control on the merging of client-level and request-level parameters, see [Request instances](#request-instances).
+
+
+---
+Authentication can either be included on a per-request basis...
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""username"", password=""secret"")
+>>> client = httpx.Client()
+>>> response = client.get(""https://www.example.com/"", auth=auth)
+```
+
+Or configured on the client instance, ensuring that all outgoing requests will include authentication credentials...
+
+```pycon
+>>> auth = httpx.BasicAuth(username=""username"", password=""secret"")
+>>> client = httpx.Client(auth=auth)
+>>> response = client.get(""https://www.example.com/"")
+```
+
+","可以在创建 Client 时把令牌作为默认请求头传入，这样该 Client 发出的所有请求都会自动带上这个头，无需每次手写。文档示例中展示了这种用法：先定义 headers = {""X-Api-Key"": ""..."", ""X-Client-ID"": ""ABC123""}，再用 httpx.Client(headers=headers) 创建客户端，之后通过 client.build_request 构建的请求中就能读到 request.headers[""X-Client-ID""] 为 ""ABC123"" [S2]。文档也说明 Client 支持“Applying configuration across all outgoing requests”，即把配置应用到所有发出的请求 [S3]。如果令牌属于认证场景，还可以使用 auth 参数传入认证方案，例如自定义 httpx.Auth 子类，在 auth_flow 中为每个请求设置 request.headers['X-Authentication'] = self.token [S4]。",,
+H047,用 AsyncClient 发送流式请求体时，生成器有什么要求？,"### Streaming requests
+
+When sending a streaming request body with an `AsyncClient` instance, you should use an async bytes generator instead of a bytes generator:
+
+```python
+async def upload_bytes():
+    ...  # yield byte content
+
+await client.post(url, content=upload_bytes())
+```
+
+","使用 AsyncClient 发送流式请求体时，应使用异步字节生成器（async bytes generator），而不是普通的字节生成器 [S1]。例如可以定义一个 async def 生成器函数，在其中 yield 字节内容，然后将其作为 content 参数传给 client.post(url, content=upload_bytes()) [S1]。",,
+H048,用 AsyncClient 发送流式请求体时，生成器有什么要求？,"### Streaming requests
+
+When sending a streaming request body with an `AsyncClient` instance, you should use an async bytes generator instead of a bytes generator:
+
+```python
+async def upload_bytes():
+    ...  # yield byte content
+
+await client.post(url, content=upload_bytes())
+```
+
+","使用 AsyncClient 发送流式请求体时，应使用异步字节生成器（async bytes generator），而不是普通的字节生成器 [S1]。例如可以定义一个 async def 生成器函数，在其中 yield 字节内容，然后将其作为 content 参数传给 client.post(url, content=upload_bytes()) [S1]。",,
+H049,怎么判断响应状态码是不是 200？有没有不用写数字的写法？,"## Response Status Codes
+
+We can inspect the HTTP status code of the response:
+
+```pycon
+>>> r = httpx.get('https://httpbin.org/get')
+>>> r.status_code
+200
+```
+
+HTTPX also includes an easy shortcut for accessing status codes by their text phrase.
+
+```pycon
+>>> r.status_code == httpx.codes.OK
+True
+```
+
+We can raise an exception for any responses which are not a 2xx success code:
+
+```pycon
+>>> not_found = httpx.get('https://httpbin.org/status/404')
+>>> not_found.status_code
+404
+>>> not_found.raise_for_status()
+Traceback (most recent call last):
+  File ""/Users/tomchristie/GitHub/encode/httpcore/httpx/models.py"", line 837, in raise_for_status
+    raise HTTPStatusError(message, response=self)
+httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+```
+
+Any successful response codes will return the `Response` instance rather than raising an exception.
+
+```pycon
+>>> r.raise_for_status()
+```
+
+The method returns the response instance, allowing you to use it inline. For example:
+
+```pycon
+>>> r = httpx.get('...').raise_for_status()
+>>> data = httpx.get('...').raise_for_status().json()
+```
+
+",可以直接读取 `r.status_code` 来判断，例如 `r.status_code` 会返回 200 [S1]。如果不想写数字，HTTPX 提供了按状态码文本短语访问的快捷方式，可以写成 `r.status_code == httpx.codes.OK`，该表达式返回 True [S1]。,,
+H050,HTTPX 能自动解压哪些响应压缩格式？brotli 和 zstd 需要额外安装什么？,"## Binary Response Content
+
+The response content can also be accessed as bytes, for non-text responses:
+
+```pycon
+>>> r.content
+b'<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
+```
+
+Any `gzip` and `deflate` HTTP response encodings will automatically
+be decoded for you. If `brotlipy` is installed, then the `brotli` response
+encoding will be supported. If `zstandard` is installed, then `zstd`
+response encodings will also be supported.
+
+For example, to create an image from binary data returned by a request, you can use the following code:
+
+```pycon
+>>> from PIL import Image
+>>> from io import BytesIO
+>>> i = Image.open(BytesIO(r.content))
+```
+
+",HTTPX 会自动解码 gzip 和 deflate 两种 HTTP 响应编码；brotli 编码需要安装 brotlipy 后才支持，zstd 编码需要安装 zstandard 后才支持。[S1],,

@@ -1,0 +1,18 @@
+[project]
+name = "deerflow-extension-qa-diagnostics"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "deerflow-extension-api>=0.2.3,<0.3",
+    "httpx>=0.28,<1",
+]
+
+[project.entry-points."deerflow.extensions"]
+qa_diagnostics = "qa_diagnostics:install"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qa_diagnostics"]

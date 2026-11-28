@@ -1,0 +1,1186 @@
+{
+  "version": 2,
+  "snapshot_id": "httpx-0.28.1-a85542731e95-sections-v1",
+  "chunks_sha256": "950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169",
+  "notes": "v1 的 12 条为人工校验题；其余为 LLM 依据语料起草的题目和证据标注，review_status=draft_llm，使用前需人工逐条复核。evidence_groups 中每个组至少命中一个片段即视为该组被找到；unanswerable 题没有证据组，只用于拒答评测。",
+  "cases": [
+    {
+      "case_id": "D01",
+      "split": "dev",
+      "question": "我不想让 HTTPX 使用系统环境变量中配置的代理。请给出配置参数，以及客户端和单次请求的写法。",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D02",
+      "split": "dev",
+      "question": "我要连续请求同一个网站很多次。一直用 httpx.get 和复用一个 Client，在连接复用和性能方面有什么区别？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D03",
+      "split": "dev",
+      "question": "建立连接可以等 60 秒，但读取、写入和等待连接池都只允许等 10 秒，HTTPX 应该怎么配置？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D04",
+      "split": "dev",
+      "question": "HTTPX 怎样把连接总数限制为 10，最多保留 5 个空闲连接？空闲连接默认多久过期？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D05",
+      "split": "dev",
+      "question": "使用 AsyncClient.send(..., stream=True) 手动转发响应时，怎样避免连接泄漏？另外，并发请求等待连接池中的连接时，由哪种超时控制等待时间？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D06",
+      "split": "dev",
+      "question": "Client 配置了一组 headers 和 params，单次请求又传入其他 headers 和 params，它们会合并吗？如果两处都设置 auth，又以哪个为准？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D07",
+      "split": "dev",
+      "question": "HTTPX 请求返回了 301，却没有继续访问新地址。怎样开启自动跳转，并查看中间经过了哪些重定向响应？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "D08",
+      "split": "dev",
+      "question": "HTTPX 要通过 SOCKS5 代理发请求，需要额外安装什么？客户端的代理地址怎么写？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "T01",
+      "split": "test",
+      "question": "用 HTTPX 上传文件时，怎样指定上传后的文件名和内容类型，同时附带普通表单字段？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "T02",
+      "split": "test",
+      "question": "用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "T03",
+      "split": "test",
+      "question": "我要提交一个包含布尔值和列表的嵌套数据结构，希望服务端收到 JSON，httpx.post 应该使用哪个参数？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "T04",
+      "split": "test",
+      "question": "HTTPX 中请求发送失败和收到错误 HTTP 状态，分别应该捕获什么异常？raise_for_status 在这里起什么作用？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "human_verified"
+    },
+    {
+      "case_id": "S01",
+      "split": "dev",
+      "question": "HTTPX 默认的网络不活动超时是多少秒？超时后会抛出什么异常？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S02",
+      "split": "test",
+      "question": "如何给单次请求设置 URL 查询参数？同一个 key 想传多个值怎么写？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S03",
+      "split": "dev",
+      "question": "响应没有声明编码时 HTTPX 怎么处理？我能手动指定解码用的编码吗？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S04",
+      "split": "test",
+      "question": "HTTPX 能自动解压哪些响应压缩格式？brotli 和 zstd 需要额外安装什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S05",
+      "split": "dev",
+      "question": "怎么给请求加自定义请求头，比如 User-Agent？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L124-L133",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S06",
+      "split": "dev",
+      "question": "提交 HTML 表单那种 form 编码的数据，用哪个参数？同一个字段有多个值怎么传？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S07",
+      "split": "test",
+      "question": "想直接把原始字节作为请求体发送，应该用哪个参数？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S08",
+      "split": "dev",
+      "question": "怎么判断响应状态码是不是 200？有没有不用写数字的写法？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S09",
+      "split": "test",
+      "question": "响应头的键区分大小写吗？同名响应头有多个值时怎么表示？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S10",
+      "split": "dev",
+      "question": "下载大文件时不想一次性读进内存，怎样逐行读取响应内容？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S11",
+      "split": "dev",
+      "question": "怎么读取服务器设置的 cookie？又怎么在请求里带上 cookie？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L384-L414"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S12",
+      "split": "test",
+      "question": "Digest 认证在 HTTPX 中怎么使用？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S13",
+      "split": "dev",
+      "question": "在异步代码中发 HTTP 请求需要用 HTTPX 的哪个类？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S14",
+      "split": "test",
+      "question": "AsyncClient 不使用 async with 时，怎样显式关闭？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S15",
+      "split": "dev",
+      "question": "用 AsyncClient 发送流式请求体时，生成器有什么要求？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S16",
+      "split": "dev",
+      "question": "HTTPX 支持哪些异步运行环境？它怎么决定用哪一个？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S17",
+      "split": "test",
+      "question": "使用 trio 作为异步后端需要满足什么前提？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S18",
+      "split": "dev",
+      "question": "Client 的 base_url 参数有什么作用？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S19",
+      "split": "test",
+      "question": "我从 requests 迁移过来，requests.Session 在 HTTPX 中对应什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S20",
+      "split": "dev",
+      "question": "推荐用什么方式确保 Client 的连接被正确清理？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L32-L50"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S21",
+      "split": "dev",
+      "question": "想让一个 Client 上的所有请求默认超时 10 秒，或者全部禁用超时，怎么写？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S22",
+      "split": "test",
+      "question": "HTTPX 连接池默认最多允许多少个连接？默认保留多少个 keep-alive 连接？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S23",
+      "split": "dev",
+      "question": "代理服务器需要用户名和密码时，HTTPX 怎么配置？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S24",
+      "split": "test",
+      "question": "HTTP 代理的 forwarding 和 tunnelling 有什么区别？访问 HTTPS 网站用的是哪种？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S25",
+      "split": "dev",
+      "question": "Basic 认证是加密的吗？一般应该在什么条件下使用？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S26",
+      "split": "dev",
+      "question": "怎样显示下载进度？为什么不能直接拿 response.content 的长度和 Content-Length 比较？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S27",
+      "split": "test",
+      "question": "上传大文件时想显示上传进度，HTTPX 文档给出的做法是什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S28",
+      "split": "dev",
+      "question": "multipart 上传时把文件名设为 None 会有什么效果？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S29",
+      "split": "test",
+      "question": "一次请求要在同一个表单字段 images 下上传两张图片，files 参数怎么写？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "S30",
+      "split": "dev",
+      "question": "自定义认证类需要读取请求体时，要额外设置什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ]
+      ],
+      "category": "single_fact",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K01",
+      "split": "dev",
+      "question": "NO_PROXY 环境变量的取值格式是什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K02",
+      "split": "test",
+      "question": "HTTPS_PROXY 和 ALL_PROXY 分别作用于哪些请求？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K03",
+      "split": "dev",
+      "question": "PoolTimeout 是在什么情况下抛出的？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K04",
+      "split": "test",
+      "question": "num_bytes_downloaded 属性是做什么用的？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K05",
+      "split": "dev",
+      "question": "httpx.NetRCAuth() 不传参数时读取哪个文件？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K06",
+      "split": "dev",
+      "question": "aiter_raw 和 aiter_bytes 有什么区别？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K07",
+      "split": "test",
+      "question": "iter_raw 会不会对 gzip 内容进行解码？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K08",
+      "split": "dev",
+      "question": "response.next_request 在什么时候会有值？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K09",
+      "split": "test",
+      "question": "keepalive_expiry 参数的含义和默认值是什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K10",
+      "split": "dev",
+      "question": "HTTPStatusError 异常对象上有哪些属性？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K11",
+      "split": "dev",
+      "question": "AsyncHTTPTransport 的 retries 参数怎么用？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K12",
+      "split": "test",
+      "question": "httpx[socks] 这个安装选项是做什么的？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K13",
+      "split": "dev",
+      "question": "httpx.Auth 子类的 auth_flow 方法里，yield 起什么作用？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K14",
+      "split": "test",
+      "question": "build_request 和 send 搭配使用适合什么场景？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "K15",
+      "split": "dev",
+      "question": "ConnectTimeout 和 ReadTimeout 分别代表什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ]
+      ],
+      "category": "keyword",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P01",
+      "split": "dev",
+      "question": "程序有时候卡住不动，好像一直在等服务器回应，我想让它最多等几秒就放弃，怎么办？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L6-L29",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P02",
+      "split": "test",
+      "question": "公司网络必须经过一台中转服务器才能访问外网，HTTPX 里该怎么设置？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P03",
+      "split": "dev",
+      "question": "每次请求都要带同一个令牌，我不想在每个请求里都手写一遍。",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P04",
+      "split": "test",
+      "question": "接口返回 404 的时候，我希望程序直接报错，而不是当成正常结果继续往下走。",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P05",
+      "split": "dev",
+      "question": "访问 http 地址被服务器跳到 https，结果拿到的是空内容，这是怎么回事？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P06",
+      "split": "dev",
+      "question": "我在一个 for 循环里每次都新建客户端去发请求，这样写有问题吗？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P07",
+      "split": "test",
+      "question": "服务器返回的数据是 JSON，怎么直接拿到 Python 对象？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P08",
+      "split": "dev",
+      "question": "只想给某一个请求去掉客户端上统一设置的某个请求头，怎么做？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P09",
+      "split": "test",
+      "question": "本机的某些地址不想走代理，其他地址照常走代理，有办法吗？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P10",
+      "split": "dev",
+      "question": "我想同时发很多个请求，但又不想开很多线程。",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P11",
+      "split": "dev",
+      "question": "服务端用的是 Starlette，要把上游的响应一边接收一边转发给浏览器。",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "P12",
+      "split": "test",
+      "question": "账号密码不想写在代码里，想放在家目录的配置文件中按主机自动匹配。",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ]
+      ],
+      "category": "paraphrase",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M01",
+      "split": "dev",
+      "question": "Client 上配置了 auth，单次请求又传了另一个 auth，最终用哪个？另外怎样给 Client 设置默认超时？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M02",
+      "split": "test",
+      "question": "HTTPX 的 Basic 认证和 Digest 认证各自是否加密？Digest 为什么会多一次往返？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M03",
+      "split": "dev",
+      "question": "怎样把 HTTP 和 HTTPS 流量分别发给两个不同的代理？另外 SOCKS 代理需要额外安装什么？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M04",
+      "split": "test",
+      "question": "用 AsyncClient 时请求方法要怎么调用？流式读取响应又该用哪些方法？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46"
+        ],
+        [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M05",
+      "split": "dev",
+      "question": "环境变量里的代理配置是怎么生效的？如果只想让某个请求忽略所有环境变量，怎么写？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+        ],
+        [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M06",
+      "split": "dev",
+      "question": "上传文件时想附带普通表单字段，同时显示上传进度，分别怎么做？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M07",
+      "split": "test",
+      "question": "读取超时和连接池等待超时分别是什么意思？连接池最大连接数又在哪里配置？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M08",
+      "split": "dev",
+      "question": "网络错误和 4xx/5xx 错误分别抛什么异常？开启自动跳转后，怎么查看中间的跳转响应？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M09",
+      "split": "test",
+      "question": "HTTPX 默认会跟随重定向吗？默认超时又是多少？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ],
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M10",
+      "split": "dev",
+      "question": "用 .netrc 认证时怎么通过 NETRC 环境变量指定路径？另外怎样让 Client 的所有请求都带上认证？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M11",
+      "split": "dev",
+      "question": "响应体被 gzip 压缩时，下载进度应该用哪个属性统计？如果想拿到未解码的原始字节呢？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "M12",
+      "split": "test",
+      "question": "用 Client 发请求时 headers 和 params 怎么合并？Client 还有哪些请求级别不支持的配置，比如 base_url？",
+      "evidence_groups": [
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"
+        ],
+        [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145"
+        ]
+      ],
+      "category": "multi_intent",
+      "answerable": true,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U01",
+      "split": "dev",
+      "question": "HTTPX 怎样开启 HTTP/2？需要安装什么额外依赖？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U02",
+      "split": "test",
+      "question": "HTTPX 中如何关闭 SSL 证书校验，或者指定自定义 CA 证书？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U03",
+      "split": "dev",
+      "question": "HTTPX 的 event hooks 怎么用来记录每次请求和响应？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U04",
+      "split": "test",
+      "question": "怎么用 MockTransport 在单元测试里模拟 HTTPX 的响应？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U05",
+      "split": "dev",
+      "question": "怎么从 HTTPX 的 Response 对象拿到这次请求花了多长时间？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U06",
+      "split": "dev",
+      "question": "如何通过 HTTPX_LOG_LEVEL 环境变量打开调试日志？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U07",
+      "split": "test",
+      "question": "ASGITransport 的 root_path 和 client 参数应该怎么配置？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    },
+    {
+      "case_id": "U08",
+      "split": "dev",
+      "question": "HTTPX 0.28.1 最低支持哪个 Python 版本？",
+      "evidence_groups": [],
+      "category": "unanswerable",
+      "answerable": false,
+      "review_status": "draft_llm"
+    }
+  ]
+}

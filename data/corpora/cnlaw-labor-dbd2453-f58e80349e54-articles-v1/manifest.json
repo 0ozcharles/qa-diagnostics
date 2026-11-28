@@ -1,0 +1,160 @@
+{
+  "snapshot_id": "cnlaw-labor-dbd2453-f58e80349e54-articles-v1",
+  "created_at": "2026-11-09T14:50:26.494084-08:00",
+  "domain": "劳动社保法律法规",
+  "language": "zh",
+  "source_repository": "https://github.com/LawRefBook/Laws",
+  "source_version": "dbd245370eb7a0bd2319bce04df5b45f71310467",
+  "corpus_sha256": "f58e80349e54a2ff718a5b9975b5e5c3214c61fc3c06ddf3d02439a2bf26e39c",
+  "splitter": "law_articles_v1",
+  "document_count": 14,
+  "chunk_count": 751,
+  "article_count": 734,
+  "max_chunk_chars": 777,
+  "license_note": "法律、行政法规文本不适用著作权法（《著作权法》第五条）。镜像仓库未声明许可证，仅用于获取文本；以国家法律法规数据库 https://flk.npc.gov.cn 为准。",
+  "known_gaps": [
+    "个人所得税法的两张税率表在镜像中只有标题与注释，没有表格正文。"
+  ],
+  "documents": [
+    {
+      "document_id": "cnlaw:labor-law@2018-12-29",
+      "title": "中华人民共和国劳动法",
+      "version_date": "2018-12-29",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E5%8A%B3%E5%8A%A8%E6%B3%95%282018-12-29%29.md",
+      "raw_path": "raw/社会法/劳动法(2018-12-29).md",
+      "sha256": "7889a77c4ab3def068bd398c53bdb1f1887d287d92513970cd8f52ab40a8065f",
+      "chunk_count": 108,
+      "article_count": 107
+    },
+    {
+      "document_id": "cnlaw:labor-contract-law@2012-12-28",
+      "title": "中华人民共和国劳动合同法",
+      "version_date": "2012-12-28",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%282012-12-28%29.md",
+      "raw_path": "raw/社会法/劳动合同法(2012-12-28).md",
+      "sha256": "35b23c0e602e99f08d3f0491a576cc61ef44bb3ddee9bcf853a04992541701e6",
+      "chunk_count": 99,
+      "article_count": 98
+    },
+    {
+      "document_id": "cnlaw:labor-contract-law-regulation@2008-09-18",
+      "title": "中华人民共和国劳动合同法实施条例",
+      "version_date": "2008-09-18",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B%282008-09-18%29.md",
+      "raw_path": "raw/行政法规/劳动合同法实施条例(2008-09-18).md",
+      "sha256": "80fd76f96f8b94986eab4afe45412fe2d210a4310a8c8008fc384ae52c67987d",
+      "chunk_count": 39,
+      "article_count": 38
+    },
+    {
+      "document_id": "cnlaw:labor-dispute-arbitration-law@2007-12-29",
+      "title": "中华人民共和国劳动争议调解仲裁法",
+      "version_date": "2007-12-29",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E8%B0%83%E8%A7%A3%E4%BB%B2%E8%A3%81%E6%B3%95%282007-12-29%29.md",
+      "raw_path": "raw/诉讼与非诉讼程序法/劳动争议调解仲裁法(2007-12-29).md",
+      "sha256": "6b5582d24ed618d8888e6ee34bf416f8ffc6513ef95014beb1b8b890757351b9",
+      "chunk_count": 55,
+      "article_count": 54
+    },
+    {
+      "document_id": "cnlaw:employment-promotion-law@2015-04-24",
+      "title": "中华人民共和国就业促进法",
+      "version_date": "2015-04-24",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E5%B0%B1%E4%B8%9A%E4%BF%83%E8%BF%9B%E6%B3%95%282015-04-24%29.md",
+      "raw_path": "raw/社会法/就业促进法(2015-04-24).md",
+      "sha256": "cd22e439c37c151e955c56989b123f3591a807377c5284df00d39358ad395051",
+      "chunk_count": 70,
+      "article_count": 69
+    },
+    {
+      "document_id": "cnlaw:social-insurance-law@2018-12-29",
+      "title": "中华人民共和国社会保险法",
+      "version_date": "2018-12-29",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%99%A9%E6%B3%95%282018-12-29%29.md",
+      "raw_path": "raw/社会法/社会保险法(2018-12-29).md",
+      "sha256": "193b78b64dd8c0930cf5abb6575198839f8874c8568c0c2a8b3bce834e24244d",
+      "chunk_count": 99,
+      "article_count": 98
+    },
+    {
+      "document_id": "cnlaw:work-injury-insurance-regulation@2010-12-20",
+      "title": "工伤保险条例",
+      "version_date": "2010-12-20",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%B7%A5%E4%BC%A4%E4%BF%9D%E9%99%A9%E6%9D%A1%E4%BE%8B%282010-12-20%29.md",
+      "raw_path": "raw/行政法规/工伤保险条例(2010-12-20).md",
+      "sha256": "3d2d2d02e21e67389f7dac07f8aa537dd82ec61f34d6c027cbd819d0946d590f",
+      "chunk_count": 68,
+      "article_count": 67
+    },
+    {
+      "document_id": "cnlaw:unemployment-insurance-regulation@1999-01-22",
+      "title": "失业保险条例",
+      "version_date": "1999-01-22",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%A4%B1%E4%B8%9A%E4%BF%9D%E9%99%A9%E6%9D%A1%E4%BE%8B%281999-01-22%29.md",
+      "raw_path": "raw/行政法规/失业保险条例(1999-01-22).md",
+      "sha256": "9ebd0fd2e7bae4e17efe77553d31e15bfb1c78c1151dc94b2a6d2b6038da438b",
+      "chunk_count": 34,
+      "article_count": 33
+    },
+    {
+      "document_id": "cnlaw:paid-annual-leave-regulation@2007-12-14",
+      "title": "职工带薪年休假条例",
+      "version_date": "2007-12-14",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E8%81%8C%E5%B7%A5%E5%B8%A6%E8%96%AA%E5%B9%B4%E4%BC%91%E5%81%87%E6%9D%A1%E4%BE%8B%282007-12-14%29.md",
+      "raw_path": "raw/行政法规/职工带薪年休假条例(2007-12-14).md",
+      "sha256": "be449df2c6f6307f039d50ce6d79089a3d7196934f926aaf86165f212d93cf0b",
+      "chunk_count": 11,
+      "article_count": 10
+    },
+    {
+      "document_id": "cnlaw:female-employee-protection-regulation@2012-04-28",
+      "title": "女职工劳动保护特别规定",
+      "version_date": "2012-04-28",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%A5%B3%E8%81%8C%E5%B7%A5%E5%8A%B3%E5%8A%A8%E4%BF%9D%E6%8A%A4%E7%89%B9%E5%88%AB%E8%A7%84%E5%AE%9A%282012-04-28%29.md",
+      "raw_path": "raw/行政法规/女职工劳动保护特别规定(2012-04-28).md",
+      "sha256": "273f920922dfead0bceb886e8a4cb35acf346c6e32f5f90944eb6ea44e47b219",
+      "chunk_count": 18,
+      "article_count": 16
+    },
+    {
+      "document_id": "cnlaw:housing-provident-fund-regulation@2026-08-10",
+      "title": "住房公积金管理条例",
+      "version_date": "2026-08-10",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E4%BD%8F%E6%88%BF%E5%85%AC%E7%A7%AF%E9%87%91%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B%282026-08-10%29.md",
+      "raw_path": "raw/行政法规/住房公积金管理条例(2026-08-10).md",
+      "sha256": "8af0fe2ddfe292f49b2d470bf66ad63ae3ab4fd9d1165058bfa58cad022f0d60",
+      "chunk_count": 51,
+      "article_count": 50
+    },
+    {
+      "document_id": "cnlaw:individual-income-tax-law@2018-08-31",
+      "title": "中华人民共和国个人所得税法",
+      "version_date": "2018-08-31",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E7%BB%8F%E6%B5%8E%E6%B3%95/%E4%B8%AA%E4%BA%BA%E6%89%80%E5%BE%97%E7%A8%8E%E6%B3%95%282018-08-31%29.md",
+      "raw_path": "raw/经济法/个人所得税法(2018-08-31).md",
+      "sha256": "1982e13b955e699b5d7d5ad09f775ae0200d532295c4bcb370bfbaf9b2b27796",
+      "chunk_count": 25,
+      "article_count": 22
+    },
+    {
+      "document_id": "cnlaw:individual-income-tax-law-regulation@2018-12-18",
+      "title": "中华人民共和国个人所得税法实施条例",
+      "version_date": "2018-12-18",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E4%B8%AA%E4%BA%BA%E6%89%80%E5%BE%97%E7%A8%8E%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B%282018-12-18%29.md",
+      "raw_path": "raw/行政法规/个人所得税法实施条例(2018-12-18).md",
+      "sha256": "3e0eb54c81ad70f3090ded28ee1784701155e8a94827ca813781d6090330df9c",
+      "chunk_count": 37,
+      "article_count": 36
+    },
+    {
+      "document_id": "cnlaw:labor-security-supervision-regulation@2004-11-01",
+      "title": "劳动保障监察条例",
+      "version_date": "2004-11-01",
+      "source_url": "https://github.com/LawRefBook/Laws/blob/dbd245370eb7a0bd2319bce04df5b45f71310467/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%8A%B3%E5%8A%A8%E4%BF%9D%E9%9A%9C%E7%9B%91%E5%AF%9F%E6%9D%A1%E4%BE%8B%282004-11-01%29.md",
+      "raw_path": "raw/行政法规/劳动保障监察条例(2004-11-01).md",
+      "sha256": "0dcb0ef9c82d673e495af6625af285eb49b93ce00a27d805a015d7cf48075895",
+      "chunk_count": 37,
+      "article_count": 36
+    }
+  ]
+}

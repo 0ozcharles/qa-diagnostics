@@ -1,0 +1,87 @@
+{
+  "key": "natural-hybrid_enhanced-M08",
+  "elapsed_seconds": 15.233,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 2
+    },
+    "total_calls": 4,
+    "tokens": {
+      "input": 102669,
+      "output": 1595,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "e42088f1-f6bf-4f8d-ac8c-ce245a3b3661",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题含两个子问题。异常部分历史 top-5 的 S1（quickstart.md L492-L544）已完整覆盖并进入模型输入，回答正确。跳转子问题（如何查看跟随跳转后的中间响应）所需证据 quickstart.md L415-L447「Redirection and History」在历史检索中完全未出现：该运行采用 decompose_round_robin_v1 拆分检索，跳转子查询返回的 5 个 chunk 及模型输入的 S1-S5 均无此片段；补充检索两次同快照均以第一命中该块，属历史检索未取得答案证据。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答对跳转子问题声明「提供的资料中没有相关说明」，这一表述限于实际输入 S1-S5 的范围，是合理的；但问答分解器生成的子查询措辞偏向「自动跳转/中间响应」而缺少 history、follow_redirects 等文档词面，可能是该子查询未命中 L415-L447 的原因之一，具体归因未证实。",
+      "原回答中 4xx/5xx 部分的三条引用均逐字取自 S1，且与 Exception 段落一致：RequestError 含 .request、HTTPStatusError 由 raise_for_status() 抛出并含 .request/.response、HTTPError 为共同基类，未见与证据冲突或无据断言。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "网络错误：HTTPX 在发起请求过程中发生的错误由 RequestError 表示，它是这类异常的父类，并带有 .request 属性 [E1]。4xx/5xx 响应：HTTPX 不会因为状态码而自动抛异常，而会返回 Response；需要显式调用 response.raise_for_status()，遇到非 2xx 成功码时抛出 HTTPStatusError，该异常同时带有 .request 和 .response 属性 [E1]。RequestError 与 HTTPStatusError 的共同基类是 HTTPError，可以用它一次捕获这两类错误 [E1]。\n\n查看跟随跳转后的中间响应：httpx 默认不跟随重定向，可通过 follow_redirects=True 显式开启；开启后最终响应（如状态码 200）的 r.history 属性是一个列表，按跟随顺序保存了所有被跟随的跳转响应（例如 <Response [301 Moved Permanently]>），可据此逐个查看中间跳转响应 [E2]。未跟随跳转时，r.history 为空列表，重定向目标可通过 r.next_request 查看 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+        "quote": "The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.\nThese exceptions include both a `.request` and a `.response` attribute."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+        "quote": "You can modify the default redirection handling with the `follow_redirects` parameter:"
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+        "quote": "The `history` property of the response can be used to inspect any followed redirects.\nIt contains a list of any redirect responses that were followed, in the order\nin which they were made."
+      },
+      {
+        "ref": "E4",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+        "quote": ">>> r.history\n[]\n>>> r.next_request\n<Request('GET', 'https://github.com/')>"
+      }
+    ],
+    "limitations": [
+      "历史检索为 enhanced/[decompose_round_robin_v1]，补充为 dense_cosine_exact（candidate_depth=20，reranker=null）；两次补充均命中 quickstart.md L415-L447（dense_score 0.6088 与 0.6607，rank 1），且 snapshot_id 与 chunks_sha256（950b6fc1…）与历史一致，故该块在历史运行时已存在于语料，但它在历史任何子查询结果中都未出现；排序融合或分解策略导致漏检的具体机制未经证实。",
+      "补充检索仅覆盖跳转子问题，未复现历史多路检索的分路排名；E2-E4 引自同一 chunk 的三个不同连续片段，不是整节全文的连续引用。",
+      "原答案中 HTTPError 等其余结论来自 S1 未被改写的段落，本诊断仅以 E1 代表该块，未逐条引用 S1 的全部三句原文。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

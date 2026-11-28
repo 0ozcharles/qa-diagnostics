@@ -1,0 +1,80 @@
+{
+  "key": "natural-dense_fast-M08",
+  "elapsed_seconds": 9.963,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 53190,
+      "output": 1154,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "38a6df79-2da2-4cf2-a1bc-71af1dc75332",
+    "primary_issue": "retrieval_miss",
+    "summary": "原回答的第一部分（网络错误抛 RequestError、4xx/5xx 需 raise_for_status 才抛 HTTPStatusError、共同基类 HTTPError）正确，且由历史输入 S4 逐字支持。第二部分的拒答不合理：文档 quickstart.md L415-L447「Redirection and History」说明 r.history 可查看跟随跳转的中间响应，该片段在历史 top-5 中缺失，本次同版本语料补充检索以 rank 1 命中，属检索未取得证据的理想答案。",
+    "original_abstention": "unreasonable",
+    "other_findings": [
+      "原回答对第二部分只说「提供的资料中没有相关内容」，这仅是针对本次输入片段的陈述，不能推广为知识库整体没有该内容；文档中确有专门章节说明。",
+      "历史检索的 5 个片段中有 2 个是超时相关内容（timeouts.md L1-L5、quickstart.md L448-L468、timeouts.md L41-L71 共 3 个），与跳转和异常主题无关，属检索噪声；模型未使用它们，未影响第一部分作答。",
+      "原回答未提及默认不跟随跳转，也未指出 r.next_request 可用于预看下一跳，属信息不完整的缺失，不算错误断言。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "网络错误与 4xx/5xx 异常的对应关系：网络错误会抛出 RequestError，它是发起 HTTP 请求过程中发生的所有异常的父类，这些异常带有 .request 属性 [E1]；4xx/5xx 这类非 2xx 响应本身不会自动抛异常，需要调用 response.raise_for_status() 才会抛出 HTTPStatusError，该异常同时带有 .request 和 .response 属性 [E1]；两者共同的基类是 HTTPError，可以用它统一捕获这两类错误 [E1]。注意 raise_for_status() 对成功响应会返回 Response 实例本身，可链式调用 [E2]。\n\n查看自动跳转后的中间跳转响应：HTTPX 默认不跟随重定向，需要显式传入 follow_redirects=True 才会跟随 [E3]。开启后，最终响应的 history 属性包含所有已跟随的重定向响应，按发生的先后顺序排列，可用它检查中间的跳转响应 [E3]。文档示例中 httpx.get('http://github.com/', follow_redirects=True) 的 r.history 为 [<Response [301 Moved Permanently]>]，而默认请求的 r.history 为空列表、r.next_request 指向下一跳请求 [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+        "quote": "The `RequestError` class is a superclass that encompasses any exception that occurs\nwhile issuing an HTTP request. These exceptions include a `.request` attribute."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+        "quote": "The method returns the response instance, allowing you to use it inline. For example:"
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+        "quote": "The `history` property of the response can be used to inspect any followed redirects.\nIt contains a list of any redirect responses that were followed, in the order\nin which they were made."
+      }
+    ],
+    "limitations": [
+      "E3 来自本次补充检索（dense_cosine_exact，candidate_depth=20、reranker=null），历史运行使用的是 fast 模式且只留有 top-5 结果；两者 snapshot_id 与 chunks_sha256 一致，但排序路径不同，无法据此断言原始运行中该片段更靠后的候选里是否存在。",
+      "本次补充检索只返回 top-5，未覆盖历史候选集之外的排位，因此不能确定历史检索为何未取到 L415-L447，也不能归因于排序、过滤或索引机制。",
+      "E3 的引用摘录是 L415-L447 片段末尾的连续句段，不含其前面的代码示例原文；修正答案中转述的 history 示例内容来自该片段其余部分，未另列逐字引用。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

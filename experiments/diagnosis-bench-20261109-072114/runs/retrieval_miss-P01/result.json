@@ -1,0 +1,74 @@
+{
+  "key": "retrieval_miss-P01",
+  "elapsed_seconds": 11.806,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 80064,
+      "output": 1537,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "c3a76952-9c4f-4716-91c1-07e255113691",
+    "primary_issue": "no_issue",
+    "summary": "原问题询问如何让程序在等待服务器回应时最多等几秒就放弃（即设置超时）。历史 hybrid 检索（fast 模式，bm25_rank 均为 null）的 top-5 中排名第 1 的是 timeouts.md L41-L71（Fine tuning the configuration），该片段以逐字原文进入模型输入，回答了 connect/read/write/pool 四类超时，并给出 httpx.Timeout(10.0, connect=60.0) 示例。回答只引用 S1，把 read 超时解释为“等待接收数据块的最长时间，超时抛 ReadTimeout”，并建议“若只想限制等待服务器回应的时长，可把 read 超时设为几秒”，说明它与 read 的定义、Timeout 构造器以及 model input 一致，citation_check 通过，未发现冲突或无依据的断言。就回答的准确性而言，未发现明确问题；唯一的变化是缺了“默认超时 5 秒”和“更简单的 timeout=X 写法”这两项便利补充，这属于增益而非缺陷。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答结尾建议“可把 read 超时设为几秒”，但未给出 httpx.Timeout(..., read=...) 的完整写法，也未提及默认已为 5 秒（timeouts.md L1-L5，仅补充检索可见），属于答案可完善性而非错误。",
+      "历史 top-5 中有 3 条（async.md L13-L27、L33-L46，clients.md L1-L3）和 1 条（quickstart.md L305-L335）与超时问题无关，说明检索精度一般；但关键证据排在第 1 名，因此不影响作答。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "HTTPX 默认已为所有网络操作设置了合理的超时，网络不活动 5 秒后会抛出 TimeoutException，因此不会无限挂起 [E2]。若要按自己的秒数限制等待，可以在单个请求上指定：httpx.get('http://example.com/api/v1/example', timeout=10.0)，或使用客户端实例 client.get(..., timeout=10.0)；也可以在客户端上设置默认值：client = httpx.Client(timeout=10.0) [E3]。更细粒度的控制可以用 httpx.Timeout：超时分为 connect、read、write、pool 四类，其中 read 超时指等待接收数据块（如响应体）的最长时间，超时会抛出 ReadTimeout 异常 [E1]；例如 timeout = httpx.Timeout(10.0, connect=60.0) 后 client = httpx.Client(timeout=timeout) [E1]。由于“卡住等服务器回应”通常对应 read 阶段，可把 read 设置为数秒（如 httpx.Timeout(10.0, read=3.0)）；timeout=None 则完全禁用超时 [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "* The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+        "quote": "The default timeout for network inactivity is five seconds. You can modify the\nvalue to be more or less strict:\n\n```pycon\n>>> httpx.get('https://github.com/', timeout=0.001)\n```"
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40",
+        "quote": "client = httpx.Client()              # Use a default 5s timeout everywhere.\nclient = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.\nclient = httpx.Client(timeout=None)  # Disable all timeouts by default."
+      }
+    ],
+    "limitations": [
+      "历史检索为 hybrid 快速模式（fast，bm25_rank 全为 null，dense_rank 主导），补充检索为 dense_cosine_exact，两种模式的排序不可直接对比；history 与补充的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）和 chunks_sha256（950b6fc1…）一致，因此版本一致，但补充检索中排名第 1、2、4、5 的分块（quickstart.md L448-L468、timeouts.md L1-L5、L30-L40、L6-L29）均未出现在历史 top-5 中，只能作为补充证据，不能视为历史运行时的证据。",
+      "补充检索只查看了一次 top_k=5（至多 6 个分块），覆盖范围有限；因此不能据此断定历史检索遗漏了哪部分语料，也不能证明这是排序、过滤或索引机制导致的。",
+      "bm25_rank 为 null 的具体原因（BM25 通道未产出结果或未参与融合）无法从记录中验证，属于未确认项。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

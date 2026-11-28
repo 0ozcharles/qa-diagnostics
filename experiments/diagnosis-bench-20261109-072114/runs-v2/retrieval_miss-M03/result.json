@@ -1,0 +1,80 @@
+{
+  "key": "retrieval_miss-M03",
+  "elapsed_seconds": 11.639,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 72965,
+      "output": 1569,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4eee76d4-5ffb-4c2c-9976-a56e6d785269",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题分两部分：一是怎样把 HTTP 与 HTTPS 流量分别交给两个不同代理，二是 SOCKS 代理需要额外安装什么。历史 fast/hybrid top_k=5 取回的片段中，只有 SOCKS 一节（S1，proxies.md L68-L83）能完整回答第二问；第一问的答案在 proxies.md L8-L37「HTTP Proxies」里，该节给出了用 mounts 字典为 \"http://\" 和 \"https://\" 分别指定不同代理的示例，但历史检索没有取回这一节，因此原问答成「资料中没有说明分别路由」。按语料快照，这一节确实存在，所以归为 retrieval_miss；五个历史片段都作为 S1–S5 进入了模型输入，且 chunk_id 一致，不存在 context_loss，第二问的回答有充分证据支持。",
+    "original_abstention": "unreasonable",
+    "other_findings": [
+      "历史检索的 S4（authentication.md L87-L232「Custom authentication schemes」）和 S5（clients.md L76-L91「Sharing configuration across requests」）与问题无关，属于检索噪声，回答也没有使用它们。",
+      "原回答说「资料中没有说明如何将 HTTP 和 HTTPS 流量分别路由到两个不同的代理」，这个判断只是针对当时提供的片段成立，不能推广成整个知识库都缺少这项说明。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "可以，用 Client 的 mounts 字典按协议前缀分别指定代理即可（对应 proxies.md L8-L37）：\n\n```python\nproxy_mounts = {\n    \"http://\": httpx.HTTPTransport(proxy=\"http://localhost:8030\"),\n    \"https://\": httpx.HTTPTransport(proxy=\"http://localhost:8031\"),\n}\n\nwith httpx.Client(mounts=proxy_mounts) as client:\n    ...\n```\n\n也就是说，把 `\"http://\"` 键映射到第一个代理的 `httpx.HTTPTransport`，把 `\"https://\"` 键映射到第二个代理的 `httpx.HTTPTransport`，再把这个字典传给 `mounts` [E1]。如果只是把全部流量（HTTP 和 HTTPS）交给同一个代理，直接传 `proxy` 参数，例如 `httpx.Client(proxy=\"http://localhost:8030\")` 就够了 [E1]。注意：代理 URL 的 scheme 表示的是「怎么连到代理」；对 `https://` 这个键来说，代理 URL 通常也应使用 `http://`。原因是 HTTP 代理需要先和代理服务器建立连接，而多数代理只支持用 HTTP 连接（文档里的 Gotcha 提示）[E1]；HTTPS 站点走 HTTP 代理时用的是隧道（tunnelling）机制 [E2]。\n\n关于 SOCKS 代理：这是可选功能，需要先安装额外的第三方库，命令是 `$ pip install httpx[socks]`；安装后可以这样配置客户端：`httpx.Client(proxy='socks5://user:pass@host:port')` [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+        "quote": "For more advanced use cases, pass a mounts `dict`. For example, to route HTTP and HTTPS requests to 2 different proxies, respectively located at `http://localhost:8030`, and `http://localhost:8031`, pass a `dict` of proxy URLs:"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+        "quote": "**Tunnelling**: the proxy establishes a TCP connection to the server on your behalf, and the client reuses this connection to send the request and receive the response. This is known as an [HTTP Tunnel](https://en.wikipedia.org/wiki/HTTP_tunnel). This mechanism is how you can access websites that use HTTPS from an HTTP proxy (the client \"upgrades\" the connection to HTTPS by performing the TLS handshake with the server over the TCP connection provided by the proxy)."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+        "quote": "This is an optional feature that requires an additional third-party library be installed before use."
+      }
+    ],
+    "limitations": [
+      "补充检索用的是 dense_cosine_exact（candidate_depth=20，reranker=null），历史运行用的是 fast/hybrid，两者快照已经核对：snapshot_id 都是 httpx-0.28.1-a85542731e95-sections-v1，chunks_sha256 都是 950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169。因此 E1 可以确认是同一版本的语料，但它是补充检索结果，不属于历史输入证据。",
+      "历史检索为什么漏掉 proxies.md L8-L37，是排序、过滤、索引还是其他环节导致的，无法从本次记录确认。",
+      "E1 的引文只覆盖该片段中说明 mounts 用途的那一段，没有包含后面的代码块和 Gotcha 提示；修正答案中的代码和「代理 URL 通常用 http://」的说明不在这段引文内。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

@@ -1,0 +1,94 @@
+{
+  "key": "retrieval_miss-P01",
+  "elapsed_seconds": 9.68,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 50644,
+      "output": 1302,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "c3a76952-9c4f-4716-91c1-07e255113691",
+    "primary_issue": "no_issue",
+    "summary": "历史检索（hybrid/fast，top_k=5）排名第 1 的 timeouts.md L41-L71 说明了 connect、read、write、pool 四类超时，并给出 httpx.Timeout(10.0, connect=60.0) 与 httpx.Client(timeout=timeout) 的示例，这些都被实际模型输入完整保留为 S1；回答中关于四类超时、read 超时会抛出 ReadTimeout，以及代码示例的表述，与原文字面一致，两条引用也都能在 S1 原文中逐字找到，citation_check 与 first_attempt_check 均通过。另有补充检索发现的「默认 5 秒」与「按请求级别设置 timeout」，属于文档中存在但历史 top-5 未返回的内容；由于原回答并未断言不存在这一默认值，所以这不算需求未满足，仅记为可补充的信息。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答只覆盖客户端级 timeout 配置，未提及快问快答式的请求级写法（如 httpx.get(url, timeout=10.0)）和默认 5 秒超时值，这些内容在补充检索的 quickstart.md L448-L468 与 timeouts.md L30-L40 中有明确原文，属可选补充而非错误。",
+      "历史 rank 2 至 rank 5（async.md 两段、quickstart.md Response Headers、clients.md hint）与超时问题基本无关，模型未引用，属检索噪声。",
+      "「好像一直在等服务器回应」这一现象，文档只给出 read 超时作为对应机制；这种把「等待服务器回应」对应到 read 超时的判断是合理推断，而非文档逐字表述。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "原回答已可用且无需修改。若需更完整，可补充：[E1] 说明 HTTPX 默认对网络不活动就是 5 秒超时，可用 httpx.get('https://github.com/', timeout=0.001) 收紧；[E2] 说明也可按单个请求设置，如 httpx.get('http://example.com/api/v1/example', timeout=10.0)；[E3] 说明要限制「等待服务器回应」的时长，应设置 read 超时，超时会抛出 ReadTimeout。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "# A client with a 60s timeout for connecting, and a 10s timeout elsewhere.\ntimeout = httpx.Timeout(10.0, connect=60.0)\nclient = httpx.Client(timeout=timeout)"
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+        "quote": "The default timeout for network inactivity is five seconds. You can modify the\nvalue to be more or less strict:"
+      },
+      {
+        "ref": "E4",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L6-L29",
+        "quote": "# Using the top-level API:\nhttpx.get('http://example.com/api/v1/example', timeout=10.0)"
+      },
+      {
+        "ref": "E5",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40",
+        "quote": "client = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere."
+      }
+    ],
+    "limitations": [
+      "历史检索为 hybrid 快速模式（top_k=5）；补充检索为 dense_cosine_exact（candidate_depth=20、reranker=null）。两者 snapshot_id 与 chunks_sha256 相同（httpx-0.28.1-a85542731e95-sections-v1 / 950b6fc1…），语料一致；但模式差异仍可能影响排名，补充结果为本次新增，不能当作历史运行时的证据。",
+      "补充检索仅一次、top_k=5，覆盖范围受限于返回的 timeouts.md 与 quickstart.md 片段，未穷举全库其他超时相关内容。",
+      "补充片段中「默认 5 秒」「请求级 timeout」未被历史检索取得，是否为排序、过滤或索引造成无法确认。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true,
+    "E5": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": null,
+  "final_outcome": "partially_correct"
+}

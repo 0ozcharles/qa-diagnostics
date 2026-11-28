@@ -1,0 +1,2211 @@
+{
+  "created_at": "2026-11-09T14:56:03.768682-08:00",
+  "snapshot_id": "cnlaw-labor-dbd2453-f58e80349e54-articles-v1",
+  "chunks_sha256": "952d37e74998e07bbc398ce2eccf245064cd410f6d56b71969b98afdbfe2fb14",
+  "seed": 42,
+  "category_plan": {
+    "single_fact": 50,
+    "numeric": 35,
+    "paraphrase": 35,
+    "keyword": 15,
+    "multi_intent": 35,
+    "unanswerable": 30
+  },
+  "params": {
+    "min_chars": 40,
+    "n_candidates": 3,
+    "candidate_min_sim": 0.7,
+    "pair_ranks": [
+      1,
+      10
+    ],
+    "pair_max_sim": 0.85
+  },
+  "neighbor_top1_similarity": {
+    "p10": 0.8068,
+    "median": 0.8659,
+    "p90": 0.9246
+  },
+  "items": [
+    {
+      "item_id": "N01",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L113-L113"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L99-L103",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L105-L105",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L215-L215"
+      }
+    },
+    {
+      "item_id": "N02",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L227-L239"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L133-L141",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197"
+      }
+    },
+    {
+      "item_id": "N03",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L173-L173",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L121-L121"
+      }
+    },
+    {
+      "item_id": "N04",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L105-L105"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L215-L215",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L73-L81",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213"
+      }
+    },
+    {
+      "item_id": "N05",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L31-L31"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L487-L491",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L33-L33"
+      }
+    },
+    {
+      "item_id": "N06",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19"
+      ],
+      "candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L205-L207",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+      }
+    },
+    {
+      "item_id": "N07",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L189-L191"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L231-L231",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201"
+      }
+    },
+    {
+      "item_id": "N08",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L47-L49"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L389-L389",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L53-L53"
+      }
+    },
+    {
+      "item_id": "N09",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L265-L265"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L269-L269",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L263-L263"
+      }
+    },
+    {
+      "item_id": "N10",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L165-L165"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L149-L149",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139"
+      }
+    },
+    {
+      "item_id": "N11",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L431-L433"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L23-L25",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L27-L27",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L21-L21"
+      }
+    },
+    {
+      "item_id": "N12",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L101-L103",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L107-L109"
+      }
+    },
+    {
+      "item_id": "N13",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163"
+      ],
+      "candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L47-L49",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L167-L167"
+      }
+    },
+    {
+      "item_id": "N14",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L27-L29"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L267-L267",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L31-L33",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25"
+      }
+    },
+    {
+      "item_id": "N15",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L335-L339"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L189-L191",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L397-L397"
+      }
+    },
+    {
+      "item_id": "N16",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L205-L207"
+      ],
+      "candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+      }
+    },
+    {
+      "item_id": "N17",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L101-L105"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L87-L89",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L107-L107",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L93-L95"
+      }
+    },
+    {
+      "item_id": "N18",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L233-L233"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L219-L229",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L183-L187"
+      }
+    },
+    {
+      "item_id": "N19",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L455-L455"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L281-L281",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L119-L119"
+      }
+    },
+    {
+      "item_id": "N20",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L83-L91"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107"
+      }
+    },
+    {
+      "item_id": "N21",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L99-L105"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L101-L101",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L109-L109",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L97-L99"
+      }
+    },
+    {
+      "item_id": "N22",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L135-L135"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L275-L279",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L119-L119"
+      }
+    },
+    {
+      "item_id": "N23",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L89-L91"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L93-L95",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L183-L191",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L83-L87"
+      }
+    },
+    {
+      "item_id": "N24",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L23-L25"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L27-L27",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L431-L433",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L21-L21"
+      }
+    },
+    {
+      "item_id": "N25",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L119-L125"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L199-L205",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77"
+      }
+    },
+    {
+      "item_id": "N26",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L397-L397"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L403-L403",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L299-L303",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L393-L393"
+      }
+    },
+    {
+      "item_id": "N27",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161"
+      }
+    },
+    {
+      "item_id": "N28",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L135-L137"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L121-L121",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L123-L131",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+      }
+    },
+    {
+      "item_id": "N29",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L141-L143",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197"
+      }
+    },
+    {
+      "item_id": "N30",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L399-L399",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L177-L179"
+      }
+    },
+    {
+      "item_id": "N31",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L97-L99"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L55-L65",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L49-L49",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L35-L35"
+      }
+    },
+    {
+      "item_id": "N32",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165"
+      }
+    },
+    {
+      "item_id": "N33",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L265-L267"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L437-L441",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L259-L259",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261"
+      }
+    },
+    {
+      "item_id": "N34",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L219-L219"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L239-L239",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L347-L347",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+      }
+    },
+    {
+      "item_id": "N35",
+      "category": "numeric",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L341-L341"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L393-L393",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319"
+      }
+    },
+    {
+      "item_id": "M01",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L361-L361",
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L413-L415"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L355-L355",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L357-L359",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L357-L359",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L355-L355"
+      }
+    },
+    {
+      "item_id": "M02",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L33-L33",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L15-L15"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L53-L57",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L59-L59",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185"
+      }
+    },
+    {
+      "item_id": "M03",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L351-L353",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L11-L13",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L203-L209",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L63-L77",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "B3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L89-L95"
+      }
+    },
+    {
+      "item_id": "M04",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L271-L271",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L321-L323"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L129-L131",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L277-L277",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L129-L131"
+      }
+    },
+    {
+      "item_id": "M05",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L235-L241",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L187-L187"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L195-L201",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L253-L253",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L73-L73"
+      }
+    },
+    {
+      "item_id": "M06",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L421-L421",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L143-L143"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L363-L365",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L31-L31",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L33-L35",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L241-L241",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L165-L165",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L107-L107"
+      }
+    },
+    {
+      "item_id": "M07",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L83-L91",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L193-L195",
+        "B2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L49-L55"
+      }
+    },
+    {
+      "item_id": "M08",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L411-L411",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L303-L303"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L417-L417",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L313-L319",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155",
+        "B1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L325-L325",
+        "B3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L53-L57"
+      }
+    },
+    {
+      "item_id": "M09",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L145-L145",
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L115-L115"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L147-L147",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+        "B1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L113-L113",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273"
+      }
+    },
+    {
+      "item_id": "M10",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L67-L67",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L319-L319"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L37-L37",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L49-L59",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L69-L69",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L317-L317",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L313-L315",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L361-L361"
+      }
+    },
+    {
+      "item_id": "M11",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17",
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L59-L77",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L217-L217",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L13-L13",
+        "B1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L59-L77",
+        "B2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+      }
+    },
+    {
+      "item_id": "M12",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L155-L157",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L79-L81",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L81-L87",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191",
+        "B2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      }
+    },
+    {
+      "item_id": "M13",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L23-L27",
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L87-L91",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L19-L21",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17",
+        "B1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99",
+        "B2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L59-L77"
+      }
+    },
+    {
+      "item_id": "M14",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L17-L19",
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L71-L73"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L65-L67",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L79-L95",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L159-L161",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45"
+      }
+    },
+    {
+      "item_id": "M15",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L219-L229",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L223-L225"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L233-L233",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201",
+        "B1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L111-L111",
+        "B2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L49-L59",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213"
+      }
+    },
+    {
+      "item_id": "M16",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L133-L135",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L159-L159",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "B2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      }
+    },
+    {
+      "item_id": "M17",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L349-L349",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L11-L13",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147"
+      }
+    },
+    {
+      "item_id": "M18",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L375-L375",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L165-L165"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L385-L387",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L383-L383",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L377-L379",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L185-L185",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L169-L169",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L195-L195"
+      }
+    },
+    {
+      "item_id": "M19",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L379-L379",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L419-L419"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L357-L359",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L381-L383",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L17-L19",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L403-L413",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L417-L417",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L381-L383"
+      }
+    },
+    {
+      "item_id": "M20",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L181-L183",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L215-L215",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191",
+        "B2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261",
+        "B3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L259-L259"
+      }
+    },
+    {
+      "item_id": "M21",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L15-L17",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L261-L261"
+      ],
+      "candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L57-L105",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L9-L9",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L271-L271",
+        "B2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L57-L105",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163"
+      }
+    },
+    {
+      "item_id": "M22",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L421-L421"
+      }
+    },
+    {
+      "item_id": "M23",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L421-L421",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L153-L153",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209"
+      }
+    },
+    {
+      "item_id": "M24",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L29-L29",
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L391-L395"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L35-L35",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L13-L13",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L31-L31",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L413-L415"
+      }
+    },
+    {
+      "item_id": "M25",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L355-L355",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L27-L31"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L373-L377",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L361-L361",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L363-L371",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L329-L331",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L33-L35",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L373-L377"
+      }
+    },
+    {
+      "item_id": "M26",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L215-L215",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L167-L167"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L211-L213",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L221-L231",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L149-L149",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L165-L165"
+      }
+    },
+    {
+      "item_id": "M27",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L159-L163",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L165-L179",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263",
+        "B2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L259-L259",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L473-L475"
+      }
+    },
+    {
+      "item_id": "M28",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L275-L275",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L257-L269",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L137-L137",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L139-L141"
+      }
+    },
+    {
+      "item_id": "M29",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L33-L33",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337",
+        "B2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L335-L335"
+      }
+    },
+    {
+      "item_id": "M30",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L479-L479",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L401-L401"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L477-L477",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397"
+      }
+    },
+    {
+      "item_id": "M31",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341",
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L343-L343",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L75-L87",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337",
+        "B3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L29-L29"
+      }
+    },
+    {
+      "item_id": "M32",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L165-L179",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L101-L101"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L159-L163",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L159-L163",
+        "B2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L99-L99",
+        "B3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L113-L117"
+      }
+    },
+    {
+      "item_id": "M33",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L111-L115",
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L45-L45"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L121-L133",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L435-L435",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L125-L125",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L281-L283",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L97-L97",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L47-L47"
+      }
+    },
+    {
+      "item_id": "M34",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L477-L477",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L457-L465",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L373-L381",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429"
+      }
+    },
+    {
+      "item_id": "M35",
+      "category": "multi_intent",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L175-L175",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L121-L123"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L153-L153",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L17-L17",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "B2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      }
+    },
+    {
+      "item_id": "F01",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L49-L55"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L193-L195",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      }
+    },
+    {
+      "item_id": "F02",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L29-L29",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63"
+      }
+    },
+    {
+      "item_id": "F03",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L39-L39"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L41-L45",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L99-L99"
+      }
+    },
+    {
+      "item_id": "F04",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L341-L353"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L141-L141",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L329-L331",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L325-L327"
+      }
+    },
+    {
+      "item_id": "F05",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13"
+      ],
+      "candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L9-L9",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L239-L239",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L41-L41"
+      }
+    },
+    {
+      "item_id": "F06",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L25-L33"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L49-L59",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L13-L17",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L35-L35"
+      }
+    },
+    {
+      "item_id": "F07",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L401-L401",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L479-L479",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397"
+      }
+    },
+    {
+      "item_id": "F08",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L49-L51"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L65-L67",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L53-L57",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L43-L47"
+      }
+    },
+    {
+      "item_id": "F09",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L37-L37",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L117-L117"
+      }
+    },
+    {
+      "item_id": "F10",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L419-L419"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L421-L421",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L309-L309"
+      }
+    },
+    {
+      "item_id": "F11",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L17-L19"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L343-L349",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L357-L359",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L385-L389"
+      }
+    },
+    {
+      "item_id": "F12",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L17-L17"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L183-L183",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L181-L181",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L1-L13"
+      }
+    },
+    {
+      "item_id": "F13",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L71-L71"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L73-L73",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L101-L103",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49"
+      }
+    },
+    {
+      "item_id": "F14",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L27-L27"
+      }
+    },
+    {
+      "item_id": "F15",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L165-L165",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139"
+      }
+    },
+    {
+      "item_id": "F16",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L87-L89"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L51-L51",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L13-L13",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L41-L45"
+      }
+    },
+    {
+      "item_id": "F17",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L203-L209",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L211-L215",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L187-L187"
+      }
+    },
+    {
+      "item_id": "F18",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L151-L151",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155"
+      }
+    },
+    {
+      "item_id": "F19",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L253-L253"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L245-L245",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L349-L349",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L239-L239"
+      }
+    },
+    {
+      "item_id": "F20",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L15-L17"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L13-L15",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L13-L13",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L11-L11"
+      }
+    },
+    {
+      "item_id": "F21",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L165-L165"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L185-L193",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467"
+      }
+    },
+    {
+      "item_id": "F22",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L39-L39"
+      ],
+      "candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L9-L9",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L35-L37",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13"
+      }
+    },
+    {
+      "item_id": "F23",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L51-L51"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L103-L107",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L15-L17",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L49-L49"
+      }
+    },
+    {
+      "item_id": "F24",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L119-L119"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L107-L109",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L115-L115"
+      }
+    },
+    {
+      "item_id": "F25",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L29-L29"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L37-L37"
+      }
+    },
+    {
+      "item_id": "F26",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L285-L285"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L219-L219",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L277-L277",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L281-L283"
+      }
+    },
+    {
+      "item_id": "F27",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L199-L207"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L187-L193",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L213-L217",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L241-L241"
+      }
+    },
+    {
+      "item_id": "F28",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L51-L51"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L89-L99",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341"
+      }
+    },
+    {
+      "item_id": "F29",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L279-L279"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L277-L277",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L205-L205",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L207-L211"
+      }
+    },
+    {
+      "item_id": "F30",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L227-L231"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L99-L103",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L233-L243"
+      }
+    },
+    {
+      "item_id": "F31",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L131-L131"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L141-L141",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L161-L161"
+      }
+    },
+    {
+      "item_id": "F32",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L77-L77"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L63-L75",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L149-L151",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L95-L95"
+      }
+    },
+    {
+      "item_id": "F33",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L215-L215"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L217-L233",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L237-L237",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L209-L209"
+      }
+    },
+    {
+      "item_id": "F34",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      }
+    },
+    {
+      "item_id": "F35",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L79-L107",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197"
+      }
+    },
+    {
+      "item_id": "F36",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L25-L25"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L13-L13",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L13-L13"
+      }
+    },
+    {
+      "item_id": "F37",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L203-L203"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L167-L167",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L29-L31",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L245-L245"
+      }
+    },
+    {
+      "item_id": "F38",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L215-L215"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L105-L105",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L73-L81",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213"
+      }
+    },
+    {
+      "item_id": "F39",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L151-L151"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L155-L155",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L165-L165"
+      }
+    },
+    {
+      "item_id": "F40",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L193-L193"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L19-L19",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L127-L127"
+      }
+    },
+    {
+      "item_id": "F41",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L249-L249"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L251-L253",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L137-L137",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L31-L33"
+      }
+    },
+    {
+      "item_id": "F42",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L193-L195"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L77-L79",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L183-L191",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L61-L75"
+      }
+    },
+    {
+      "item_id": "F43",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L391-L395",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L361-L361"
+      }
+    },
+    {
+      "item_id": "F44",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L173-L173"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      }
+    },
+    {
+      "item_id": "F45",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L327-L333"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L305-L311",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L325-L325",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319"
+      }
+    },
+    {
+      "item_id": "F46",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L47-L47"
+      ],
+      "candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L39-L41",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L45-L45",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L1-L7"
+      }
+    },
+    {
+      "item_id": "F47",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L131-L131"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L71-L71",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L49-L55",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      }
+    },
+    {
+      "item_id": "F48",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L219-L219"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L217-L217",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L43-L45"
+      }
+    },
+    {
+      "item_id": "F49",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L133-L139"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L131-L131",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L141-L141",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147"
+      }
+    },
+    {
+      "item_id": "F50",
+      "category": "single_fact",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L247-L247"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L127-L127",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L19-L19"
+      }
+    },
+    {
+      "item_id": "P01",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L109-L117"
+      }
+    },
+    {
+      "item_id": "P02",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L455-L455"
+      }
+    },
+    {
+      "item_id": "P03",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L11-L23"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L161-L161",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337"
+      }
+    },
+    {
+      "item_id": "P04",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L347-L347",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197"
+      }
+    },
+    {
+      "item_id": "P05",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L399-L399"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L403-L413",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L177-L179"
+      }
+    },
+    {
+      "item_id": "P06",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L109-L109"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L219-L221",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L73-L81",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107"
+      }
+    },
+    {
+      "item_id": "P07",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L17-L19"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L15-L15",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L23-L23",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L25-L25"
+      }
+    },
+    {
+      "item_id": "P08",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L427-L427",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399"
+      }
+    },
+    {
+      "item_id": "P09",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L111-L119"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L161-L165",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L81-L87"
+      }
+    },
+    {
+      "item_id": "P10",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L49-L51"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L59-L59",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39"
+      }
+    },
+    {
+      "item_id": "P11",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L243-L255"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L257-L257",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183"
+      }
+    },
+    {
+      "item_id": "P12",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L75-L75"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L65-L67",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L77-L77",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L69-L71"
+      }
+    },
+    {
+      "item_id": "P13",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L79-L95"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L65-L67",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L17-L19"
+      }
+    },
+    {
+      "item_id": "P14",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L101-L103"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L107-L109",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105"
+      }
+    },
+    {
+      "item_id": "P15",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L121-L121"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191"
+      }
+    },
+    {
+      "item_id": "P16",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L395-L395"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L281-L281",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L285-L289"
+      }
+    },
+    {
+      "item_id": "P17",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L271-L271"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L457-L465",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L413-L413",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L257-L257"
+      }
+    },
+    {
+      "item_id": "P18",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L25-L25"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L235-L235",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L197-L201",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L147-L147"
+      }
+    },
+    {
+      "item_id": "P19",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L109-L109"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L281-L281",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L199-L205",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273"
+      }
+    },
+    {
+      "item_id": "P20",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L35-L35"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L29-L29",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L73-L73",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49"
+      }
+    },
+    {
+      "item_id": "P21",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L265-L265",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L269-L269",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L35-L37"
+      }
+    },
+    {
+      "item_id": "P22",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L103-L103"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L117-L119",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L299-L299",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95"
+      }
+    },
+    {
+      "item_id": "P23",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L19-L21"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L15-L17",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L13-L13",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L29-L31"
+      }
+    },
+    {
+      "item_id": "P24",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L151-L151"
+      ],
+      "candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L153-L153",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155"
+      }
+    },
+    {
+      "item_id": "P25",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L73-L73"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L57-L79",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L75-L75",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L81-L87"
+      }
+    },
+    {
+      "item_id": "P26",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L317-L317"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L307-L311",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L319-L319",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L293-L293"
+      }
+    },
+    {
+      "item_id": "P27",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L257-L269",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L275-L275",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L271-L271"
+      }
+    },
+    {
+      "item_id": "P28",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+      ],
+      "candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+      }
+    },
+    {
+      "item_id": "P29",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L141-L141"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L341-L353",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L359-L359",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L147-L147"
+      }
+    },
+    {
+      "item_id": "P30",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L215-L215"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L205-L205",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L201-L201",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L217-L217"
+      }
+    },
+    {
+      "item_id": "P31",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L181-L181"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185"
+      }
+    },
+    {
+      "item_id": "P32",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L213-L217"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L239-L239",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L119-L125",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+      }
+    },
+    {
+      "item_id": "P33",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L169-L175"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L443-L451",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L373-L381",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L167-L167"
+      }
+    },
+    {
+      "item_id": "P34",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L123-L131",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57"
+      }
+    },
+    {
+      "item_id": "P35",
+      "category": "paraphrase",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L103-L107"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L51-L51",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L113-L117",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L15-L17"
+      }
+    },
+    {
+      "item_id": "K01",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L37-L37",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L21-L21"
+      }
+    },
+    {
+      "item_id": "K02",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L137-L149"
+      }
+    },
+    {
+      "item_id": "K03",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L185-L185"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27"
+      }
+    },
+    {
+      "item_id": "K04",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L79-L83"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L41-L45",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L37-L39"
+      }
+    },
+    {
+      "item_id": "K05",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L139-L141"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41"
+      }
+    },
+    {
+      "item_id": "K06",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L33-L33"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L119-L119",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L487-L491",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L31-L31"
+      }
+    },
+    {
+      "item_id": "K07",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L163-L165"
+      ],
+      "candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L23-L23",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L55-L59",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L61-L75"
+      }
+    },
+    {
+      "item_id": "K08",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L385-L387"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L375-L375",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L383-L383",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203"
+      }
+    },
+    {
+      "item_id": "K09",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L43-L45"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L361-L361",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L355-L355",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417"
+      }
+    },
+    {
+      "item_id": "K10",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L81-L85"
+      ],
+      "candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L91-L91",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L241-L243"
+      }
+    },
+    {
+      "item_id": "K11",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L245-L245"
+      ],
+      "candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L133-L133",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L77-L77",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L115-L115"
+      }
+    },
+    {
+      "item_id": "K12",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L325-L325"
+      ],
+      "candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L303-L303",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L305-L311"
+      }
+    },
+    {
+      "item_id": "K13",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L137-L149"
+      ],
+      "candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171"
+      }
+    },
+    {
+      "item_id": "K14",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L417-L417"
+      ],
+      "candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L391-L395",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L13-L13"
+      }
+    },
+    {
+      "item_id": "K15",
+      "category": "keyword",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+      ],
+      "candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L43-L43",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+      }
+    }
+  ]
+}

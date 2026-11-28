@@ -1,0 +1,74 @@
+{
+  "key": "natural-hybrid_fast-D05",
+  "elapsed_seconds": 13.143,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 81698,
+      "output": 1337,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4774cb20-b9a2-4316-af90-1dfad4b42ad0",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题有两部分。第一部分（send(..., stream=True) 手动模式下如何避免连接泄漏）证据充分：async.md L67-L106 是历史混合检索 dense 排名第 1（0.6743），作为 S1 完整进入模型输入，回答的 aclose 义务、BackgroundTask 示例与警告均正确引用，属于 no_issue。第二部分（并发等待池中连接由哪种超时控制）属于 retrieval_miss：历史 top-5（S1-S5）全部来自 async.md 与 quickstart 流式章节，没有任何超时片段；同版本语料中 timeouts.md L41-L71 在本次 dense_cosine_exact 补检中排名第 1，明确说明 pool 超时控制等待从连接池获取连接的时长、超时会抛出 PoolTimeout，相关配置为 limits 参数。模型在该部分正确标注“所提供的资料中没有相关说明”，属于基于输入证据的合理部分拒答，不是生成错误。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "历史检索意图解析上偏向问题第一部分的 API 名称（AsyncClient.send / stream=True），五个片段里 S2（异步方法清单）、S4（流式请求体上传）、S5（Making Async requests）对两部分问题都仅有边缘相关性；这是对历史结果的观察，不能据此断定排序、过滤或索引机制的具体原因。",
+      "原回答未出现无来源信息——两句结论均可由 S1 原文支撑，citation_check 为 passed，两条引用引文逐字来自 S1。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "第一部分：使用 client.send(..., stream=True) 进入“手动流式模式”后，上下文块不会再自动关闭响应，开发者有责任确保最终调用 Response.aclose()，否则连接会保持打开，很可能导致资源泄漏；文档示例通过 Starlette 的 BackgroundTask(r.aclose) 在流式响应转发结束后关闭响应 [E1]。第二部分：等待连接池中的连接由 pool 超时控制——pool 超时指定等待从连接池获取连接的最大时长，超过该时长会抛出 PoolTimeout 异常；与之相关的还有连接池中允许的最大连接数，由 limits 参数配置 [E2]；limits 本身用于设置 max_keepalive_connections、max_connections 和 keepalive_expiry [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+        "quote": "!!! warning\n    When using this \"manual streaming mode\", it is your duty as a developer to make sure that `Response.aclose()` is called eventually. Failing to do so would leave connections open, most likely resulting in resource leaks down the line."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "* The **pool** timeout specifies the maximum duration to wait for acquiring\na connection from the connection pool. If HTTPX is unable to acquire a connection\nwithin this time frame, a `PoolTimeout` exception is raised. A related\nconfiguration here is the maximum number of allowable connections in the\nconnection pool, which is configured by the `limits` argument."
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+        "quote": "You can control the connection pool size using the `limits` keyword\nargument on the client. It takes instances of `httpx.Limits` which define:"
+      }
+    ],
+    "limitations": [
+      "历史检索为 fast 模式的 hybrid（dense+bm25）检索，本次补检为 dense_cosine_exact（candidate_depth=20，无 bm25、无 reranker），两种模式的候选集与融合方式不同，由此产生的排序差异无法直接外推。",
+      "本次补检仅覆盖该问题 top_k=5 的结果，未做穷举；E2、E3 是补充证据，只能证明同版本语料中存在相关片段（snapshot_id 与 chunks_sha256 均与历史一致），不能作为原运行当时已检索到它们的证据。",
+      "历史 top-5 为何完全没有出现 timeouts.md 片段（排序、过滤、截断还是索引层面的原因）未经验证，不作断言。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment_id": "d4b5872b1fc04cbf882b53ab61c483e4",
+  "record_origin": "controlled_experiment",
+  "created_at": "2026-10-21T13:01:49.036710-07:00",
+  "status": "completed",
+  "question": "我不想让 HTTPX 使用系统环境变量中配置的代理。请给出 HTTPX 的配置参数，以及客户端和单次请求的写法。",
+  "top_k": 5,
+  "index_metadata": {
+    "snapshot_id": "httpx-0.28.1-a85542731e95-sections-v1",
+    "chunks_sha256": "950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169",
+    "model_id": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "document_input": "section_plus_text_v1",
+    "normalize_embeddings": true,
+    "max_seq_length": 8192,
+    "packages": {
+      "sentence-transformers": "6.2.0",
+      "transformers": "5.20.2",
+      "torch": "2.14.1",
+      "numpy": "2.5.4"
+    }
+  },
+  "ground_truth": {
+    "injected_fault": "retrieval_miss",
+    "mechanism": "exclude_chunks_from_retrieval_candidates",
+    "excluded_chunk_ids": [
+      "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+      "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+    ]
+  },
+  "runs": [
+    {
+      "condition": "control",
+      "run_id": "3f8f3e1159ec46e99c172eafd271ef3f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261021-130149-3f8f3e11.json",
+      "run_status": "ok",
+      "answer_status": "answered",
+      "retrieved_target_chunk_ids": [
+        "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+        "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+      ]
+    },
+    {
+      "condition": "injected",
+      "run_id": "d42365b7811e45629c95a3e1e924415f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261021-130150-d42365b7.json",
+      "run_status": "ok",
+      "answer_status": "insufficient_evidence",
+      "retrieved_target_chunk_ids": []
+    }
+  ]
+}

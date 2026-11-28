@@ -1,0 +1,13 @@
+# 镜像只需要代码与语料；评测报告、实验记录在宿主机上查看
+.git
+.github
+.venv
+.pytest_cache
+**/__pycache__
+**/.DS_Store
+.env
+.env.*
+reports
+experiments
+tests
+data/corpora/*/dense_index.npz

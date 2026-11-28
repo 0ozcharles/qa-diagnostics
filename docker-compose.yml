@@ -1,0 +1,22 @@
+# 启动问答服务：先在终端里设置 DEEPSEEK_API_KEY（不要写进文件），再 docker compose up --build。
+# 切换语料：RAG_CORPUS=cnlaw docker compose up；启用精排：RAG_RETRIEVAL_METHOD=dense_rerank docker compose up。
+services:
+  rag-api:
+    build: .
+    image: qa-diagnostics-rag-api
+    ports:
+      - "127.0.0.1:8002:8002"   # 只对本机开放
+    environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}   # 从宿主机环境传入；没有设置时服务启动会报错退出
+      RAG_CORPUS: ${RAG_CORPUS:-}
+      RAG_RETRIEVAL_METHOD: ${RAG_RETRIEVAL_METHOD:-}
+    volumes:
+      # BGE-M3 与 reranker 的权重（约 4.5GB）复用宿主机缓存，只读挂载；容器内不联网下载（HF_HUB_OFFLINE=1）
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface:ro
+      # 向量索引在容器里首次启动时生成，存进命名卷，重启后复用
+      - corpus-data:/app/data
+      # 每次问答的完整 trace 写回宿主机，诊断 Agent 通过 /runs/{run_id} 读取
+      - ./reports:/app/reports
+
+volumes:
+  corpus-data:

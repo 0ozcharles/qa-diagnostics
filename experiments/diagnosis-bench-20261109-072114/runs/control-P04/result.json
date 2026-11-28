@@ -1,0 +1,81 @@
+{
+  "key": "control-P04",
+  "elapsed_seconds": 11.587,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 82348,
+      "output": 1348,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "034c41ba-0e24-441e-8b8c-2df2d049f09f",
+    "primary_issue": "no_issue",
+    "summary": "历史检索（hybrid，bm25_rank 1）将 quickstart.md 的「Response Status Codes」段（L261-L304）排在首位，S1 与 S4（L492-L544「Exceptions」）都完整进入了实际模型输入。回答建议使用 raise_for_status() 抛出 HTTPStatusError，且给出的 404 示例、异常类说明以及 try/except 捕获写法，都能在 S1、S4 中找到连续原文支撑；三条引用都与原文逐字一致，citation_check 通过，未发现证据冲突或无据断言。补充检索的 snapshot_id 与 chunks_sha256 和历史一致，前五条结果的组成也相同。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答未说明 raise_for_status() 需要显式调用：HTTPX 默认不会因为 4xx 状态码自动抛异常，只有调用该方法后才会抛出；这是用户「直接报错」诉求的关键前提，虽然 S4 已写明「raised by response.raise_for_status()」，但回答没有强调实际调用步骤",
+      "检索结果中 S2（clients.md L1-L3）、S3（async.md L33-L46）、S5（quickstart.md L415-L447 重定向）与问题无关，模型正确舍弃了它们，但这些无关片段占用了 top-5 中的三个位置；本次语料中未出现「4xx 不应被当作正常结果」相关的其他配置类文档"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "当你想让程序在收到 404 这类非 2xx 状态码时直接报错，可以在拿到响应后显式调用 raise_for_status()：它会针对非 2xx 成功码的响应抛出 httpx.HTTPStatusError，而不会把 404 当成正常结果返回 [E1][E3]。文档示例中 404 会抛出 httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404 [E2]。建议用 try/except 捕获该异常并中止后续处理，例如 except httpx.HTTPStatusError as exc:；若需要同时覆盖网络请求失败与 4xx/5xx，可捕获基类 HTTPError [E3][E4]。注意 raise_for_status() 必须显式调用，HTTPX 不会自动为非 2xx 响应抛错 [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+        "quote": "We can raise an exception for any responses which are not a 2xx success code:"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+        "quote": "httpx._exceptions.HTTPStatusError: 404 Client Error: Not Found for url: https://httpbin.org/status/404"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+        "quote": "The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code."
+      },
+      {
+        "ref": "E4",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+        "quote": "There is also a base class `HTTPError` that includes both of these categories, and can be used\nto catch either failed requests, or 4xx and 5xx responses."
+      }
+    ],
+    "limitations": [
+      "本次补充检索使用 dense_cosine_exact，仅做了稠密向量检索；历史运行则使用 hybrid（稠密检索与 bm25 混合，且本次补充检索的 bm25_rank 均为 null），两者检索方式存在差异，因此排名数值不能直接横向比较",
+      "虽然补充检索与历史运行使用的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）和 chunks_sha256 完全一致，且前五条结果相同，但不能据此推断历史运行时其他未返回文档（例如 api.md 中与 raise_for_status 相关的说明）的分词与排序细节",
+      "此判断只基于历史检索已经召回的前五条片段；若知识库其他位置还有针对 4xx 的专门配置说明，本次诊断未覆盖"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true
+  },
+  "target_recovered": null,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

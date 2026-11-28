@@ -1,0 +1,67 @@
+{
+  "key": "retrieval_miss-M11",
+  "elapsed_seconds": 11.787,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 84228,
+      "output": 1155,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "9f31d657-b4d1-4eb5-88f9-4060b9c39cfe",
+    "primary_issue": "retrieval_miss",
+    "summary": "问题分两部分：gzip 压缩下统计下载进度用哪个属性，以及如何取得未解码的原始字节。第一问的历史检索完整命中：S3（clients.md L179-L233）明确定义 response.num_bytes_downloaded，回答正确且引用逐字一致。第二问的答案证据存在于同版本语料 quickstart.md L336-L383（Streaming Responses 一节，明确写出 r.iter_raw() 与不自动解码 gzip/deflate/brotli/zstd），但历史 top-5 未取到该片段，模型输入中没有这条证据，因此回答称「并未说明如何获取未解码的原始字节」，属于合理的局部拒答，但拒答的原因是检索缺失，而不是知识库缺少该内容，故判 retrieval_miss。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答的拒答范围表述为「所提供的资料…并未说明」，措辞准确，未扩大成「知识库没有」，无误；citation_check 通过，三条引用均为原文连续片段。",
+      "拒答与已答部分并存：第一问回答正确，因此整段不是生成错误，只是第二问受检索缺失限制，两问均可由 corrected_answer 补齐。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "统计下载进度应使用 response.num_bytes_downloaded 属性：需要以流式方式处理响应并检查该属性，因为启用 HTTP 响应压缩时，response.content 或 response.iter_content() 返回的字节总数并不总与响应的原始内容长度一致，这个接口才是正确判断下载进度所必需的 [E1]。若要取得未解码的原始字节，应改用 r.iter_raw() 迭代：此时服务器施加的任何内容编码（如 gzip、deflate、brotli、zstd）都不会被自动解码 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+        "quote": "If you need to monitor download progress of large responses, you can use response streaming and inspect the `response.num_bytes_downloaded` property."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+        "quote": "In some cases you might want to access the raw bytes on the response without applying any HTTP content decoding. In this case any content encoding that the web server has applied such as `gzip`, `deflate`, `brotli`, or `zstd` will\nnot be automatically decoded.\n\n```pycon\n>>> with httpx.stream(\"GET\", \"https://www.example.com\") as r:\n...     for chunk in r.iter_raw():\n...         print(chunk)\n```"
+      }
+    ],
+    "limitations": [
+      "本次补充检索使用 dense_cosine_exact，历史运行为 hybrid（dense+bm25）fast 模式，检索方法与融合方式不同，因此补充结果不能直接推断历史运行的排序原因。",
+      "补充检索与历史检索的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169）一致，语料版本相同；但 E2 所在片段在历史 top-5 中未出现，无法确定其历史排名或分数，只能判定为「历史结果未取得」，不能归因于排序、过滤或索引机制。",
+      "由于未取得历史运行中该片段的排名信息，补充检索仅作了 1 次、覆盖有限，语料中可能还有其他涉及原始字节的片段未被检查。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

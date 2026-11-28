@@ -1,0 +1,13 @@
+{
+  "usage": {
+    "prompt_tokens": 151388,
+    "completion_tokens": 15908,
+    "total_tokens": 167296,
+    "prompt_cache_hit_tokens": 23040,
+    "prompt_cache_miss_tokens": 128348
+  },
+  "model": "deepseek-flash",
+  "temperature": 0.7,
+  "prompt_sha256": "3d9cb48fbfce0909aa01dcc76cfd784731593d649bf98461eb90bb628af6f0e6",
+  "updated_at": "2026-11-09T18:35:55.979092-08:00"
+}

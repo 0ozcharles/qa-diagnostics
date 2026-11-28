@@ -1,0 +1,68 @@
+{
+  "key": "context_loss-K15",
+  "elapsed_seconds": 12.335,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 79420,
+      "output": 1256,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "a72677fc-c62b-45df-ad90-8bae451efe5f",
+    "primary_issue": "context_loss",
+    "summary": "历史 fast 模式（hybrid）检索的 rank 1 是 timeouts.md L41-L71，该片段明确给出 connect/read/write/pool 四类超时的定义以及 ConnectTimeout、ReadTimeout 的触发条件，dense 得分 0.6001、bm25 的 rank 也是 1。但实际发给模型的四个 sources（S1 quickstart.md L448-L468、S2 timeouts.md L1-L5、S3 async.md L138-L154、S4 async.md L67-L106）都不含这段定义，模型因此以 insufficient_evidence 拒答，并如实说明所提供资料未定义这两个异常。答案证据确实已被检索到，却没有进入模型输入，因此判定为 context_loss；本次补充检索使用相同的 snapshot_id 与 chunks_sha256，同一片段仍然排在 dense rank 1。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "模型回答中“资料只提到……默认网络不活动超时为 5 秒……抛出 TimeoutException”及相关内容确实有 S1、S2 支持，没有发现夹带无来源信息。",
+      "历史检索中两处 async.md 片段（L138-L154、L67-L106）与问题无关，却占用 5 个结果中的 2 个名额，属于召回精度的旁支噪声，但并非本次缺失的直接原因。",
+      "四个 sources 的选取过程（是在上下文组装、截断还是过滤环节丢掉了 rank 1）在现有记录中不可见，具体原因未确认。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "在 HTTPX 中，connect 超时指的是等待到目标主机的 socket 连接建立所需的最长时间，如果在这段时间内无法连接，就会抛出 ConnectTimeout 异常；所以 ConnectTimeout 表示“建立连接超时” [E1]。read 超时指的是等待接收一块数据（例如响应体的一块）所需的最长时间，如果在这段时间内收不到数据，就会抛出 ReadTimeout 异常；所以 ReadTimeout 表示“读取数据超时” [E1]。文档还列出了另外两类超时：write 超时表示等待发送一块数据（例如请求体的一块）的时间，超过则抛出 WriteTimeout；pool 超时表示等待从连接池获取连接的时间，超过则抛出 PoolTimeout [E1]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "* The **connect** timeout specifies the maximum amount of time to wait until\na socket connection to the requested host is established. If HTTPX is unable to connect\nwithin this time frame, a `ConnectTimeout` exception is raised.\n* The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "There are four different types of timeouts that may occur. These are **connect**,\n**read**, **write**, and **pool** timeouts."
+      }
+    ],
+    "limitations": [
+      "历史检索为 fast 模式的 hybrid（dense+bm25）检索，本次补充检索为 dense_cosine_exact 检索；两者的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…）一致，所以片段内容可以跨两种检索模式比较。",
+      "E2 来自本次补充检索，只能用来印证该片段确在同一语料版本中存在，不能作为原始运行当时模型输入的直接证据；原运行输入中确实没有该片段。",
+      "rank 1 片段在组装模型输入时被丢弃的具体环节（过滤、截断或重排）无法从现有运行记录确认，因此不对成因下结论。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

@@ -1,0 +1,20 @@
+{
+  "key": "natural-dense_fast-M08",
+  "elapsed_seconds": 12.365,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 84261,
+      "output": 1439,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "schema_error",
+  "error": "ValidationError: 1 validation error for Diagnosis\noriginal_abstention_note\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+}

@@ -1,0 +1,81 @@
+{
+  "key": "context_loss-S30",
+  "elapsed_seconds": 10.649,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 73366,
+      "output": 1286,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "017b81f7-04c5-434c-ada6-7b9b5ab5aebe",
+    "primary_issue": "context_loss",
+    "summary": "原问题问自定义认证类需要读取请求体时要额外设置什么。历史混合检索（fast 模式，top_k=5）中排序第 2 的片段 authentication.md L87-L232（Custom authentication schemes）已明确说明需要 `requires_request_body` 属性，但实际模型输入 sources 只有 S1-S4，对应 L1-L16、L29-L42、L469-L491、clients.md L128-L145，恰好缺少这条 L87-L232 片段，模型因此合理拒答。补充检索在同版本快照下再次命中该片段，因此证据本身存在于历史检索结果中，缺失环节发生在检索之后、模型输入之前。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答将“片段未说明”表述为“提供的资料中没有”，这是基于实际收到的四个来源作出的判断，范围限定在输入内，不构成越界断言。",
+      "历史检索结果中排第 5 的 clients.md L128-L145 与问题不相关，属检索噪声，但被送入模型输入。",
+      "模型输入经 offload 处理，仅记录 source_id 与 chunk_id，没有 text 字段；因此可以确认 L87-L232 未出现在 S1-S4 中，但丢弃的具体环节（组装、过滤或上下文预算截断）无法确认。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "自定义认证类如果需要在认证流程中读取请求体，应在该 `httpx.Auth` 子类上用一个 `requires_request_body` 属性来标明这一点，例如把它设为 `requires_request_body = True`；这样之后就可以在 `.auth_flow()` 方法里访问 `request.content`[E1]。文档同时说明，自定义认证类默认设计为不执行任何 I/O，以便同步和异步客户端都能使用；如果实现的是需要访问响应体的方案，则改用 `requires_response_body` 属性，并可访问 `response.content`、`response.text`、`response.json()` 等[E1][E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+        "quote": "Custom authentication classes are designed to not perform any I/O, so that they may be used with both sync and async client instances. If you are implementing an authentication scheme that requires the request body, then you need to indicate this on the class using a `requires_request_body` property.\n\nYou will then be able to access `request.content` inside the `.auth_flow()` method."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+        "quote": "Similarly, if you are implementing a scheme that requires access to the response body, then use the `requires_response_body` property.   You will then be able to access response body properties and methods such as `response.content`, `response.text`, `response.json()`, etc."
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+        "quote": "class MyCustomAuth(httpx.Auth):\n    requires_request_body = True\n\n    def __init__(self, token):\n        self.token = token\n\n    def auth_flow(self, request):\n      response = yield request"
+      }
+    ],
+    "limitations": [
+      "E1 与 E2 取自同一片段 L87-L232，两段之间约有 10 段正文和 2 个代码块（含 requires_request_body 的完整示例），引用并不连续。",
+      "历史检索为 hybrid/fast 模式（bm25_rank 均为 null），补充检索为 dense_cosine_exact（candidate_depth=20、reranker=null）；经核对，两者的 snapshot_id 相同（httpx-0.28.1-a85542731e95-sections-v1），chunks_sha256 也相同（950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169），因此 E3 属于历史已有证据的再次命中，并非新证据。",
+      "L87-L232 在模型输入中被丢弃的具体环节（组装、过滤或上下文预算截断）无法从运行记录中确认，本次不对排序或索引机制作归因。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

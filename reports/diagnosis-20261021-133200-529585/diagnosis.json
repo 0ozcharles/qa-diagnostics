@@ -1,0 +1,42 @@
+{
+  "run_id": "d42365b7-811e-4562-9c95-a3e1e924415f",
+  "primary_issue": "retrieval_miss",
+  "summary": "原问题询问如何让 HTTPX 不使用系统环境变量中的代理，并要求给出配置参数、客户端写法和单次请求写法。同版本语料 environment_variables.md 的 L1-L10 已明确写出 `trust_env` 需设为 `False`，并给出 `httpx.Client(trust_env=False)` 与 `httpx.get(\"<url>\", trust_env=False)` 两种写法；L20-L36 还给出了一次请求直连的示例。但历史 top-5 检索只取到 L11-L19 以及 proxies.md、clients.md 的泛泛内容，没有取得 L1-L10，因此模型输入缺失关键证据，最终拒答。补充检索两次的 snapshot_id 和 chunks_sha256 与历史一致，说明语料版本相同，这属于检索召回缺失。",
+  "original_abstention": "reasonable",
+  "other_findings": [
+    "回答中出现的“mounts 的用法”比较含糊：历史输入中没有 mounts 相关片段，原句虽然是在括注“未说明”的范围，但容易让读者误以为 mounts 与本问题相关，建议改为只点出缺失的 `trust_env`。",
+    "历史检索把 clients.md 的三个片段（L76-L91、L146-L178、L1-L3）排入 top-5，挤占了 environment_variables.md 中真正含答案的段落，但具体排序原因无法从现有记录确认。"
+  ],
+  "correction_status": "answered",
+  "corrected_answer": "HTTPX 默认会读取环境变量（包括代理相关的 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY`）。“忽略环境变量”所需的配置参数是 `trust_env`，将它设为 `False` 即可 [E1]。文档给出了两种写法：一是在客户端上设置，即 `httpx.Client(trust_env=False)`；二是用顶层 API，例如 `httpx.get(\"<url>\", trust_env=False)` [E1]。如果只想让单次请求绕过代理而不改客户端，可以在该次顶层调用中传 `trust_env=False`：例如设置 `export HTTP_PROXY=http://my-external-proxy.com:1234` 后，`python -c \"import httpx; httpx.get('http://example.com', trust_env=False)\"` 会直接发送请求，不走代理 [E2]。若想继续信任环境变量、只让特定主机绕过代理，则可以用 `NO_PROXY` 列出主机名或 URL [E3]。（注：L1-L10 在历史检索结果中没有出现，属于本次补充证据。）",
+  "evidence": [
+    {
+      "ref": "E1",
+      "origin": "supplemental",
+      "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+      "quote": "Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:\n\n* On the client via `httpx.Client(trust_env=False)`.\n* Using the top-level API, such as `httpx.get(\"<url>\", trust_env=False)`."
+    },
+    {
+      "ref": "E2",
+      "origin": "supplemental",
+      "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+      "quote": "`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` set the proxy to be used for `http`, `https`, or all requests respectively."
+    },
+    {
+      "ref": "E3",
+      "origin": "supplemental",
+      "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+      "quote": "`NO_PROXY` disables the proxy for specific urls"
+    },
+    {
+      "ref": "E4",
+      "origin": "historical",
+      "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+      "quote": "HTTPX supports setting up [HTTP proxies](https://en.wikipedia.org/wiki/Proxy_server#Web_proxy_servers) via the `proxy` parameter to be passed on client initialization or top-level API functions like `httpx.get(..., proxy=...)`."
+    }
+  ],
+  "limitations": [
+    "历史检索的原因（为什么 L1-L10 未进入 top-5）无法从记录中确定，不排除阈值或排序因素，此处只确认了结果层面的缺失。",
+    "L20-L36 片段内“直接发送请求”的示例位于 L31-L36 附近的代码块中；本次按证据只引用了片段开头的定义句，示例细节来自同片段的解读。"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "CASE-001": "contradicted",
+  "CASE-002": "supported",
+  "CASE-003": "insufficient_evidence",
+  "CASE-004": "not_found",
+  "CASE-005": "contradicted",
+  "CASE-006": "supported"
+}

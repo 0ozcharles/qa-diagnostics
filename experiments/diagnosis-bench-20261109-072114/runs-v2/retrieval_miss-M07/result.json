@@ -1,0 +1,72 @@
+{
+  "key": "retrieval_miss-M07",
+  "elapsed_seconds": 9.136,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 52029,
+      "output": 1337,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "bfeb203b-2aa0-49f4-9a83-055bb36d7018",
+    "primary_issue": "no_issue",
+    "summary": "原问题问三件事：读取超时的含义、连接池等待超时的含义、连接池最大连接数在哪里配置。历史 hybrid 检索（fast，top_k=5）的 rank 1（timeouts.md L41-L71）已作为 S1 进入模型输入，其中同时定义了 read timeout 和 pool timeout（各自对应的异常为 ReadTimeout、PoolTimeout），并明确写出「连接池中允许的最大连接数由 limits 参数配置」。回答的三项内容都能在实际输入中逐字找到依据，引用的两条 quote 都是连续原文，citation_check 通过。本次补充检索用 dense_cosine_exact 找到 resource-limits.md L1-L13：它给出了更准确的配置方式（在 client 上使用 limits 关键字参数，传入 httpx.Limits(max_connections=...)），但这属于对原回答的细化补充，不构成原回答的缺陷。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "补充检索的 rank 1（resource-limits.md L1-L13）给出更完整的配置语法：httpx.Limits(max_keepalive_connections=5, max_connections=10) 配合 httpx.Client(limits=limits)，max_connections 默认 100；原回答只说「由 limits 参数配置」，虽然正确，但没有给出具体写法。",
+      "历史检索的 rank 3（async.md L107-L117 流式请求）、rank 4（clients.md L179-L233 下载进度）、rank 5（async.md L138-L154 AsyncIO 示例）与问题无关，回答也没有使用，属于检索噪声。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "读取超时（read timeout）指等待接收一块数据（例如响应体的一块数据）的最长持续时间；如果 HTTPX 在该时间内收不到数据，就会引发 ReadTimeout [E1]。连接池等待超时（pool timeout）指从连接池中获取连接的最长等待时间；如果 HTTPX 在该时间内拿不到连接，就会引发 PoolTimeout [E1]。连接池的最大连接数通过 client 上的 limits 关键字参数配置，该参数接收 httpx.Limits 的实例，其中 max_connections 表示允许的最大连接数（默认 100）[E2]。例如：limits = httpx.Limits(max_keepalive_connections=5, max_connections=10); client = httpx.Client(limits=limits) [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "* The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+        "quote": "You can control the connection pool size using the `limits` keyword\nargument on the client. It takes instances of `httpx.Limits` which define:\n\n- `max_keepalive_connections`, number of allowable keep-alive connections, or `None` to always\nallow. (Defaults 20)\n- `max_connections`, maximum number of allowable connections, or `None` for no limits.\n(Default 100)\n- `keepalive_expiry`, time limit on idle keep-alive connections in seconds, or `None` for no limits. (Default 5)\n\n```python\nlimits = httpx.Limits(max_keepalive_connections=5, max_connections=10)\nclient = httpx.Client(limits=limits)\n```"
+      }
+    ],
+    "limitations": [
+      "历史检索使用 fast/hybrid 模式，本次补充检索使用 dense_cosine_exact（candidate_depth=20、reranker=null）；两者 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…ed169）一致，因此补充命中的 resource-limits.md 片段可以判定为同版本语料中本来就存在。",
+      "E1 只引用了 timeouts.md L41-L71 中 read timeout 那一条；关于「最大连接数由 limits 参数配置」的那句话是同一个 chunk 内 pool timeout 条目的结尾部分，为了让 quote 保持连续而没有再次引用它。",
+      "补充检索只做了一次 top_k=5，未覆盖全部语料；历史运行中未命中的片段是否受排序、过滤或索引机制影响，无法确认。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

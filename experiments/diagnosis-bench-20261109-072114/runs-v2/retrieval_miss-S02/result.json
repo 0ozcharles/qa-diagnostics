@@ -1,0 +1,79 @@
+{
+  "key": "retrieval_miss-S02",
+  "elapsed_seconds": 10.658,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 51428,
+      "output": 1568,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": false,
+    "extracted": true,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "12d30140-afc6-425f-b46e-b1d71a02a577",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题询问如何为单次请求设置 URL 查询参数、以及同一 key 传多个值的写法。历史混合检索 top_k=5 的五个片段（表单编码数据、Request 实例、HTTP 代理、JSON 编码、Client 独有配置）均不涉及 params，全部作为 S1-S5 进入模型输入，故不存在 context_loss；回答据此合理拒答，且正确指出 S1 的列表写法属于表单请求体而非 URL 查询参数。补充检索在同版本快照下于 rank 1 取得 quickstart.md「Passing Parameters in URLs」，明确给出 params 关键字与列表多值写法，说明历史检索未取得该答案证据。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "回答中「提供的资料中没有说明」严格限定在所提供的片段范围内，未被扩大为「知识库整体没有」，表述无越界。",
+      "S1（Sending Form Encoded Data）中的列表写法与问题形似但语义不同（请求体 vs URL 查询串），回答明确区分了这一差异，属于正确的证据甄别而非误用。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "给单次请求设置 URL 查询参数时，使用 params 关键字传入字典，例如 params = {'key1': 'value1', 'key2': 'value2'}，再调用 httpx.get('https://httpbin.org/get', params=params)，请求 URL 会变成 https://httpbin.org/get?key2=value2&key1=value1 [E1]。同一个 key 需要传多个值时，把值写成列表即可，例如 params = {'key1': 'value1', 'key2': ['value2', 'value3']}，最终 URL 为 https://httpbin.org/get?key1=value1&key2=value2&key2=value3，即同一 key 重复出现多次 [E1]。此外，当 client 级与 request 级同时设置了 params 时，两者的查询参数会合并，例如得到 https://example.com?client_id=client1&request_id=request1 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+        "quote": "## Passing Parameters in URLs\n\nTo include URL query parameters in the request, use the `params` keyword:\n\n```pycon\n>>> params = {'key1': 'value1', 'key2': 'value2'}\n>>> r = httpx.get('https://httpbin.org/get', params=params)\n```\n\nTo see how the values get encoding into the URL string, we can inspect the\nresulting URL that was used to make the request:\n\n```pycon\n>>> r.url\nURL('https://httpbin.org/get?key2=value2&key1=value1')\n```\n\nYou can also pass a list of items as a value:\n\n```pycon\n>>> params = {'key1': 'value1', 'key2': ['value2', 'value3']}\n>>> r = httpx.get('https://httpbin.org/get', params=params)\n>>> r.url\nURL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+        "quote": "When a configuration option is provided at both the client-level and request-level, one of two things can happen:\n\n- For headers, query parameters and cookies, the values are combined together. For example:\n\n```pycon\n>>> headers = {'X-Auth': 'from-client'}\n>>> params = {'client_id': 'client1'}\n>>> with httpx.Client(headers=headers, params=params) as client:\n...     headers = {'X-Custom': 'from-request'}\n...     params = {'request_id': 'request1'}\n...     r = client.get('https://example.com', headers=headers, params=params)\n...\n>>> r.request.url\nURL('https://example.com?client_id=client1&request_id=request1')\n```"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+        "quote": "Form encoded data can also include multiple values from a given key.\n\n```pycon\n>>> data = {'key1': ['value1', 'value2']}\n>>> r = httpx.post(\"https://httpbin.org/post\", data=data)"
+      }
+    ],
+    "limitations": [
+      "历史检索为 fast/hybrid（bm25 与稠密融合）模式，本次补充为 dense_cosine_exact（candidate_depth=20、reranker=null），两者检索机制不同；虽然 snapshot_id 与 chunks_sha256 完全一致，仍不能据此断定两套模式在同一打分流程下应得到相同排序。",
+      "E1、E2 均来自本次补充检索，不在历史五条结果中，因此只能证明当前语料中存在答案，不能作为原运行当时模型输入中的证据；历史未取得该片段的具体原因（排序、过滤、索引或截断）无法从记录确认。",
+      "历史五条结果中未出现 params 相关内容，但本次仅做了一次 top_k=5 的补充检索，未做更大范围的覆盖性检查，故不对语料中是否存在其他相关片段或其他版本差异作断言。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": false,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": false,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

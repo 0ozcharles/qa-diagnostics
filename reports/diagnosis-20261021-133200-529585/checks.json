@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null,
+    "primary_issue_matches_injection": true,
+    "omitted_target_cited_in_correction": true
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true
+  },
+  "elapsed_seconds": 18.54,
+  "expected": {
+    "primary_issue": "retrieval_miss",
+    "target_chunk_ids": [
+      "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+      "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+    ]
+  }
+}

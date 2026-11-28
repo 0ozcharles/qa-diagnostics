@@ -1,0 +1,748 @@
+{
+  "created_at": "2026-11-08T17:56:25.913445-08:00",
+  "split": "test",
+  "dataset_path": "retrieval_eval_v2.json",
+  "generation_model": "deepseek-flash",
+  "judge_model": "deepseek-flash",
+  "case_count": 5,
+  "rows": {
+    "dense:fast": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "run_id": "a643669120cf494fa5c1bd218eeb5c5c",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175627-a6436691.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "使用 HTTPX 上传文件时，可以通过给 files 字典中的文件值传入一个元组来显式指定文件名和内容类型，例如 files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}，然后调用 httpx.post(\"https://httpbin.org/post\", files=files) [S1]。该元组可包含 2 到 3 个元素：第一个元素是可选的文件名（可设为 None），第二个元素是文件对象或字符串，第三个可选元素用于指定 MIME 类型；如果未指定，HTTPX 会根据文件名猜测 MIME 类型，未知扩展名默认使用 \"application/octet-stream\" [S5]。若要在 multipart 表单中附带普通表单字段，应使用 data=... 参数，例如 data = {'message': 'Hello, world!'}，再与 files 一起传入 httpx.post(\"https://httpbin.org/post\", data=data, files=files) [S1]。",
+        "latency_seconds": 3.38589037489146,
+        "tokens": {
+          "prompt_tokens": 1991,
+          "completion_tokens": 471
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+            "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+          ],
+          "citation_precision": 0.5,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [
+              "该元组可包含 2 到 3 个元素：第一个元素是可选的文件名（可设为 None），第二个元素是文件对象或字符串，第三个可选元素用于指定 MIME 类型",
+              "如果未指定，HTTPX 会根据文件名猜测 MIME 类型，未知扩展名默认使用 \"application/octet-stream\""
+            ],
+            "reason": "回答正确覆盖了用元组指定文件名和内容类型、以及用 data= 附带普通表单字段这两个要点，关键写法与标准证据一致；元组元素细节和 MIME 猜测行为在证据中无依据但未与证据冲突。"
+          },
+          "usage": {
+            "prompt_tokens": 972,
+            "completion_tokens": 151,
+            "total_tokens": 1123,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 972
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "run_id": "194a7b3a35d74830890e248753d20035",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175632-194a7b3a.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。指定文件路径时，可以向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=\"/path/to/.netrc\")`，然后将其传给客户端：`client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量配置路径，例如 `auth = httpx.NetRCAuth(file=os.environ.get(\"NETRC\"))` [S1]。",
+        "latency_seconds": 2.1635849999729544,
+        "tokens": {
+          "prompt_tokens": 1580,
+          "completion_tokens": 304
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了 NetRCAuth 的认证机制、file 参数指定路径的写法以及 NETRC 环境变量用法，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 905,
+            "completion_tokens": 59,
+            "total_tokens": 964,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 777
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "run_id": "5389b71284b24727b324f3531668d122",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175636-5389b712.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "应使用 `json` 参数。文档说明，对于更复杂的数据结构，通常应改用 JSON 编码，并给出示例：`data = {'integer': 123, 'boolean': True, 'list': ['a', 'b', 'c']}`，然后调用 `httpx.post(\"https://httpbin.org/post\", json=data)`，服务端返回的 `json` 字段中包含布尔值和列表 [S1]。",
+        "latency_seconds": 1.7978175000753254,
+        "tokens": {
+          "prompt_tokens": 1291,
+          "completion_tokens": 168
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答明确指出应使用 json 参数，并引用了包含布尔值和列表的示例，与标准证据完全一致。"
+          },
+          "usage": {
+            "prompt_tokens": 627,
+            "completion_tokens": 48,
+            "total_tokens": 675,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 499
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "run_id": "4e96c8e0d1cf4fa1935b1e322540860b",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175639-4e96c8e0.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "请求发送失败时应捕获 `RequestError`，它是涵盖发起 HTTP 请求期间发生的任何异常的父类，并带有 `.request` 属性 [S1]。收到非 2xx 的错误 HTTP 状态码时，应捕获 `HTTPStatusError`，该异常由 `response.raise_for_status()` 抛出，并同时带有 `.request` 和 `.response` 属性 [S1]。`raise_for_status()` 的作用是：对非 2xx 成功码的响应抛出 `HTTPStatusError` [S1]；对成功响应则返回 `Response` 实例而不抛异常，因此可以内联使用，例如 `httpx.get('...').raise_for_status().json()` [S2]。此外，也可以用基类 `HTTPError` 同时捕获这两类错误 [S1]。",
+        "latency_seconds": 2.336433249991387,
+        "tokens": {
+          "prompt_tokens": 2044,
+          "completion_tokens": 353
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+          ],
+          "citation_precision": 0.5,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [
+              "对成功响应则返回 `Response` 实例而不抛异常，因此可以内联使用，例如 `httpx.get('...').raise_for_status().json()`"
+            ],
+            "reason": "回答正确覆盖了请求失败捕获 RequestError、错误状态捕获 HTTPStatusError 以及 raise_for_status 抛出 HTTPStatusError 的作用，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 1036,
+            "completion_tokens": 95,
+            "total_tokens": 1131,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 908
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "run_id": "28796ba9808340ae9fb386e11d682bfb",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175642-28796ba9.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "给单次请求设置 URL 查询参数时，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}`，然后 `httpx.get('https://httpbin.org/get', params=params)` [S1]。同一个 key 想传多个值时，可以把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `?key1=value1&key2=value2&key2=value3` [S1]。",
+        "latency_seconds": 1.8623063750565052,
+        "tokens": {
+          "prompt_tokens": 1544,
+          "completion_tokens": 260
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了两个要点：使用 params 关键字传字典设置查询参数，以及同一 key 传多个值时用列表，示例与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 729,
+            "completion_tokens": 56,
+            "total_tokens": 785,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 601
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      }
+    ],
+    "hybrid:fast": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "run_id": "c3b3a1e41c8246309a9dfd8a7ae9b344",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175645-c3b3a1e4.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "使用 HTTPX 上传文件时，可以把 `files` 字典中对应文件字段的值写成元组，用元组显式指定文件名和内容类型，例如 `files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}` [S1]。元组可以有 2 到 3 个元素：第一个元素是可选的文件名，可以设为 `None`；第二个元素是文件对象或字符串；第三个可选元素用于指定 MIME 类型；如果不指定，HTTPX 会根据文件名猜测，未知扩展名默认使用 `application/octet-stream` [S5]。如果需要在 multipart 表单中附带普通表单字段，应使用 `data=...` 参数，例如 `data = {'message': 'Hello, world!'}` 与 `files` 一起传给 `httpx.post` [S1]。",
+        "latency_seconds": 2.6538957920856774,
+        "tokens": {
+          "prompt_tokens": 1991,
+          "completion_tokens": 376
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+            "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+          ],
+          "citation_precision": 0.5,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [
+              "元组可以有 2 到 3 个元素：第一个元素是可选的文件名，可以设为 `None`；第二个元素是文件对象或字符串；第三个可选元素用于指定 MIME 类型；如果不指定，HTTPX 会根据文件名猜测，未知扩展名默认使用 `application/octet-stream`"
+            ],
+            "reason": "回答正确覆盖了用元组指定文件名和内容类型、以及用 data 参数附带普通表单字段两个要点，核心事实与标准证据一致；元组元素细节和默认 MIME 类型推断在证据中无依据，但不与证据冲突。"
+          },
+          "usage": {
+            "prompt_tokens": 944,
+            "completion_tokens": 145,
+            "total_tokens": 1089,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 432
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "run_id": "aaa6bf9adbaf4bfb98835a76b8c1a42e",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175649-aaa6bf9a.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。指定文件路径时，可以向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=\"/path/to/.netrc\")`，然后将其传给客户端：`client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量配置路径：`auth = httpx.NetRCAuth(file=os.environ.get(\"NETRC\"))` [S1]。",
+        "latency_seconds": 2.1203820831142366,
+        "tokens": {
+          "prompt_tokens": 1580,
+          "completion_tokens": 303
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了 NetRCAuth 的使用方式、HTTP Basic 认证机制、file 参数指定路径以及 NETRC 环境变量，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 904,
+            "completion_tokens": 61,
+            "total_tokens": 965,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 264
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "run_id": "0769c58c0b6a49d682074839386704f9",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175652-0769c58c.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "应使用 `json` 参数。文档说明，对于更复杂的数据结构，通常应改用 JSON 编码；示例中把包含布尔值和列表的字典传给 `httpx.post` 的 `json` 参数，服务端返回的 `json` 字段中正确显示了这些值 [S1]。",
+        "latency_seconds": 1.7323717079125345,
+        "tokens": {
+          "prompt_tokens": 1291,
+          "completion_tokens": 141
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答正确指出应使用 json 参数，与标准证据中 httpx.post(..., json=data) 的示例一致。"
+          },
+          "usage": {
+            "prompt_tokens": 600,
+            "completion_tokens": 50,
+            "total_tokens": 650,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 216
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "run_id": "650358cca091458bab4363b26b7c6a70",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175655-650358cc.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "请求发送失败时应捕获 `RequestError`，它是涵盖发起 HTTP 请求期间发生的任何异常的父类 [S1]。收到非 2xx 的错误 HTTP 状态时，应调用 `response.raise_for_status()` 并捕获它抛出的 `HTTPStatusError` [S1]。`raise_for_status()` 的作用是：对非 2xx 成功码的响应抛出 `HTTPStatusError`；对成功响应则不抛异常，而是返回 `Response` 实例，因此可以内联使用，例如 `httpx.get('...').raise_for_status().json()` [S1][S2]。此外，也可以用基类 `HTTPError` 同时捕获这两类错误 [S1]。",
+        "latency_seconds": 2.552310958970338,
+        "tokens": {
+          "prompt_tokens": 1743,
+          "completion_tokens": 355
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+          ],
+          "citation_precision": 0.5,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [
+              "对成功响应则不抛异常，而是返回 `Response` 实例，因此可以内联使用，例如 `httpx.get('...').raise_for_status().json()`"
+            ],
+            "reason": "回答正确覆盖了 RequestError、HTTPStatusError 以及 raise_for_status 对非 2xx 响应抛出 HTTPStatusError 的作用，并补充了 HTTPError 基类，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 1013,
+            "completion_tokens": 106,
+            "total_tokens": 1119,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 373
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "run_id": "5f7cf02db1104ebaa319a3c54be68322",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175659-5f7cf02d.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "给单次请求设置 URL 查询参数，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}`，然后 `httpx.get('https://httpbin.org/get', params=params)` [S5]。同一个 key 想传多个值时，把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `...?key1=value1&key2=value2&key2=value3` [S5]。",
+        "latency_seconds": 2.1278255418874323,
+        "tokens": {
+          "prompt_tokens": 1786,
+          "completion_tokens": 318
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了使用 params 关键字传字典设置查询参数，以及同一 key 传多个值时用列表的写法，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 729,
+            "completion_tokens": 57,
+            "total_tokens": 786,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 345
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      }
+    ],
+    "hybrid:enhanced": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "run_id": "3b270f8d9b1642e097dbe00c1bc5d2f3",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175701-3b270f8d.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "使用 files 参数上传文件时，文件值可以写成元组，依次指定文件名、文件对象和内容类型，例如 files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}，然后调用 httpx.post(\"https://httpbin.org/post\", files=files) [S1]。如果还需要附带普通表单字段，就使用 data=... 参数，例如 data = {'message': 'Hello, world!'}，再与 files 一起传入：httpx.post(\"https://httpbin.org/post\", data=data, files=files) [S1]。",
+        "latency_seconds": 3.241206542123109,
+        "tokens": {
+          "prompt_tokens": 1919,
+          "completion_tokens": 380
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了用元组指定文件名和内容类型、以及用 data 参数附带普通表单字段两个要点，示例与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 889,
+            "completion_tokens": 55,
+            "total_tokens": 944,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 377
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "run_id": "ce4a987279044813ac7f041e97957c7c",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175706-ce4a9872.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。若要指定 `.netrc` 文件的路径，可向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=\"/path/to/.netrc\")`，然后将其作为 `auth` 传给客户端：`client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量配置路径，例如 `auth = httpx.NetRCAuth(file=os.environ.get(\"NETRC\"))` [S1]。",
+        "latency_seconds": 3.1825021668337286,
+        "tokens": {
+          "prompt_tokens": 2040,
+          "completion_tokens": 391
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了 NetRCAuth 的使用方式、file 参数指定路径以及 NETRC 环境变量，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 916,
+            "completion_tokens": 55,
+            "total_tokens": 971,
+            "prompt_tokens_details": {
+              "cached_tokens": 640
+            },
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 276
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "run_id": "9977d3e22a58422bbe436555c35c13d0",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175710-9977d3e2.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "应使用 `json` 参数。文档说明，对于更复杂的数据结构，通常应改用 JSON 编码；示例中把包含布尔值和列表的字典传给 `httpx.post` 的 `json` 参数，服务端返回的 `json` 字段中正确显示了 `boolean`、`integer` 和 `list` [S1]。",
+        "latency_seconds": 2.860301374923438,
+        "tokens": {
+          "prompt_tokens": 1656,
+          "completion_tokens": 188
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答正确指出应使用 json 参数，与标准证据中 httpx.post(..., json=data) 的示例一致。"
+          },
+          "usage": {
+            "prompt_tokens": 610,
+            "completion_tokens": 50,
+            "total_tokens": 660,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 226
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "run_id": "5e8c67de8c574fd6a5546661dc8257e4",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175713-5e8c67de.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "请求发送失败时应捕获 `RequestError`，它是涵盖发起 HTTP 请求期间发生的任何异常的父类 [S1]。收到非 2xx 的错误 HTTP 状态时，应捕获 `HTTPStatusError`，该异常由 `response.raise_for_status()` 在响应不是 2xx 成功码时抛出 [S1]。`raise_for_status()` 的作用就是检查响应状态码，对任何非 2xx 成功码的响应抛出 `HTTPStatusError`；成功响应则返回 `Response` 实例本身，因此可以内联使用 [S2]。此外，也可以用基类 `HTTPError` 同时捕获这两类错误 [S1]。",
+        "latency_seconds": 4.096164250047877,
+        "tokens": {
+          "prompt_tokens": 2344,
+          "completion_tokens": 439
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+          ],
+          "citation_precision": 0.5,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [
+              "成功响应则返回 `Response` 实例本身，因此可以内联使用"
+            ],
+            "reason": "回答正确覆盖了请求失败捕获 RequestError、错误状态捕获 HTTPStatusError 以及 raise_for_status 抛出 HTTPStatusError 的作用，关键事实与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 1006,
+            "completion_tokens": 77,
+            "total_tokens": 1083,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 238
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "run_id": "78a4fd70e4034bfcb35380a8ca4185ed",
+        "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-175719-78a4fd70.json",
+        "status": "ok",
+        "failed_stage": null,
+        "answer_status": "answered",
+        "answer": "给单次请求设置 URL 查询参数，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}` 后调用 `httpx.get('https://httpbin.org/get', params=params)` [S2]。同一个 key 想传多个值时，把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `?key1=value1&key2=value2&key2=value3` [S2]。",
+        "latency_seconds": 3.106958042131737,
+        "tokens": {
+          "prompt_tokens": 2105,
+          "completion_tokens": 329
+        },
+        "retrieval_complete": true,
+        "citation": {
+          "cited_chunk_ids": [
+            "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+          ],
+          "citation_precision": 1.0,
+          "citation_group_recall": 1.0
+        },
+        "judge": {
+          "judgement": {
+            "verdict": "correct",
+            "missing_points": [],
+            "unsupported_claims": [],
+            "reason": "回答完整覆盖了两个要点：用 params 关键字传字典设置查询参数，以及同一 key 传多个值时用列表，示例与标准证据一致。"
+          },
+          "usage": {
+            "prompt_tokens": 729,
+            "completion_tokens": 56,
+            "total_tokens": 785,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 345
+          }
+        },
+        "outcome": "correct",
+        "failure": null
+      }
+    ]
+  },
+  "summary": {
+    "dense:fast": {
+      "cases": 5,
+      "answer_accuracy": 1.0,
+      "partially_correct_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "correct_refusal_rate": null,
+      "pipeline_error_rate": 0.0,
+      "judge_error_count": 0,
+      "citation_precision": 0.8,
+      "citation_group_recall": 1.0,
+      "retrieval_complete_rate": 1.0,
+      "latency_p50_s": 2.1635849999729544,
+      "latency_p95_s": 3.1759989499114454,
+      "avg_prompt_tokens": 1690.0,
+      "avg_completion_tokens": 311.2,
+      "avg_cost_per_question": null,
+      "failure_attribution": {}
+    },
+    "hybrid:fast": {
+      "cases": 5,
+      "answer_accuracy": 1.0,
+      "partially_correct_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "correct_refusal_rate": null,
+      "pipeline_error_rate": 0.0,
+      "judge_error_count": 0,
+      "citation_precision": 0.8,
+      "citation_group_recall": 1.0,
+      "retrieval_complete_rate": 1.0,
+      "latency_p50_s": 2.1278255418874323,
+      "latency_p95_s": 2.6335788254626094,
+      "avg_prompt_tokens": 1678.2,
+      "avg_completion_tokens": 298.6,
+      "avg_cost_per_question": null,
+      "failure_attribution": {}
+    },
+    "hybrid:enhanced": {
+      "cases": 5,
+      "answer_accuracy": 1.0,
+      "partially_correct_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "correct_refusal_rate": null,
+      "pipeline_error_rate": 0.0,
+      "judge_error_count": 0,
+      "citation_precision": 0.9,
+      "citation_group_recall": 1.0,
+      "retrieval_complete_rate": 1.0,
+      "latency_p50_s": 3.1825021668337286,
+      "latency_p95_s": 3.9251727084629238,
+      "avg_prompt_tokens": 2012.8,
+      "avg_completion_tokens": 345.4,
+      "avg_cost_per_question": null,
+      "failure_attribution": {}
+    }
+  }
+}

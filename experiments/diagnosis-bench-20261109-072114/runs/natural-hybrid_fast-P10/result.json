@@ -1,0 +1,20 @@
+{
+  "key": "natural-hybrid_fast-P10",
+  "elapsed_seconds": 12.839,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 79035,
+      "output": 1351,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "schema_error",
+  "error": "ValidationError: 1 validation error for Diagnosis\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='关键证据是 async.md...”无法断言。\"]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+}

@@ -1,0 +1,79 @@
+{
+  "key": "context_loss-M05",
+  "elapsed_seconds": 8.977,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 50629,
+      "output": 1078,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "f64a95ab-19fc-4a96-91d4-6da0b5c6578c",
+    "primary_issue": "no_issue",
+    "summary": "原问题问两部分：环境变量里的代理配置如何生效，以及如何让单个请求忽略所有环境变量。历史 hybrid 检索 top-5 已取得 environment_variables.md 的 L1-L10（环境变量默认生效、trust_env=False 的两种写法）和 L20-L36（HTTP_PROXY/HTTPS_PROXY/ALL_PROXY 的含义与示例），这两段都被写入模型输入（S2、S4 等）。回答指出三个变量分别作用于 http、https 或全部请求，值都是代理 URL，并用 trust_env=False 让该请求直连，每句都能在输入原文中找到依据，未发现缺失、冲突或无据断言。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "原回答把 trust_env=False 解释为“完全不使用代理”，而该参数的作用是“忽略环境变量”；显式传入 proxy 参数时，该行为可能不同，但属于合理推断性的简化表述，且输入中 L20-L36 的注释即写明该请求“will be sent directly”，因此不构成无据断言。",
+      "历史输入中的 S1（clients.md L76-L91 共享配置）和 S4（clients.md L128-L145 client-only 配置）与问题无关，未被回答使用，属检索噪声。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "HTTPX 默认读取环境变量，其中 `HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY` 分别指定 http、https 或所有请求使用的代理，值为代理 URL [E1]。要让某个请求忽略环境变量（包括代理配置），可设置 `trust_env=False`：既可以在构造客户端时使用 `httpx.Client(trust_env=False)`，也可以在顶层 API 中直接传入，如 `httpx.get(\"<url>\", trust_env=False)` [E2]；示例中 `httpx.get('http://example.com', trust_env=False)` 会直连、不经过代理 [E1]。若想按目标地址跳过代理而不是整体忽略环境变量，可用 `NO_PROXY`（逗号分隔的主机名或 URL 列表）[E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+        "quote": "`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY` set the proxy to be used for `http`, `https`, or all requests respectively."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+        "quote": "Environment variables are used by default. To ignore environment variables, `trust_env` has to be set `False`. There are two ways to set `trust_env` to disable environment variables:"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+        "quote": "`NO_PROXY` disables the proxy for specific urls"
+      }
+    ],
+    "limitations": [
+      "补充检索用的是 dense_cosine_exact 纯稠密模式（candidate_depth=20、reranker=null），历史运行用的是 fast/hybrid；这与历史 hybrid 检索的得分和排名机制不同，不能直接对应。",
+      "历史检索与补充检索的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）和 chunks_sha256（950b6fc1…d169）一致，所用片段在两处内容相同。",
+      "关于 trust_env 与“直接传输”之间关系的表述来自文档注释，未核验底层实现对显式 proxy 参数与环境变量的优先级。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

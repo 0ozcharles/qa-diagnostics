@@ -1,0 +1,75 @@
+{
+  "key": "natural-hybrid_fast-P03",
+  "elapsed_seconds": 13.266,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 88710,
+      "output": 1426,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "081a68e5-5188-4f01-ac8e-1e3347aca629",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题是不想在每个请求里手写同一个令牌。历史检索取回 5 个片段（async 请求方法、Request instances、Why use a Client、自定义认证、Client 基础请求），其中没有任何片段明确说明「把配置统一应用到所有出站请求」这种用法。模型借用 Request instances 中 Client(headers=headers) 的示例作答，部分方向正确，但核心证据缺失。同版本语料中的 clients.md L76-L91「Sharing configuration across requests」明确写了在 Client 构造器中传参即可对每个请求生效，而该片段在历史 top-5 中完全没有出现（历史检索方式是 fast/hybrid，bm25 没有贡献，只有 dense 排序）。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答把 S2（Request instances 一节中列删除请求头 API key 的示例）说成「传入包含令牌的请求头」，还称 build_request 构建的请求「会自动包含这些头」；而 S2 是显式构造 Request 的示例，实际是把 client headers 合并进来，原文也并没有针对「令牌」的说明，属于倾向性外推。",
+      "S3 的引用字符串「Applying configuration across all outgoing requests.」虽然是原文片段，但它是 Client 特性列表中的一条，并非针对请求头配置的说明；模型据此推断出「把配置应用到所有请求」，结论方向与语料一致，但历史输入里没有对应机制描述支撑。",
+      "引用检查的结果是 citation_check=passed，各条 quote 都能在对应片段中逐字找到；回答没有拒答，因此合理拒答这一项为 not_applicable。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "把令牌放进请求头，一次传给 Client 的构造器，Client 就会把它加到每个出站请求上，不用逐个请求手写。文档原话是：「Clients allow you to apply configuration to all outgoing requests by passing parameters to the `Client` constructor.」，示例是 `>>> headers = {'user-agent': 'my-app/0.0.1'}` 配合 `>>> with httpx.Client(headers=headers) as client:`，之后直接 `r = client.get(url)`，服务端就能收到这个头 [E1]。也就是说，用同一个 Client 实例发多次请求，令牌确实会自动带上；如果每次请求都新建 Client，或者直接用顶层 `httpx.get()`，就享受不到这种共享配置 [E2]。另外，Client 的这类配置也只作用于 Client，换成顶层 API 时不适用 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+        "quote": "## Sharing configuration across requests\n\nClients allow you to apply configuration to all outgoing requests by passing parameters to the `Client` constructor.\n\nFor example, to apply a set of custom headers _on every request_:"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31",
+        "quote": "`Client` instances also support features that aren't available at the top-level API, such as:\n\n- Cookie persistence across requests.\n- Applying configuration across all outgoing requests.\n- Sending requests through HTTP proxies.\n- Using [HTTP/2](../http2.md)."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+        "quote": "headers = {\"X-Api-Key\": \"...\", \"X-Client-ID\": \"ABC123\"}\n\nwith httpx.Client(headers=headers) as client:\n    request = client.build_request(\"GET\", \"https://api.example.com\")\n\n    print(request.headers[\"X-Client-ID\"])  # \"ABC123\""
+      }
+    ],
+    "limitations": [
+      "历史检索方式是 fast/hybrid（bm25 没有贡献，排名完全由 dense 决定），本次补充用的是 dense_cosine_exact，candidate_depth=20。两者的 snapshot_id 都是 httpx-0.28.1-a85542731e95-sections-v1，chunks_sha256 也一致（950b6fc1…），因此可以确认语料版本相同，E1 的片段在历史运行时就已存在；但 E1 属于本次补充检索的结果，不能作为原次运行的历史证据。",
+      "为什么 L76-L91 没有进入历史 top-5（是排序、过滤、上下文拼装还是截断导致），本记录无法确认，因此不作断言。",
+      "补充检索只做了 1 次（top_k=5），覆盖也可能受候选深度 20 所限；如果还想确认令牌放在认证头（auth）还是普通头（headers）哪种更合适，需要再查 authentication.md 的相关片段。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

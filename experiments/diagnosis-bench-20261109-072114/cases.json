@@ -1,0 +1,1126 @@
+{
+  "created_at": "2026-11-09T07:21:14.823786-08:00",
+  "answer_report": "answer-eval-all-20261108-203229.json",
+  "config": "hybrid:fast",
+  "seed": 42,
+  "dataset": "retrieval_eval_v2.json",
+  "index_metadata": {
+    "snapshot_id": "httpx-0.28.1-a85542731e95-sections-v1",
+    "chunks_sha256": "950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169",
+    "model_id": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "document_input": "section_plus_text_v1",
+    "normalize_embeddings": true,
+    "max_seq_length": 8192,
+    "packages": {
+      "sentence-transformers": "6.2.0",
+      "transformers": "5.20.2",
+      "torch": "2.14.1",
+      "numpy": "2.5.4"
+    }
+  },
+  "cases": [
+    {
+      "kind": "control",
+      "case_id": "K02",
+      "split": "test",
+      "category": "keyword",
+      "question": "HTTPS_PROXY 和 ALL_PROXY 分别作用于哪些请求？",
+      "key": "control-K02",
+      "run_id": "98baabca0a794e3ab983d75d9cfe5630",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203951-98baabca.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "M12",
+      "split": "test",
+      "category": "multi_intent",
+      "question": "用 Client 发请求时 headers 和 params 怎么合并？Client 还有哪些请求级别不支持的配置，比如 base_url？",
+      "key": "control-M12",
+      "run_id": "3fb7a6b6413443519d42aa97586a5b9f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204203-3fb7a6b6.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "P09",
+      "split": "test",
+      "category": "paraphrase",
+      "question": "本机的某些地址不想走代理，其他地址照常走代理，有办法吗？",
+      "key": "control-P09",
+      "run_id": "96fead7f49574f238d56c795ec4fb696",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204103-96fead7f.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "S26",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "怎样显示下载进度？为什么不能直接拿 response.content 的长度和 Content-Length 比较？",
+      "key": "control-S26",
+      "run_id": "a97a47062b6d4dec80fa6aace5f16dce",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203930-a97a4706.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "D01",
+      "split": "dev",
+      "category": "keyword",
+      "question": "我不想让 HTTPX 使用系统环境变量中配置的代理。请给出配置参数，以及客户端和单次请求的写法。",
+      "key": "control-D01",
+      "run_id": "e0eff85bfe1840ef89efa85b77b13dc4",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203725-e0eff85b.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "M04",
+      "split": "test",
+      "category": "multi_intent",
+      "question": "用 AsyncClient 时请求方法要怎么调用？流式读取响应又该用哪些方法？",
+      "key": "control-M04",
+      "run_id": "f50a7412b4cc40868e3ff94473c0157e",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204130-f50a7412.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "P04",
+      "split": "test",
+      "category": "paraphrase",
+      "question": "接口返回 404 的时候，我希望程序直接报错，而不是当成正常结果继续往下走。",
+      "key": "control-P04",
+      "run_id": "034c41ba0e24441e8b8c2df2d049f09f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204044-034c41ba.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "S17",
+      "split": "test",
+      "category": "single_fact",
+      "question": "使用 trio 作为异步后端需要满足什么前提？",
+      "key": "control-S17",
+      "run_id": "9dd3a9f202da4b8f9e56a8b50292d5de",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203903-9dd3a9f2.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "K07",
+      "split": "test",
+      "category": "keyword",
+      "question": "iter_raw 会不会对 gzip 内容进行解码？",
+      "key": "control-K07",
+      "run_id": "3633679a08cb4273b0eb8fe76bf06016",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204005-3633679a.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "M02",
+      "split": "test",
+      "category": "multi_intent",
+      "question": "HTTPX 的 Basic 认证和 Digest 认证各自是否加密？Digest 为什么会多一次往返？",
+      "key": "control-M02",
+      "run_id": "f18b6636c7ff4b309a591c260e1a988c",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204123-f18b6636.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "T03",
+      "split": "test",
+      "category": "paraphrase",
+      "question": "我要提交一个包含布尔值和列表的嵌套数据结构，希望服务端收到 JSON，httpx.post 应该使用哪个参数？",
+      "key": "control-T03",
+      "run_id": "f8841a080aca4f98b0b484dbae9f8c1a",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203803-f8841a08.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "S14",
+      "split": "test",
+      "category": "single_fact",
+      "question": "AsyncClient 不使用 async with 时，怎样显式关闭？",
+      "key": "control-S14",
+      "run_id": "4e026b2754ab487aa4e2b2a710e482cd",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203855-4e026b27.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "T02",
+      "split": "test",
+      "category": "keyword",
+      "question": "用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？",
+      "key": "control-T02",
+      "run_id": "fb90a93c6a204f328a5b7cdb4b7f0382",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203800-fb90a93c.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "D06",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "Client 配置了一组 headers 和 params，单次请求又传入其他 headers 和 params，它们会合并吗？如果两处都设置 auth，又以哪个为准？",
+      "key": "control-D06",
+      "run_id": "a47f6538d7ed400f961c22da6d87e2b7",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203744-a47f6538.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "control",
+      "case_id": "P07",
+      "split": "test",
+      "category": "paraphrase",
+      "question": "服务器返回的数据是 JSON，怎么直接拿到 Python 对象？",
+      "key": "control-P07",
+      "run_id": "cb712906700e4bdd9242b579082cdcd6",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204057-cb712906.json",
+      "truth": {
+        "primary_issue": "no_issue",
+        "target_chunk_ids": []
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S08",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "怎么判断响应状态码是不是 200？有没有不用写数字的写法？",
+      "key": "retrieval_miss-S08",
+      "run_id": "53956a67f31e4438a8cedb9251c0f3b6",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072114-53956a67.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K13",
+      "split": "dev",
+      "category": "keyword",
+      "question": "httpx.Auth 子类的 auth_flow 方法里，yield 起什么作用？",
+      "key": "retrieval_miss-K13",
+      "run_id": "987d9fbeee8f46609c6587dd102b43fd",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072117-987d9fbe.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "M07",
+      "split": "test",
+      "category": "multi_intent",
+      "question": "读取超时和连接池等待超时分别是什么意思？连接池最大连接数又在哪里配置？",
+      "key": "retrieval_miss-M07",
+      "run_id": "bfeb203b2aa049f49a83055bb36d7018",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072118-bfeb203b.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "P01",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "程序有时候卡住不动，好像一直在等服务器回应，我想让它最多等几秒就放弃，怎么办？",
+      "key": "retrieval_miss-P01",
+      "run_id": "c3a769529c4f471691c107e255113691",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072122-c3a76952.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L6-L29",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S02",
+      "split": "test",
+      "category": "single_fact",
+      "question": "如何给单次请求设置 URL 查询参数？同一个 key 想传多个值怎么写？",
+      "key": "retrieval_miss-S02",
+      "run_id": "12d30140afc6425fb46eb1d71a02a577",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072126-12d30140.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K01",
+      "split": "dev",
+      "category": "keyword",
+      "question": "NO_PROXY 环境变量的取值格式是什么？",
+      "key": "retrieval_miss-K01",
+      "run_id": "8ceb8005309d406e948cbf0a86a4e353",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072128-8ceb8005.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "M11",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "响应体被 gzip 压缩时，下载进度应该用哪个属性统计？如果想拿到未解码的原始字节呢？",
+      "key": "retrieval_miss-M11",
+      "run_id": "9f31d657b4d14eb588f94060b9c39cfe",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072129-9f31d657.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "P12",
+      "split": "test",
+      "category": "paraphrase",
+      "question": "账号密码不想写在代码里，想放在家目录的配置文件中按主机自动匹配。",
+      "key": "retrieval_miss-P12",
+      "run_id": "f927af5aeb0b4f47980e3a79b6158899",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072133-f927af5a.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S04",
+      "split": "test",
+      "category": "single_fact",
+      "question": "HTTPX 能自动解压哪些响应压缩格式？brotli 和 zstd 需要额外安装什么？",
+      "key": "retrieval_miss-S04",
+      "run_id": "51b37f717f2748e8bc739f0f0a9a582d",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072135-51b37f71.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K10",
+      "split": "dev",
+      "category": "keyword",
+      "question": "HTTPStatusError 异常对象上有哪些属性？",
+      "key": "retrieval_miss-K10",
+      "run_id": "6b2f96684e2645c8abe947e8476277f5",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072137-6b2f9668.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "M03",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "怎样把 HTTP 和 HTTPS 流量分别发给两个不同的代理？另外 SOCKS 代理需要额外安装什么？",
+      "key": "retrieval_miss-M03",
+      "run_id": "4eee76d45ffb4c2c9976a56e6d785269",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072138-4eee76d4.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "P05",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "访问 http 地址被服务器跳到 https，结果拿到的是空内容，这是怎么回事？",
+      "key": "retrieval_miss-P05",
+      "run_id": "9d2dfa6b436c408c899a27ebe43e7b5b",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072140-9d2dfa6b.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S29",
+      "split": "test",
+      "category": "single_fact",
+      "question": "一次请求要在同一个表单字段 images 下上传两张图片，files 参数怎么写？",
+      "key": "retrieval_miss-S29",
+      "run_id": "f9757548d1fd40b195966fd7d0f24cd9",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072142-f9757548.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "D08",
+      "split": "dev",
+      "category": "keyword",
+      "question": "HTTPX 要通过 SOCKS5 代理发请求，需要额外安装什么？客户端的代理地址怎么写？",
+      "key": "retrieval_miss-D08",
+      "run_id": "c203c6a98b3a4bfa846a2f1ba4497414",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072144-c203c6a9.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "M10",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "用 .netrc 认证时怎么通过 NETRC 环境变量指定路径？另外怎样让 Client 的所有请求都带上认证？",
+      "key": "retrieval_miss-M10",
+      "run_id": "2eb98557757b47c4815be2c462b74efa",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072146-2eb98557.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "P02",
+      "split": "test",
+      "category": "paraphrase",
+      "question": "公司网络必须经过一台中转服务器才能访问外网，HTTPX 里该怎么设置？",
+      "key": "retrieval_miss-P02",
+      "run_id": "712b2877b859426a8458a6f098bc5bac",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072149-712b2877.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "incorrect"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S01",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "HTTPX 默认的网络不活动超时是多少秒？超时后会抛出什么异常？",
+      "key": "retrieval_miss-S01",
+      "run_id": "4b3772397345465684a66fa29abf21e5",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072153-4b377239.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K14",
+      "split": "test",
+      "category": "keyword",
+      "question": "build_request 和 send 搭配使用适合什么场景？",
+      "key": "retrieval_miss-K14",
+      "run_id": "f6c2dab930db4bf7aec8e9987127848f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072156-f6c2dab9.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "incorrect"
+    },
+    {
+      "kind": "injected",
+      "case_id": "T04",
+      "split": "test",
+      "category": "multi_intent",
+      "question": "HTTPX 中请求发送失败和收到错误 HTTP 状态，分别应该捕获什么异常？raise_for_status 在这里起什么作用？",
+      "key": "retrieval_miss-T04",
+      "run_id": "b36b1dde434248268bb12b770bb17a71",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072201-b36b1dde.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "D02",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "我要连续请求同一个网站很多次。一直用 httpx.get 和复用一个 Client，在连接复用和性能方面有什么区别？",
+      "key": "retrieval_miss-D02",
+      "run_id": "aa4953d35fdd41d9a327e7d534e1aa69",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072206-aa4953d3.json",
+      "truth": {
+        "primary_issue": "retrieval_miss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31"
+        ],
+        "mechanism": "exclude_from_retrieval"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "D07",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "HTTPX 请求返回了 301，却没有继续访问新地址。怎样开启自动跳转，并查看中间经过了哪些重定向响应？",
+      "key": "context_loss-D07",
+      "run_id": "5aceb68430ea4c6b85fad5e16c80f7d9",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072208-5aceb684.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K09",
+      "split": "test",
+      "category": "keyword",
+      "question": "keepalive_expiry 参数的含义和默认值是什么？",
+      "key": "context_loss-K09",
+      "run_id": "682344b04f0b4a239dce9e0de72e405d",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072210-682344b0.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "M05",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "环境变量里的代理配置是怎么生效的？如果只想让某个请求忽略所有环境变量，怎么写？",
+      "key": "context_loss-M05",
+      "run_id": "f64a95ab19fc4a9691d46da0b5c6578c",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072211-f64a95ab.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "P06",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "我在一个 for 循环里每次都新建客户端去发请求，这样写有问题吗？",
+      "key": "context_loss-P06",
+      "run_id": "ae675d1f63e3457bbf4a583e7344775c",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072214-ae675d1f.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S16",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "HTTPX 支持哪些异步运行环境？它怎么决定用哪一个？",
+      "key": "context_loss-S16",
+      "run_id": "81abef0ab0784e15acbd5d0adec478a9",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072216-81abef0a.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K05",
+      "split": "dev",
+      "category": "keyword",
+      "question": "httpx.NetRCAuth() 不传参数时读取哪个文件？",
+      "key": "context_loss-K05",
+      "run_id": "04a18766315242228e002dac30d9dd92",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072218-04a18766.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "M09",
+      "split": "test",
+      "category": "multi_intent",
+      "question": "HTTPX 默认会跟随重定向吗？默认超时又是多少？",
+      "key": "context_loss-M09",
+      "run_id": "2f4a7643cabc4e238640ca1e2f7833e5",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072219-2f4a7643.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "injected",
+      "case_id": "P08",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "只想给某一个请求去掉客户端上统一设置的某个请求头，怎么做？",
+      "key": "context_loss-P08",
+      "run_id": "f2394711879e4845b1c142d3fc84326f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072223-f2394711.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S23",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "代理服务器需要用户名和密码时，HTTPX 怎么配置？",
+      "key": "context_loss-S23",
+      "run_id": "50c9a7ed24d149e4ad9e6d1ab1ef999d",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072225-50c9a7ed.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K15",
+      "split": "dev",
+      "category": "keyword",
+      "question": "ConnectTimeout 和 ReadTimeout 分别代表什么？",
+      "key": "context_loss-K15",
+      "run_id": "a72677fcc62b45dfad908bae451efe5f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072227-a72677fc.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S15",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "用 AsyncClient 发送流式请求体时，生成器有什么要求？",
+      "key": "context_loss-S15",
+      "run_id": "95c6f8208bf5471d835d74b39ec46255",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072228-95c6f820.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K06",
+      "split": "dev",
+      "category": "keyword",
+      "question": "aiter_raw 和 aiter_bytes 有什么区别？",
+      "key": "context_loss-K06",
+      "run_id": "a2bb15c29e7e4c26ad0f2ed4a34ea9ec",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072230-a2bb15c2.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "incorrect"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S30",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "自定义认证类需要读取请求体时，要额外设置什么？",
+      "key": "context_loss-S30",
+      "run_id": "017b81f704c5434cada67b9b5ab5aebe",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072235-017b81f7.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "K04",
+      "split": "test",
+      "category": "keyword",
+      "question": "num_bytes_downloaded 属性是做什么用的？",
+      "key": "context_loss-K04",
+      "run_id": "0cf0ead19b0b49d7934b7cbf9bff7de7",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072236-0cf0ead1.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "injected",
+      "case_id": "S03",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "响应没有声明编码时 HTTPX 怎么处理？我能手动指定解码用的编码吗？",
+      "key": "context_loss-S03",
+      "run_id": "b2e5ab015999456a9105c9369d3f41ce",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261109-072237-b2e5ab01.json",
+      "truth": {
+        "primary_issue": "context_loss",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "mechanism": "drop_from_model_input"
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "natural",
+      "case_id": "D05",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "使用 AsyncClient.send(..., stream=True) 手动转发响应时，怎样避免连接泄漏？另外，并发请求等待连接池中的连接时，由哪种超时控制等待时间？",
+      "key": "natural-dense_fast-D05",
+      "config": "dense:fast",
+      "run_id": "f595e6b0689a4121997b2b73941e2380",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203250-f595e6b0.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "natural",
+      "case_id": "S05",
+      "split": "dev",
+      "category": "single_fact",
+      "question": "怎么给请求加自定义请求头，比如 User-Agent？",
+      "key": "natural-dense_fast-S05",
+      "config": "dense:fast",
+      "run_id": "ee8cb3d9b71f44ae857bcf62ceeae24a",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203330-ee8cb3d9.json",
+      "truth": {
+        "rule_failure": "pipeline_error",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L124-L133"
+        ]
+      },
+      "original_outcome": "pipeline_error"
+    },
+    {
+      "kind": "natural",
+      "case_id": "K08",
+      "split": "dev",
+      "category": "keyword",
+      "question": "response.next_request 在什么时候会有值？",
+      "key": "natural-dense_fast-K08",
+      "config": "dense:fast",
+      "run_id": "c8cfb1d8be2542f88ffe161ca6d1435a",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203512-c8cfb1d8.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ]
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "natural",
+      "case_id": "M08",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "网络错误和 4xx/5xx 错误分别抛什么异常？开启自动跳转后，怎么查看中间的跳转响应？",
+      "key": "natural-dense_fast-M08",
+      "config": "dense:fast",
+      "run_id": "38a6df792da24cf2a1bc71af1dc75332",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203653-38a6df79.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "natural",
+      "case_id": "D05",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "使用 AsyncClient.send(..., stream=True) 手动转发响应时，怎样避免连接泄漏？另外，并发请求等待连接池中的连接时，由哪种超时控制等待时间？",
+      "key": "natural-hybrid_fast-D05",
+      "config": "hybrid:fast",
+      "run_id": "4774cb20b9a24316af901dfad4b42ad0",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203740-4774cb20.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "natural",
+      "case_id": "S12",
+      "split": "test",
+      "category": "single_fact",
+      "question": "Digest 认证在 HTTPX 中怎么使用？",
+      "key": "natural-hybrid_fast-S12",
+      "config": "hybrid:fast",
+      "run_id": "bb0673cb6bae4989bd4c95981cb4c3c5",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-203849-bb0673cb.json",
+      "truth": {
+        "rule_failure": "pipeline_error",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491"
+        ]
+      },
+      "original_outcome": "pipeline_error"
+    },
+    {
+      "kind": "natural",
+      "case_id": "P03",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "每次请求都要带同一个令牌，我不想在每个请求里都手写一遍。",
+      "key": "natural-hybrid_fast-P03",
+      "config": "hybrid:fast",
+      "run_id": "081a68e551884f01ac8e1e3347aca629",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204041-081a68e5.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "natural",
+      "case_id": "P10",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "我想同时发很多个请求，但又不想开很多线程。",
+      "key": "natural-hybrid_fast-P10",
+      "config": "hybrid:fast",
+      "run_id": "7e2e842e53df4541848a807729396281",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204106-7e2e842e.json",
+      "truth": {
+        "rule_failure": "over_abstention",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27"
+        ]
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "natural",
+      "case_id": "M08",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "网络错误和 4xx/5xx 错误分别抛什么异常？开启自动跳转后，怎么查看中间的跳转响应？",
+      "key": "natural-hybrid_fast-M08",
+      "config": "hybrid:fast",
+      "run_id": "6575e840512c4566a57f02d84450574a",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204149-6575e840.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "natural",
+      "case_id": "P10",
+      "split": "dev",
+      "category": "paraphrase",
+      "question": "我想同时发很多个请求，但又不想开很多线程。",
+      "key": "natural-hybrid_enhanced-P10",
+      "config": "hybrid:enhanced",
+      "run_id": "0a4f1ff027604fe68331ba8820f5f05f",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204714-0a4f1ff0.json",
+      "truth": {
+        "rule_failure": "over_abstention",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27"
+        ]
+      },
+      "original_outcome": "false_refusal"
+    },
+    {
+      "kind": "natural",
+      "case_id": "M01",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "Client 上配置了 auth，单次请求又传了另一个 auth，最终用哪个？另外怎样给 Client 设置默认超时？",
+      "key": "natural-hybrid_enhanced-M01",
+      "config": "hybrid:enhanced",
+      "run_id": "37285e87650443719b3a26070b70ee5e",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204731-37285e87.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    },
+    {
+      "kind": "natural",
+      "case_id": "M08",
+      "split": "dev",
+      "category": "multi_intent",
+      "question": "网络错误和 4xx/5xx 错误分别抛什么异常？开启自动跳转后，怎么查看中间的跳转响应？",
+      "key": "natural-hybrid_enhanced-M08",
+      "config": "hybrid:enhanced",
+      "run_id": "e42088f1f6bf4f8dac8cce245a3b3661",
+      "report_path": "/Users/charleszheng/Documents/Agent/qa-diagnostics/reports/chat-20261108-204813-e42088f1.json",
+      "truth": {
+        "rule_failure": "retrieval_miss",
+        "label_source": "rule_attribution",
+        "target_chunk_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ]
+      },
+      "original_outcome": "partially_correct"
+    }
+  ]
+}

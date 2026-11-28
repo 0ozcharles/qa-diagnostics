@@ -1,0 +1,81 @@
+{
+  "key": "retrieval_miss-S08",
+  "elapsed_seconds": 11.792,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 72346,
+      "output": 1493,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "53956a67-f31e-4438-a8ce-db9251c0f3b6",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题问两件事：如何判断响应状态码是否为 200，以及有没有不写数字的写法。历史 fast/hybrid top_k=5 返回的五条片段全是二进制内容、响应文本、响应头、下载进度和流式响应，全部作为 S1–S5 进入模型输入，chunk_id 与 source_map 一一对应，不存在 context_loss。但同版本文档的 quickstart.md L261–L304（Response Status Codes）明确给出 r.status_code == 200、r.status_code == httpx.codes.OK 以及 raise_for_status 的用法，L492–L544（Exceptions）也说明 HTTPStatusError 由 raise_for_status 抛出；这两条历史检索均未取得，因此原回答“资料中没有说明”是基于残缺上下文的合理拒答，但问题根源是 retrieval_miss。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答称“现有片段只涉及响应内容、响应头、流式响应和下载进度”，与实际输入一致；拒答本身不算错误，但把“提供的片段未说明”表述为“资料中没有说明”，措辞过宽。",
+      "五条引用 quote 均为对应 chunk 的连续原文，citation_check=passed，引用与被引片段内容基本贴合（S1 二进制内容、S2 文本解码、S3 响应头、S4 下载进度、S5 流式响应），但其 answer 文本并未从这些片段得出具体技术结论，引用只起到“覆盖五条来源编号”的作用。",
+      "历史检索信号中 bm25_rank 全为 null、bm25_score 全为 0，说明该次查询实际只由 dense 通道贡献（dense_rank 2–6），hybrid 的稀疏通道没有给出候选；这只描述观测到的检索信号，不能据此断定排序、过滤或索引机制导致漏检（未经确认）。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "可以。响应对象带有 status_code 属性：`r = httpx.get('https://httpbin.org/get')` 后 `r.status_code` 为 200 [E1]。不想手写数字的话，HTTPX 内置了按文本短语取状态码的快捷常量：`r.status_code == httpx.codes.OK` 返回 True [E1]。另一种不写数字的思路是让 HTTPX 直接替你校验：对非 2xx 响应调用 `raise_for_status()` 会抛出 HTTPStatusError，例如 404 时得到 `HTTPStatusError: 404 Client Error: Not Found` [E1]，而成功响应则返回 Response 实例本身，因此可写成 `httpx.get('...').raise_for_status().json()` 内联使用 [E1]。在异常处理侧，HTTPStatusError 由 `response.raise_for_status()` 在非 2xx 时抛出，可用 `except httpx.HTTPStatusError` 捕获并读取 `exc.response.status_code` [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+        "quote": "HTTPX also includes an easy shortcut for accessing status codes by their text phrase.\n\n```pycon\n>>> r.status_code == httpx.codes.OK\nTrue\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+        "quote": "The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.\nThese exceptions include both a `.request` and a `.response` attribute."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+        "quote": "## Response Headers\n\nThe response headers are available as a dictionary-like interface."
+      }
+    ],
+    "limitations": [
+      "历史运行使用 fast/hybrid（top_k=5，bm25_rank 全空）；本次补充检索为 dense_cosine_exact（candidate_depth=20、reranker=null），检索模式不同，且只做了一次补充查询，正确片段的排名仍是补充检索的结果，不能等同于历史运行当时的排序。本次结果各 chunk 的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…ed169）与历史一致，因此 E1/E2 为同版本语料证据，但未被历史检索取得，属于本次补充证据而非原运行的输入证据。",
+      "E1 完整覆盖了两问（status_code 判断与 httpx.codes.OK 不写数字的写法）；E2 仅用于补充异常处理的官方表述，其片段还包含 RequestError/HTTPError 等内容未在修正答案中引用。",
+      "历史片段 S1、S2、S4、S5（二进制内容、响应文本、下载进度、流式响应）对本题无实质帮助；原运行漏检的具体成因（context 组装、截断、过滤、重排或索引）无法从现有记录确认。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

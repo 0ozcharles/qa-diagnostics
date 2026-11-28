@@ -1,0 +1,20 @@
+{
+  "key": "context_loss-P08",
+  "elapsed_seconds": 13.926,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 78743,
+      "output": 1783,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "schema_error",
+  "error": "ValidationError: 1 validation error for Diagnosis\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\\n{\"run_id\": \"f23...扩展作答。\"]}\\n```', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+}

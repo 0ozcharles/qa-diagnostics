@@ -1,0 +1,67 @@
+{
+  "key": "control-S14",
+  "elapsed_seconds": 10.756,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 79750,
+      "output": 1149,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4e026b27-54ab-487a-a4e2-b2a710e482cd",
+    "primary_issue": "no_issue",
+    "summary": "原问题询问 AsyncClient 不使用 async with 时如何显式关闭。历史 hybrid 检索 top-5 的第一名就是 async.md L47-L66（Opening and closing clients），其中明确写着 \"Alternatively, use `await client.aclose()` if you want to close a client explicitly\" 及配套代码，这段原文已完整进入实际模型输入（S1）。回答给出的 `await client.aclose()` 以及先创建实例再关闭的示例均来自 S1，两条引用都是连续原文，citation_check 为 passed。未发现检索缺失、上下文丢失、证据冲突或无依据断言。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答只用了 S1，没有说明 `aclose()` 需要在协程中 await（若在非异步上下文直接调用会得到协程对象而非执行关闭）；这一点文档给的是 `await client.aclose()` 代码示例，回答照抄示例不算错，但作为使用提示可以补充。",
+      "S3（clients.md L32-L50）讲的是同步 `Client` 的 `.close()` 用法，属于同类但不同类的对象；回答没有混用，处理得当，未出现把 `close()` 当作 AsyncClient 方法的错误。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "不使用 `async with` 时可以调用 `await client.aclose()` 显式关闭 AsyncClient [E1]。文档示例为：先 `client = httpx.AsyncClient()`，使用完毕后执行 `await client.aclose()` [E1]。由于该方法需要 await，应在协程（异步上下文）中调用。官方也建议优先使用 `async with httpx.AsyncClient()` 做上下文管理，以避免连接泄漏，并提醒不要在热循环里反复实例化客户端 [E1]。此外，如果是流式响应的手动模式（`client.send(..., stream=True)`），还需自己负责调用 `Response.aclose()`，否则会留下未关闭的连接 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+        "quote": "Alternatively, use `await client.aclose()` if you want to close a client explicitly:"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+        "quote": "When using this \"manual streaming mode\", it is your duty as a developer to make sure that `Response.aclose()` is called eventually. Failing to do so would leave connections open, most likely resulting in resource leaks down the line."
+      }
+    ],
+    "limitations": [
+      "本次补充检索为 dense_cosine_exact 单路检索，历史运行为 hybrid（含 bm25 融合）且 fast 模式；补充检索的分数与历史 RRF 分数不可直接比较，只能用于核对片段是否可召回。",
+      "补充检索检索 top-5 与历史 top-5 的排列略有不同（S3 的上移位置与 S5 相同集合、顺序不同），但两边的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…ed169）一致，说明语料版本相同，片段内容可比。",
+      "历史运行中的 bm25 信号均为 null/bm25_score=0.0，且 top-5 完全由 dense_rank 1-5 决定；这一点只说明本次召回由向量检索主导，不能据此断言排序机制在其他查询下的行为。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": null,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

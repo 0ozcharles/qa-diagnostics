@@ -1,0 +1,20 @@
+{
+  "key": "retrieval_miss-K14",
+  "elapsed_seconds": 12.628,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 88466,
+      "output": 1382,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "schema_error",
+  "error": "ValidationError: 1 validation error for Diagnosis\nother_notes\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+}

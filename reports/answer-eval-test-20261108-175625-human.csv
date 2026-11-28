@@ -1,0 +1,613 @@
+﻿sample_id,question,gold_evidence,system_answer,human_verdict(correct/partially_correct/incorrect),note
+H001,用 HTTPX 上传文件时，怎样指定上传后的文件名和内容类型，同时附带普通表单字段？,"## Sending Multipart File Uploads
+
+You can also upload files, using HTTP multipart encoding:
+
+```pycon
+>>> files = {'upload-file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+You can also explicitly set the filename and content type, by using a tuple
+of items for the file value:
+
+```pycon
+>>> files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+If you need to include non-file data fields in the multipart form, use the `data=...` parameter:
+
+```pycon
+>>> data = {'message': 'Hello, world!'}
+>>> files = {'file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", data=data, files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""file"": ""<... binary content ...>""
+  },
+  ""form"": {
+    ""message"": ""Hello, world!"",
+  },
+  ...
+}
+```
+
+","使用 files 参数上传文件时，文件值可以写成元组，依次指定文件名、文件对象和内容类型，例如 files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}，然后调用 httpx.post(""https://httpbin.org/post"", files=files) [S1]。如果还需要附带普通表单字段，就使用 data=... 参数，例如 data = {'message': 'Hello, world!'}，再与 files 一起传入：httpx.post(""https://httpbin.org/post"", data=data, files=files) [S1]。",,
+H002,用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+","HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。指定文件路径时，可以向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=""/path/to/.netrc"")`，然后将其传给客户端：`client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量配置路径，例如 `auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))` [S1]。",,
+H003,用 HTTPX 上传文件时，怎样指定上传后的文件名和内容类型，同时附带普通表单字段？,"## Sending Multipart File Uploads
+
+You can also upload files, using HTTP multipart encoding:
+
+```pycon
+>>> files = {'upload-file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+You can also explicitly set the filename and content type, by using a tuple
+of items for the file value:
+
+```pycon
+>>> files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+If you need to include non-file data fields in the multipart form, use the `data=...` parameter:
+
+```pycon
+>>> data = {'message': 'Hello, world!'}
+>>> files = {'file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", data=data, files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""file"": ""<... binary content ...>""
+  },
+  ""form"": {
+    ""message"": ""Hello, world!"",
+  },
+  ...
+}
+```
+
+","使用 HTTPX 上传文件时，可以通过给 files 字典中的文件值传入一个元组来显式指定文件名和内容类型，例如 files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}，然后调用 httpx.post(""https://httpbin.org/post"", files=files) [S1]。该元组可包含 2 到 3 个元素：第一个元素是可选的文件名（可设为 None），第二个元素是文件对象或字符串，第三个可选元素用于指定 MIME 类型；如果未指定，HTTPX 会根据文件名猜测 MIME 类型，未知扩展名默认使用 ""application/octet-stream"" [S5]。若要在 multipart 表单中附带普通表单字段，应使用 data=... 参数，例如 data = {'message': 'Hello, world!'}，再与 files 一起传入 httpx.post(""https://httpbin.org/post"", data=data, files=files) [S1]。",,
+H004,用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+","HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。若要指定 `.netrc` 文件的路径，可向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=""/path/to/.netrc"")`，然后将其作为 `auth` 传给客户端：`client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量配置路径，例如 `auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))` [S1]。",,
+H005,如何给单次请求设置 URL 查询参数？同一个 key 想传多个值怎么写？,"## Passing Parameters in URLs
+
+To include URL query parameters in the request, use the `params` keyword:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': 'value2'}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+```
+
+To see how the values get encoding into the URL string, we can inspect the
+resulting URL that was used to make the request:
+
+```pycon
+>>> r.url
+URL('https://httpbin.org/get?key2=value2&key1=value1')
+```
+
+You can also pass a list of items as a value:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': ['value2', 'value3']}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+>>> r.url
+URL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')
+```
+
+","给单次请求设置 URL 查询参数时，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}`，然后 `httpx.get('https://httpbin.org/get', params=params)` [S1]。同一个 key 想传多个值时，可以把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `?key1=value1&key2=value2&key2=value3` [S1]。",,
+H006,HTTPX 中请求发送失败和收到错误 HTTP 状态，分别应该捕获什么异常？raise_for_status 在这里起什么作用？,"## Exceptions
+
+HTTPX will raise exceptions if an error occurs.
+
+The most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`.
+
+The `RequestError` class is a superclass that encompasses any exception that occurs
+while issuing an HTTP request. These exceptions include a `.request` attribute.
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+```
+
+The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.
+These exceptions include both a `.request` and a `.response` attribute.
+
+```python
+response = httpx.get(""https://www.example.com/"")
+try:
+    response.raise_for_status()
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+There is also a base class `HTTPError` that includes both of these categories, and can be used
+to catch either failed requests, or 4xx and 5xx responses.
+
+You can either use this base class to catch both categories...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.HTTPError as exc:
+    print(f""Error while requesting {exc.request.url!r}."")
+```
+
+Or handle each case explicitly...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+For a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).
+",请求发送失败时应捕获 `RequestError`，它是涵盖发起 HTTP 请求期间发生的任何异常的父类，并带有 `.request` 属性 [S1]。收到非 2xx 的错误 HTTP 状态码时，应捕获 `HTTPStatusError`，该异常由 `response.raise_for_status()` 抛出，并同时带有 `.request` 和 `.response` 属性 [S1]。`raise_for_status()` 的作用是：对非 2xx 成功码的响应抛出 `HTTPStatusError` [S1]；对成功响应则返回 `Response` 实例而不抛异常，因此可以内联使用，例如 `httpx.get('...').raise_for_status().json()` [S2]。此外，也可以用基类 `HTTPError` 同时捕获这两类错误 [S1]。,,
+H007,如何给单次请求设置 URL 查询参数？同一个 key 想传多个值怎么写？,"## Passing Parameters in URLs
+
+To include URL query parameters in the request, use the `params` keyword:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': 'value2'}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+```
+
+To see how the values get encoding into the URL string, we can inspect the
+resulting URL that was used to make the request:
+
+```pycon
+>>> r.url
+URL('https://httpbin.org/get?key2=value2&key1=value1')
+```
+
+You can also pass a list of items as a value:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': ['value2', 'value3']}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+>>> r.url
+URL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')
+```
+
+","给单次请求设置 URL 查询参数，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}`，然后 `httpx.get('https://httpbin.org/get', params=params)` [S5]。同一个 key 想传多个值时，把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `...?key1=value1&key2=value2&key2=value3` [S5]。",,
+H008,我要提交一个包含布尔值和列表的嵌套数据结构，希望服务端收到 JSON，httpx.post 应该使用哪个参数？,"## Sending JSON Encoded Data
+
+Form encoded data is okay if all you need is a simple key-value data structure.
+For more complicated data structures you'll often want to use JSON encoding instead.
+
+```pycon
+>>> data = {'integer': 123, 'boolean': True, 'list': ['a', 'b', 'c']}
+>>> r = httpx.post(""https://httpbin.org/post"", json=data)
+>>> print(r.text)
+{
+  ...
+  ""json"": {
+    ""boolean"": true,
+    ""integer"": 123,
+    ""list"": [
+      ""a"",
+      ""b"",
+      ""c""
+    ]
+  },
+  ...
+}
+```
+
+","应使用 `json` 参数。文档说明，对于更复杂的数据结构，通常应改用 JSON 编码，并给出示例：`data = {'integer': 123, 'boolean': True, 'list': ['a', 'b', 'c']}`，然后调用 `httpx.post(""https://httpbin.org/post"", json=data)`，服务端返回的 `json` 字段中包含布尔值和列表 [S1]。",,
+H009,用 HTTPX 上传文件时，怎样指定上传后的文件名和内容类型，同时附带普通表单字段？,"## Sending Multipart File Uploads
+
+You can also upload files, using HTTP multipart encoding:
+
+```pycon
+>>> files = {'upload-file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+You can also explicitly set the filename and content type, by using a tuple
+of items for the file value:
+
+```pycon
+>>> files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}
+>>> r = httpx.post(""https://httpbin.org/post"", files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""upload-file"": ""<... binary content ...>""
+  },
+  ...
+}
+```
+
+If you need to include non-file data fields in the multipart form, use the `data=...` parameter:
+
+```pycon
+>>> data = {'message': 'Hello, world!'}
+>>> files = {'file': open('report.xls', 'rb')}
+>>> r = httpx.post(""https://httpbin.org/post"", data=data, files=files)
+>>> print(r.text)
+{
+  ...
+  ""files"": {
+    ""file"": ""<... binary content ...>""
+  },
+  ""form"": {
+    ""message"": ""Hello, world!"",
+  },
+  ...
+}
+```
+
+","使用 HTTPX 上传文件时，可以把 `files` 字典中对应文件字段的值写成元组，用元组显式指定文件名和内容类型，例如 `files = {'upload-file': ('report.xls', open('report.xls', 'rb'), 'application/vnd.ms-excel')}` [S1]。元组可以有 2 到 3 个元素：第一个元素是可选的文件名，可以设为 `None`；第二个元素是文件对象或字符串；第三个可选元素用于指定 MIME 类型；如果不指定，HTTPX 会根据文件名猜测，未知扩展名默认使用 `application/octet-stream` [S5]。如果需要在 multipart 表单中附带普通表单字段，应使用 `data=...` 参数，例如 `data = {'message': 'Hello, world!'}` 与 `files` 一起传给 `httpx.post` [S1]。",,
+H010,我要提交一个包含布尔值和列表的嵌套数据结构，希望服务端收到 JSON，httpx.post 应该使用哪个参数？,"## Sending JSON Encoded Data
+
+Form encoded data is okay if all you need is a simple key-value data structure.
+For more complicated data structures you'll often want to use JSON encoding instead.
+
+```pycon
+>>> data = {'integer': 123, 'boolean': True, 'list': ['a', 'b', 'c']}
+>>> r = httpx.post(""https://httpbin.org/post"", json=data)
+>>> print(r.text)
+{
+  ...
+  ""json"": {
+    ""boolean"": true,
+    ""integer"": 123,
+    ""list"": [
+      ""a"",
+      ""b"",
+      ""c""
+    ]
+  },
+  ...
+}
+```
+
+",应使用 `json` 参数。文档说明，对于更复杂的数据结构，通常应改用 JSON 编码；示例中把包含布尔值和列表的字典传给 `httpx.post` 的 `json` 参数，服务端返回的 `json` 字段中正确显示了 `boolean`、`integer` 和 `list` [S1]。,,
+H011,如何给单次请求设置 URL 查询参数？同一个 key 想传多个值怎么写？,"## Passing Parameters in URLs
+
+To include URL query parameters in the request, use the `params` keyword:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': 'value2'}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+```
+
+To see how the values get encoding into the URL string, we can inspect the
+resulting URL that was used to make the request:
+
+```pycon
+>>> r.url
+URL('https://httpbin.org/get?key2=value2&key1=value1')
+```
+
+You can also pass a list of items as a value:
+
+```pycon
+>>> params = {'key1': 'value1', 'key2': ['value2', 'value3']}
+>>> r = httpx.get('https://httpbin.org/get', params=params)
+>>> r.url
+URL('https://httpbin.org/get?key1=value1&key2=value2&key2=value3')
+```
+
+","给单次请求设置 URL 查询参数，使用 `params` 关键字传入字典即可，例如 `params = {'key1': 'value1', 'key2': 'value2'}` 后调用 `httpx.get('https://httpbin.org/get', params=params)` [S2]。同一个 key 想传多个值时，把该 key 的值写成列表，例如 `params = {'key1': 'value1', 'key2': ['value2', 'value3']}`，最终 URL 会展开为 `?key1=value1&key2=value2&key2=value3` [S2]。",,
+H012,用户名和密码已经按主机写在 .netrc 文件中。HTTPX 怎样使用它进行认证，并指定这个文件的路径？,"## NetRC authentication
+
+HTTPX can be configured to use [a `.netrc` config file](https://everything.curl.dev/usingcurl/netrc) for authentication.
+
+The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication.
+
+Example `.netrc` file:
+
+```
+machine example.org
+login example-username
+password example-password
+
+machine python-httpx.org
+login other-username
+password other-password
+```
+
+Some examples of configuring `.netrc` authentication with `httpx`.
+
+Use the default `.netrc` file in the users home directory:
+
+```pycon
+>>> auth = httpx.NetRCAuth()
+>>> client = httpx.Client(auth=auth)
+```
+
+Use an explicit path to a `.netrc` file:
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=""/path/to/.netrc"")
+>>> client = httpx.Client(auth=auth)
+```
+
+Use the `NETRC` environment variable to configure a path to the `.netrc` file,
+or fallback to the default.
+
+```pycon
+>>> auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))
+>>> client = httpx.Client(auth=auth)
+```
+
+The `NetRCAuth()` class uses [the `netrc.netrc()` function from the Python standard library](https://docs.python.org/3/library/netrc.html). See the documentation there for more details on exceptions that may be raised if the `.netrc` file is not found, or cannot be parsed.
+
+","HTTPX 可以通过 `httpx.NetRCAuth()` 使用 `.netrc` 文件进行认证：当请求的主机在 netrc 文件中存在时，用户名和密码会以 HTTP Basic 认证方式包含在请求中 [S1]。指定文件路径时，可以向 `NetRCAuth` 传入 `file` 参数，例如 `auth = httpx.NetRCAuth(file=""/path/to/.netrc"")`，然后将其传给客户端：`client = httpx.Client(auth=auth)` [S1]。也可以使用 `NETRC` 环境变量配置路径：`auth = httpx.NetRCAuth(file=os.environ.get(""NETRC""))` [S1]。",,
+H013,我要提交一个包含布尔值和列表的嵌套数据结构，希望服务端收到 JSON，httpx.post 应该使用哪个参数？,"## Sending JSON Encoded Data
+
+Form encoded data is okay if all you need is a simple key-value data structure.
+For more complicated data structures you'll often want to use JSON encoding instead.
+
+```pycon
+>>> data = {'integer': 123, 'boolean': True, 'list': ['a', 'b', 'c']}
+>>> r = httpx.post(""https://httpbin.org/post"", json=data)
+>>> print(r.text)
+{
+  ...
+  ""json"": {
+    ""boolean"": true,
+    ""integer"": 123,
+    ""list"": [
+      ""a"",
+      ""b"",
+      ""c""
+    ]
+  },
+  ...
+}
+```
+
+",应使用 `json` 参数。文档说明，对于更复杂的数据结构，通常应改用 JSON 编码；示例中把包含布尔值和列表的字典传给 `httpx.post` 的 `json` 参数，服务端返回的 `json` 字段中正确显示了这些值 [S1]。,,
+H014,HTTPX 中请求发送失败和收到错误 HTTP 状态，分别应该捕获什么异常？raise_for_status 在这里起什么作用？,"## Exceptions
+
+HTTPX will raise exceptions if an error occurs.
+
+The most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`.
+
+The `RequestError` class is a superclass that encompasses any exception that occurs
+while issuing an HTTP request. These exceptions include a `.request` attribute.
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+```
+
+The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.
+These exceptions include both a `.request` and a `.response` attribute.
+
+```python
+response = httpx.get(""https://www.example.com/"")
+try:
+    response.raise_for_status()
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+There is also a base class `HTTPError` that includes both of these categories, and can be used
+to catch either failed requests, or 4xx and 5xx responses.
+
+You can either use this base class to catch both categories...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.HTTPError as exc:
+    print(f""Error while requesting {exc.request.url!r}."")
+```
+
+Or handle each case explicitly...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+For a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).
+",请求发送失败时应捕获 `RequestError`，它是涵盖发起 HTTP 请求期间发生的任何异常的父类 [S1]。收到非 2xx 的错误 HTTP 状态时，应捕获 `HTTPStatusError`，该异常由 `response.raise_for_status()` 在响应不是 2xx 成功码时抛出 [S1]。`raise_for_status()` 的作用就是检查响应状态码，对任何非 2xx 成功码的响应抛出 `HTTPStatusError`；成功响应则返回 `Response` 实例本身，因此可以内联使用 [S2]。此外，也可以用基类 `HTTPError` 同时捕获这两类错误 [S1]。,,
+H015,HTTPX 中请求发送失败和收到错误 HTTP 状态，分别应该捕获什么异常？raise_for_status 在这里起什么作用？,"## Exceptions
+
+HTTPX will raise exceptions if an error occurs.
+
+The most important exception classes in HTTPX are `RequestError` and `HTTPStatusError`.
+
+The `RequestError` class is a superclass that encompasses any exception that occurs
+while issuing an HTTP request. These exceptions include a `.request` attribute.
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+```
+
+The `HTTPStatusError` class is raised by `response.raise_for_status()` on responses which are not a 2xx success code.
+These exceptions include both a `.request` and a `.response` attribute.
+
+```python
+response = httpx.get(""https://www.example.com/"")
+try:
+    response.raise_for_status()
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+There is also a base class `HTTPError` that includes both of these categories, and can be used
+to catch either failed requests, or 4xx and 5xx responses.
+
+You can either use this base class to catch both categories...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.HTTPError as exc:
+    print(f""Error while requesting {exc.request.url!r}."")
+```
+
+Or handle each case explicitly...
+
+```python
+try:
+    response = httpx.get(""https://www.example.com/"")
+    response.raise_for_status()
+except httpx.RequestError as exc:
+    print(f""An error occurred while requesting {exc.request.url!r}."")
+except httpx.HTTPStatusError as exc:
+    print(f""Error response {exc.response.status_code} while requesting {exc.request.url!r}."")
+```
+
+For a full list of available exceptions, see [Exceptions (API Reference)](exceptions.md).
+",请求发送失败时应捕获 `RequestError`，它是涵盖发起 HTTP 请求期间发生的任何异常的父类 [S1]。收到非 2xx 的错误 HTTP 状态时，应调用 `response.raise_for_status()` 并捕获它抛出的 `HTTPStatusError` [S1]。`raise_for_status()` 的作用是：对非 2xx 成功码的响应抛出 `HTTPStatusError`；对成功响应则不抛异常，而是返回 `Response` 实例，因此可以内联使用，例如 `httpx.get('...').raise_for_status().json()` [S1][S2]。此外，也可以用基类 `HTTPError` 同时捕获这两类错误 [S1]。,,

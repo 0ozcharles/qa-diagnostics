@@ -1,0 +1,79 @@
+{
+  "key": "natural-hybrid_fast-D05",
+  "elapsed_seconds": 11.996,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 2
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 75080,
+      "output": 1368,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4774cb20-b9a2-4316-af90-1dfad4b42ad0",
+    "primary_issue": "retrieval_miss",
+    "summary": "该问题包含两部分。第 1 部分关于 stream=True 手动转发时避免连接泄漏，历史检索第 1 名的 async.md L67-L106 已明确说明必须调用 Response.aclose()，回答据此正确作答。第 2 部分关于并发请求等待连接池连接时由哪种超时控制等待时间，答案在 advanced/timeouts.md L41-L71，其中指出 pool timeout 控制等待从连接池获取连接的最大时长，超出时抛出 PoolTimeout；但该片段未进入历史 top-5，因此模型说“资料中没有相关说明”。这是历史检索未取得的证据，属于 retrieval_miss；第 2 部分在本轮补充检索中召回后才得以回答。",
+    "original_abstention": "unreasonable",
+    "other_findings": [
+      "原始回答对第 2 部分的表述局限于“所提供的资料中没有相关说明”，按输入范围看属于忠实于输入，但语料中确有答案；该拒答是因上下文未取得证据导致的部分拒答，并非生成错误。",
+      "历史 top-5 中存在与问题无关的片段，包括 quickstart.md L336-L383（同步使用 httpx.stream 的示例）、async.md L107-L117（流式请求体）和 async.md L13-L27（AsyncClient 基础用法）；这些片段未被答案采用，属于检索噪声。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "第 1 部分：使用 client.send(request, stream=True) 进入手动流式模式时，必须确保最终调用 Response.aclose()；否则连接会保持打开，很可能导致资源泄漏。文档示例在把响应转发给 Starlette 的 StreamingResponse 时，将 r.aclose 作为 BackgroundTask 传入，以便在响应完成后自动关闭 [E1]。\n\n第 2 部分：HTTPX 共有 connect、read、write、pool 四种超时。其中 pool timeout 规定“等待从连接池获取连接”的最大时长；若在该时间内无法取得连接，就抛出 PoolTimeout [E2]。与它相关的配置是连接池允许的最大连接数，由 limits 参数设定 [E3]。文档未在该片段中给出 pool timeout 的独立默认数值；只说明 Client 默认使用统一的 5 秒超时。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+        "quote": "!!! warning\n    When using this \"manual streaming mode\", it is your duty as a developer to make sure that `Response.aclose()` is called eventually. Failing to do so would leave connections open, most likely resulting in resource leaks down the line."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "* The **pool** timeout specifies the maximum duration to wait for acquiring\na connection from the connection pool. If HTTPX is unable to acquire a connection\nwithin this time frame, a `PoolTimeout` exception is raised. A related\nconfiguration here is the maximum number of allowable connections in the\nconnection pool, which is configured by the `limits` argument."
+      },
+      {
+        "ref": "E3",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40",
+        "quote": "client = httpx.Client()              # Use a default 5s timeout everywhere.\nclient = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.\nclient = httpx.Client(timeout=None)  # Disable all timeouts by default."
+      }
+    ],
+    "limitations": [
+      "历史运行使用快照 httpx-0.28.1-a85542731e95-sections-v1（chunks_sha256 950b6fc1…ed169），本轮两次补充检索使用同一快照与同一 chunks_sha256，因此可以判定该证据在历史运行时同样存在于语料中；但两次补充检索均为 dense_cosine_exact（candidate_depth=20、reranker=null），与历史 hybrid fast 模式的排序路径不同，而且补充检索只覆盖 top-5，未覆盖历史排序中更靠后的候选。",
+      "E2、E3 来自补充检索，未被历史运行采用过，只作为本轮修正答案的依据，不作为原运行的历史证据。",
+      "E3 只用于说明 Client 的默认统一超时为 5 秒，并不代表 pool 超时的独立默认值；所引片段没有给出 pool timeout 的单独默认数值。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

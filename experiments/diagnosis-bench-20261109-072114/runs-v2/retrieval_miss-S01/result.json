@@ -1,0 +1,79 @@
+{
+  "key": "retrieval_miss-S01",
+  "elapsed_seconds": 8.612,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 2,
+    "tokens": {
+      "input": 51838,
+      "output": 1150,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "4b377239-7345-4656-84a6-6fa29abf21e5",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题有两部分：默认网络不活动超时是几秒、超时后抛出什么异常。历史 hybrid fast 检索的 top-5 中有 quickstart.md 的 L448-L468（说明默认值为五秒，S1）与 timeouts.md 的 L41-L71（说明各细粒度超时时分别抛出何种异常，S2），两者都进入了模型输入；但这两段都没说明「默认超时」触发时具体抛出哪个异常。同版本快照下，补充检索把 timeouts.md L1-L5（「The default behavior is to raise a `TimeoutException` after 5 seconds of network inactivity.」）排在 dense 第 2 位，历史 top-5 未包含这段。因此第一问已被历史证据覆盖，第二问的答案证据在历史检索中缺失，判为 retrieval_miss。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "原回答把第二问的答案由 S2（read 超时抛 ReadTimeout）改为回答「网络不活动超时抛什么异常」，属于用相邻但不同的机制作答，严格说该断言无法由 S2 单独支撑；这部分输出不当应记为证据匹配偏差，但主要缺陷仍是历史检索缺 L1-L5。",
+      "历史 top-5 中的 quickstart.md L492-L544（Exceptions 概览）与 proxies.md L1-L7 与问题无关，属检索噪声；模型未使用它们。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "HTTPX 默认的网络不活动超时是五秒 [E1]；默认行为是：网络不活动 5 秒后抛出 `TimeoutException` [E2]。若需要更细粒度的说明，可以区分四类超时：connect 抛 `ConnectTimeout`、read（等待接收数据块）抛 `ReadTimeout`、write 抛 `WriteTimeout`、pool 抛 `PoolTimeout` [E3]；原回答引用的 `ReadTimeout` 只适用于 read 超时，不能等同于默认不活动超时的异常。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+        "quote": "The default timeout for network inactivity is five seconds. You can modify the\nvalue to be more or less strict:"
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+        "quote": "HTTPX is careful to enforce timeouts everywhere by default.\n\nThe default behavior is to raise a `TimeoutException` after 5 seconds of\nnetwork inactivity."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "* The **read** timeout specifies the maximum duration to wait for a chunk of\ndata to be received (for example, a chunk of the response body). If HTTPX is\nunable to receive data within this time frame, a `ReadTimeout` exception is raised."
+      }
+    ],
+    "limitations": [
+      "补充检索为 dense_cosine_exact（candidate_depth=20、reranker=null），历史运行为 hybrid fast；两者 snapshot_id 均为 httpx-0.28.1-a85542731e95-sections-v1、chunks_sha256 均为 950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169，所以 L1-L5 在同一版本中存在，但它不在历史 S1-S5 内，仅作补充证据，不能作为原运行输入的证据。",
+      "仅执行了一次补充检索（top_k=5），未触达更低名次结果，也未复核 L1-L5 为何未进入历史 hybrid top-5；排名、截断或过滤等原因未经验证，不作断言。",
+      "E3 只摘录 read 超时条目，同一片段中另有 connect、write、pool 三条，修正答案对它们的概括以该片段其余原文为依据。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

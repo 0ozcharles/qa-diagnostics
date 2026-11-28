@@ -1,0 +1,82 @@
+{
+  "key": "retrieval_miss-K13",
+  "elapsed_seconds": 14.898,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 2,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 4,
+    "tokens": {
+      "input": 105724,
+      "output": 1593,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "987d9fbe-ee8f-4660-9c65-87dd102b43fd",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题询问 httpx.Auth 子类的 auth_flow 方法中 yield 的作用。历史检索（hybrid，fast 模式，top_k=5）返回的 5 个片段中，排名最高的 S1 是关于代理 FORWARD/TUNNEL 的 proxies.md，其余是 async 流式请求、Digest 认证、QuickStart 认证和 BasicAuth 用法；真正回答该问题的 authentication.md L87-L232（Custom authentication schemes）不在历史结果中。因此模型输入（S1、S5 = 历史检索结果）完全没有该证据，模型因此以 insufficient_evidence 拒答。本次补充检索在相同 snapshot_id 和 chunks_sha256 下，用 dense_cosine_exact 检索到同一片段，并确认它的原文明确说明 yield 的作用，所以判定为 retrieval_miss，而非作答或生成缺陷。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "历史检索结果的 S1（proxies.md FORWARD/TUNNEL）和 S2（async.md 流式请求中 yield byte content）与问题语义无关，却因为 bm25 关键词匹配（如 flow、yield）被排进前列，这说明检索存在噪声。不过，这不能证明排序、过滤或索引机制一定是原因，只能作为观察记录。",
+      "原回答只说明“提供的资料中没有说明”，没有把范围扩大到整个知识库；这符合“提供的片段未说明不等于整个知识库没有”的原则，措辞没有越界。",
+      "原回答没有写出任何没有来源支撑的额外技术细节，content 与 citations 为空相对应，citation_check 通过。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "在 httpx 中，`httpx.Auth` 的子类要实现 `def auth_flow(request)`，并通过 yield 抛出需要发出的请求 [E1]。只发一个请求时，在请求上设置好认证头后直接 `yield request` 即可；如果认证流程需要多个请求，可以在 auth_flow 中多次 yield，并接收每次 yield 的返回值，也就是对应请求得到的响应，例如在收到 401 后修改请求头，再次 yield 重发 [E1]。另外，`auth_flow` 设计为不执行任何 I/O，因此能同时用于同步与异步客户端；如果需要访问请求体或响应体，要用 `requires_request_body` 和 `requires_response_body` 属性声明，如果需要其他 I/O 或并发原语，则应改为重写 `sync_auth_flow` 和 `async_auth_flow` [E1]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+        "quote": "A subclass of `httpx.Auth` should implement `def auth_flow(request)`, and yield any requests that need to be made...\n\n```python\nclass MyCustomAuth(httpx.Auth):\n    def __init__(self, token):\n        self.token = token\n\n    def auth_flow(self, request):\n        # Send the request, with a custom `X-Authentication` header.\n        request.headers['X-Authentication'] = self.token\n        yield request\n```\n\nIf the auth flow requires more than one request, you can issue multiple yields, and obtain the response in each case..."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+        "quote": "Custom authentication classes are designed to not perform any I/O, so that they may be used with both sync and async client instances. If you are implementing an authentication scheme that requires the request body, then you need to indicate this on the class using a `requires_request_body` property."
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+        "quote": "### FORWARD vs TUNNEL\n\nIn general, the flow for making an HTTP request through a proxy is as follows:"
+      },
+      {
+        "ref": "E4",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+        "quote": "async def upload_bytes():\n    ...  # yield byte content"
+      }
+    ],
+    "limitations": [
+      "历史运行使用 hybrid（dense+bm25）fast 模式，本次补充检索使用 dense_cosine_exact，两者检索模式不同，排名和分数不可直接比较；只能确认补充检索在同一 snapshot_id 和 chunks_sha256 下能取到该片段。",
+      "证据 E1 来自补充检索，不是历史结果；因此，本诊断只能说明该答案证据在当前语料中确实存在，不能反过来证明它在历史运行时一定可被同样的排序取到，也不能确认排序、过滤或索引机制的具体原因。",
+      "补充检索 top_k=5 未覆盖全语料，仅说明本次返回的片段中包含了答案依据。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

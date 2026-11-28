@@ -1,0 +1,81 @@
+{
+  "key": "retrieval_miss-K01",
+  "elapsed_seconds": 15.775,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 78520,
+      "output": 1471,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "8ceb8005-309d-406e-948c-bf0a86a4e353",
+    "primary_issue": "retrieval_miss",
+    "summary": "问题问 NO_PROXY 的取值格式。历史运行（fast 模式、hybrid 检索、top_k=5）返回的 5 个片段全部来自 environment_variables.md 的 L1-L10、L11-L19、L20-L36，以及 quickstart.md 的 L92-L113 和 proxies.md 的 L1-L7，唯独缺少真正定义 NO_PROXY 的 environment_variables.md L37-L53，因此模型输入里没有任何关于 NO_PROXY 取值格式的证据；模型据此返回 insufficient_evidence，属于典型的召回阶段缺证据。补充检索（dense_cosine_exact，snapshot_id 与 chunks_sha256 均与历史一致）的第一个结果就是 L37-L53，其原文写明取值格式。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答中“资料仅介绍了 HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 的取值（代理 URL），未涉及 NO_PROXY”一句，是对实际输入（S1-S5）的准确描述，并非无来源断言；引用的 S2 原文“Valid values: A URL to a proxy”也确实逐字存在于输入中，citation_check 通过。",
+      "历史检索的 5 个片段里，与 NO_PROXY 情形最接近的 L20-L36 只是同级小节（HTTP_PROXY/HTTPS_PROXY/ALL_PROXY），补充检索中该片段同样排名第 3，说明历史结果的排序逻辑本身没有偏离主题，但真正的目标小节仍未被取入 top-5。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "NO_PROXY 的取值格式是**逗号分隔的主机名或 URL 列表**：文档在 `### NO_PROXY` 小节中写明 “Valid values: a comma-separated list of hostnames/urls”，其作用是“`NO_PROXY` disables the proxy for specific urls”，即对指定 URL 禁用代理。文档给出的示例如 `export NO_PROXY=http://127.0.0.1,python-httpx.org`，此后访问 `http://127.0.0.1:5000/my-api` 或 `https://www.python-httpx.org` 的请求会绕过代理直接发送，而其他请求仍走 `HTTP_PROXY` 指定的代理 [E1]。另可参照同类变量的说明：`HTTP_PROXY`、`HTTPS_PROXY`、`ALL_PROXY` 的取值是代理 URL [E3]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+        "quote": "### `NO_PROXY`\n\nValid values: a comma-separated list of hostnames/urls\n\n`NO_PROXY` disables the proxy for specific urls"
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+        "quote": "export HTTP_PROXY=http://my-external-proxy.com:1234\nexport NO_PROXY=http://127.0.0.1,python-httpx.org"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+        "quote": "Valid values: A URL to a proxy"
+      },
+      {
+        "ref": "E4",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L11-L19",
+        "quote": "The environment variables documented below are used as a convention by various HTTP tooling, including:"
+      }
+    ],
+    "limitations": [
+      "历史运行使用 fast 模式 + hybrid（dense+bm25）检索，补充检索为 dense_cosine_exact 纯稠密检索，两者检索方式不同；虽然 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）与 chunks_sha256（950b6fc1…ed169）完全一致，但不能据此推断补充检索中排名第一的 L37-L53 在历史 hybrid 排序中也必然进入 top-5。",
+      "补充检索只取回至多 5 个片段且范围有限，未穷尽语料；L37-L53 属于补充检索独有证据（E1、E2），未出现在历史模型输入中，因此只说明“同版本语料中存在答案证据”，不能直接作为原运行输入的一部分来评价。",
+      "历史检索为何漏掉 L37-L53（排序、过滤或索引切分等机制性原因）依据现有记录无法确认；从 signals 看，所有历史结果的 bm25_rank 均为 null、bm25_score 为 0，混合检索实际只贡献了稠密向量分数，但这是否构成漏检的直接原因仍属未确认。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

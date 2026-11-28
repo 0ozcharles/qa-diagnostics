@@ -1,0 +1,67 @@
+{
+  "key": "natural-dense_fast-D05",
+  "elapsed_seconds": 11.75,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 79427,
+      "output": 1206,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "f595e6b0-689a-4121-997b-2b73941e2380",
+    "primary_issue": "retrieval_miss",
+    "summary": "该运行包含两个子问题。第一问（send(..., stream=True) 如何避免连接泄漏）的历史检索已取得答案证据 async.md L67-L106（dense 排名第 1，0.6743），并且该片段已作为 S1 进入实际模型输入，回答也正确引用了 aclose 警告与 BackgroundTask 示例，这一问没有问题。第二问（并发等待连接池连接时由哪种超时控制）在历史 top-5 中没有任何 timeout 相关片段，五条结果全部是 async.md；在同一个 snapshot_id 和 chunks_sha256 下，本次补充检索 top_k=5 时排第 1 的是 timeouts.md L41-L71，该片段明确说明 pool 超时是等待从连接池获取连接的最长时长，超过后抛出 PoolTimeout。因此该子问题属于历史检索遗漏（retrieval_miss），并不是模型输入丢失，原回答对第二问的“没有相关说明”是恰当的、基于输入的诚实表述。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原答案并未完全拒答：第一问按证据正常作答，只有第二问以“提供的资料中没有相关说明”作部分弃答，符合所提供的片段确实不含 timeout 内容的事实，不应归为生成错误。",
+      "历史检索五条结果全部来自 async.md 一个文档，且 bm25_rank 均为 null，说明该查询的召回高度集中在单一文档，但仅凭此无法证明是排序、过滤还是索引机制导致 timeouts.md 未进入结果，具体原因未确认。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "第一问：使用 `client.send(..., stream=True)` 进入手动流式模式时，开发者必须确保最终调用 `Response.aclose()`，否则会留下未关闭的连接，很可能导致资源泄漏 [E1]；文档给出的 Starlette 转发示例通过 `BackgroundTask(r.aclose)` 在响应结束后关闭连接 [E1]。第二问：并发请求等待从连接池中获取连接时，由 **pool 超时（pool timeout）**控制等待时长——它指定等待从连接池获取连接的最大时长，超过后抛出 `PoolTimeout` 异常；与此相关的还有用 `limits` 参数配置的连接池最大连接数 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+        "quote": "When using this \"manual streaming mode\", it is your duty as a developer to make sure that `Response.aclose()` is called eventually. Failing to do so would leave connections open, most likely resulting in resource leaks down the line."
+      },
+      {
+        "ref": "E2",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+        "quote": "The **pool** timeout specifies the maximum duration to wait for acquiring\na connection from the connection pool. If HTTPX is unable to acquire a connection\nwithin this time frame, a `PoolTimeout` exception is raised. A related\nconfiguration here is the maximum number of allowable connections in the\nconnection pool, which is configured by the `limits` argument."
+      }
+    ],
+    "limitations": [
+      "历史运行使用 fast 模式的 dense 检索，bm25_rank 全部为 null；本次补充检索使用的是 dense_cosine_exact，候选深度为 20，两种检索模式不同，补充结果只表明在当前快照下该片段可以被检索到，不能等同于历史检索“应该”返回它。",
+      "补充检索命中的 timeouts.md L41-L71 不属历史检索结果，仅为本次新增证据，不能作为原运行当时的证据。",
+      "timeouts.md 未进入历史 top-5 的具体环节（排序、过滤、分块或索引）无法从现有工具返回中确认。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

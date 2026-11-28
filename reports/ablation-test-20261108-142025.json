@@ -1,0 +1,5084 @@
+{
+  "created_at": "2026-11-08T14:20:25.080949-08:00",
+  "split": "test",
+  "top_k": 5,
+  "dataset_path": "retrieval_eval_v2.json",
+  "dataset_sha256": "bfab9a5573c5f8c2d1569ba14a512bb546561593221a0bdbd5e89ac01dc441a7",
+  "index_metadata": {
+    "snapshot_id": "httpx-0.28.1-a85542731e95-sections-v1",
+    "chunks_sha256": "950b6fc196509bf71b22f7cd50bc0e651281d202f891238172fa4b6d364ed169",
+    "model_id": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "document_input": "section_plus_text_v1",
+    "normalize_embeddings": true,
+    "max_seq_length": 8192,
+    "packages": {
+      "sentence-transformers": "6.2.0",
+      "transformers": "5.20.2",
+      "torch": "2.14.1",
+      "numpy": "2.5.4"
+    }
+  },
+  "chunk_count": 63,
+  "case_count": 35,
+  "answerable_count": 32,
+  "device": "mps:0",
+  "params": {
+    "dense": {
+      "method": "dense",
+      "candidate_depth": 20,
+      "rrf_k": 60,
+      "bm25_weight": 1.0,
+      "bm25_max_df_ratio": 1.0,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "reranker": null
+    },
+    "bm25": {
+      "method": "bm25",
+      "candidate_depth": 20,
+      "rrf_k": 60,
+      "bm25_weight": 0.3,
+      "bm25_max_df_ratio": 0.1,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "reranker": null
+    },
+    "hybrid_naive": {
+      "method": "hybrid",
+      "candidate_depth": 20,
+      "rrf_k": 60,
+      "bm25_weight": 1.0,
+      "bm25_max_df_ratio": 1.0,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "reranker": null
+    },
+    "hybrid": {
+      "method": "hybrid",
+      "candidate_depth": 20,
+      "rrf_k": 60,
+      "bm25_weight": 0.3,
+      "bm25_max_df_ratio": 0.1,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "reranker": null
+    },
+    "dense_rerank": {
+      "method": "dense_rerank",
+      "candidate_depth": 20,
+      "rrf_k": 60,
+      "bm25_weight": 1.0,
+      "bm25_max_df_ratio": 1.0,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "reranker": "BAAI/bge-reranker-v2-m3"
+    },
+    "hybrid_rerank": {
+      "method": "hybrid_rerank",
+      "candidate_depth": 20,
+      "rrf_k": 60,
+      "bm25_weight": 0.3,
+      "bm25_max_df_ratio": 0.1,
+      "bm25_k1": 1.5,
+      "bm25_b": 0.75,
+      "reranker": "BAAI/bge-reranker-v2-m3"
+    }
+  },
+  "summary": {
+    "dense": {
+      "hit_at_1": 0.96875,
+      "recall_at_5": 1.0,
+      "complete_at_5": 1.0,
+      "mrr_at_5": 0.984375,
+      "ndcg_at_5": 0.9834491041208697,
+      "latency_p50_ms": 13.506707968190312,
+      "latency_p95_ms": 14.26966660656035,
+      "answerable_cases": 32,
+      "abstain_auroc": 0.875
+    },
+    "bm25": {
+      "hit_at_1": 0.53125,
+      "recall_at_5": 0.5625,
+      "complete_at_5": 0.5625,
+      "mrr_at_5": 0.546875,
+      "ndcg_at_5": 0.5459491041208697,
+      "latency_p50_ms": 0.03645801916718483,
+      "latency_p95_ms": 0.05977118853479621,
+      "answerable_cases": 32,
+      "abstain_auroc": 0.6770833333333334
+    },
+    "hybrid_naive": {
+      "hit_at_1": 0.8125,
+      "recall_at_5": 0.890625,
+      "complete_at_5": 0.875,
+      "mrr_at_5": 0.8515625,
+      "ndcg_at_5": 0.8538394916938045,
+      "latency_p50_ms": 13.40858405455947,
+      "latency_p95_ms": 14.126516901887953,
+      "answerable_cases": 32,
+      "abstain_auroc": 0.65625
+    },
+    "hybrid": {
+      "hit_at_1": 0.96875,
+      "recall_at_5": 1.0,
+      "complete_at_5": 1.0,
+      "mrr_at_5": 0.975,
+      "ndcg_at_5": 0.9758216995478411,
+      "latency_p50_ms": 13.29987496137619,
+      "latency_p95_ms": 13.967049890197814,
+      "answerable_cases": 32,
+      "abstain_auroc": 0.7135416666666666
+    },
+    "dense_rerank": {
+      "hit_at_1": 0.90625,
+      "recall_at_5": 1.0,
+      "complete_at_5": 1.0,
+      "mrr_at_5": 0.953125,
+      "ndcg_at_5": 0.962890939058205,
+      "latency_p50_ms": 2374.4240410160273,
+      "latency_p95_ms": 2426.6446546651423,
+      "answerable_cases": 32,
+      "abstain_auroc": 0.9583333333333334
+    },
+    "hybrid_rerank": {
+      "hit_at_1": 0.90625,
+      "recall_at_5": 1.0,
+      "complete_at_5": 1.0,
+      "mrr_at_5": 0.953125,
+      "ndcg_at_5": 0.962890939058205,
+      "latency_p50_ms": 2396.7382081318647,
+      "latency_p95_ms": 2434.004532941617,
+      "answerable_cases": 32,
+      "abstain_auroc": 0.9583333333333334
+    }
+  },
+  "by_category": {
+    "dense": {
+      "single_fact": {
+        "recall_at_5": 1.0,
+        "n": 13
+      },
+      "keyword": {
+        "recall_at_5": 1.0,
+        "n": 7
+      },
+      "paraphrase": {
+        "recall_at_5": 1.0,
+        "n": 6
+      },
+      "multi_intent": {
+        "recall_at_5": 1.0,
+        "n": 6
+      }
+    },
+    "bm25": {
+      "single_fact": {
+        "recall_at_5": 0.5384615384615384,
+        "n": 13
+      },
+      "keyword": {
+        "recall_at_5": 1.0,
+        "n": 7
+      },
+      "paraphrase": {
+        "recall_at_5": 0.16666666666666666,
+        "n": 6
+      },
+      "multi_intent": {
+        "recall_at_5": 0.5,
+        "n": 6
+      }
+    },
+    "hybrid_naive": {
+      "single_fact": {
+        "recall_at_5": 0.8461538461538461,
+        "n": 13
+      },
+      "keyword": {
+        "recall_at_5": 1.0,
+        "n": 7
+      },
+      "paraphrase": {
+        "recall_at_5": 0.8333333333333334,
+        "n": 6
+      },
+      "multi_intent": {
+        "recall_at_5": 0.9166666666666666,
+        "n": 6
+      }
+    },
+    "hybrid": {
+      "single_fact": {
+        "recall_at_5": 1.0,
+        "n": 13
+      },
+      "keyword": {
+        "recall_at_5": 1.0,
+        "n": 7
+      },
+      "paraphrase": {
+        "recall_at_5": 1.0,
+        "n": 6
+      },
+      "multi_intent": {
+        "recall_at_5": 1.0,
+        "n": 6
+      }
+    },
+    "dense_rerank": {
+      "single_fact": {
+        "recall_at_5": 1.0,
+        "n": 13
+      },
+      "keyword": {
+        "recall_at_5": 1.0,
+        "n": 7
+      },
+      "paraphrase": {
+        "recall_at_5": 1.0,
+        "n": 6
+      },
+      "multi_intent": {
+        "recall_at_5": 1.0,
+        "n": 6
+      }
+    },
+    "hybrid_rerank": {
+      "single_fact": {
+        "recall_at_5": 1.0,
+        "n": 13
+      },
+      "keyword": {
+        "recall_at_5": 1.0,
+        "n": 7
+      },
+      "paraphrase": {
+        "recall_at_5": 1.0,
+        "n": 6
+      },
+      "multi_intent": {
+        "recall_at_5": 1.0,
+        "n": 6
+      }
+    }
+  },
+  "misses": {
+    "dense": [],
+    "bm25": [
+      "T01",
+      "T03",
+      "S02",
+      "S07",
+      "S09",
+      "S14",
+      "S27",
+      "P02",
+      "P07",
+      "P09",
+      "P12",
+      "M04",
+      "M07",
+      "M09"
+    ],
+    "hybrid_naive": [
+      "T01",
+      "S27",
+      "P02",
+      "M09"
+    ],
+    "hybrid": [],
+    "dense_rerank": [],
+    "hybrid_rerank": []
+  },
+  "rows": {
+    "dense": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ],
+        "top1_score": 0.6289020776748657,
+        "latency_seconds": 0.013860292034223676,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ],
+        "top1_score": 0.7771434783935547,
+        "latency_seconds": 0.0150544170755893,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ],
+        "top1_score": 0.6035401225090027,
+        "latency_seconds": 0.014168416848406196,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.6954473853111267,
+        "latency_seconds": 0.01393004204146564,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.6859241724014282,
+        "latency_seconds": 0.013542624888941646,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S04",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.5933425426483154,
+        "latency_seconds": 0.013505915878340602,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S07",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171"
+        ],
+        "top1_score": 0.5883919596672058,
+        "latency_seconds": 0.013839958002790809,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S09",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123"
+        ],
+        "top1_score": 0.604762077331543,
+        "latency_seconds": 0.014042084105312824,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S12",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.7402838468551636,
+        "latency_seconds": 0.013644207967445254,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S14",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L32-L50",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L138-L154",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.6955916285514832,
+        "latency_seconds": 0.013147291028872132,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S17",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L176-L191",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.6613243222236633,
+        "latency_seconds": 0.014505916042253375,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S19",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.7712462544441223,
+        "latency_seconds": 0.013747875113040209,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S22",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ],
+        "top1_score": 0.65159010887146,
+        "latency_seconds": 0.012958500068634748,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S24",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L11-L19"
+        ],
+        "top1_score": 0.7059865593910217,
+        "latency_seconds": 0.013316459022462368,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S27",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ],
+        "top1_score": 0.6552325487136841,
+        "latency_seconds": 0.013664291007444263,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S29",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.5767368674278259,
+        "latency_seconds": 0.013673375127837062,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "top1_score": 0.6982523202896118,
+        "latency_seconds": 0.013807374984025955,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K04",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42"
+        ],
+        "top1_score": 0.6399673223495483,
+        "latency_seconds": 0.012737583136186004,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K07",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123"
+        ],
+        "top1_score": 0.47643551230430603,
+        "latency_seconds": 0.013188958168029785,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K09",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.46076613664627075,
+        "latency_seconds": 0.013168958947062492,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K12",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "top1_score": 0.7218464612960815,
+        "latency_seconds": 0.0130361660849303,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K14",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.6383602619171143,
+        "latency_seconds": 0.013065124861896038,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P02",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+        ],
+        "top1_score": 0.6344587802886963,
+        "latency_seconds": 0.012561415787786245,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P04",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ],
+        "top1_score": 0.571517288684845,
+        "latency_seconds": 0.01341308280825615,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P07",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "top1_score": 0.6540014743804932,
+        "latency_seconds": 0.012563916854560375,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P09",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L64-L67",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.5637486577033997,
+        "latency_seconds": 0.01332479203119874,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P12",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "top1_score": 0.5652792453765869,
+        "latency_seconds": 0.013312250142917037,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M02",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ],
+        "top1_score": 0.7137628197669983,
+        "latency_seconds": 0.01352629205211997,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66"
+        ],
+        "top1_score": 0.704372227191925,
+        "latency_seconds": 0.013506707968190312,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M07",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.6013989448547363,
+        "latency_seconds": 0.012621790869161487,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M09",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.6481269001960754,
+        "latency_seconds": 0.013600958045572042,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M12",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.7101666331291199,
+        "latency_seconds": 0.013992000138387084,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "U02",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "top1_score": 0.5877255201339722,
+        "latency_seconds": 0.013435999862849712,
+        "metrics": null
+      },
+      {
+        "case_id": "U04",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137"
+        ],
+        "top1_score": 0.5712666511535645,
+        "latency_seconds": 0.01353224995546043,
+        "metrics": null
+      },
+      {
+        "case_id": "U07",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L192-L194",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.5529686212539673,
+        "latency_seconds": 0.013214917154982686,
+        "metrics": null
+      }
+    ],
+    "bm25": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 5.13328704982996e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "top1_score": 8.323232629806245,
+        "latency_seconds": 7.299985736608505e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 5.6958990171551704e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 15.27840122383959,
+        "latency_seconds": 6.633298471570015e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ],
+        "top1_score": 3.7580020697373517,
+        "latency_seconds": 5.5042095482349396e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "S04",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ],
+        "top1_score": 7.407508853567334,
+        "latency_seconds": 4.3625012040138245e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S07",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 2.4625100195407867e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "S09",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 4.591606557369232e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "S12",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491"
+        ],
+        "top1_score": 6.277438253313445,
+        "latency_seconds": 2.4374807253479958e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S14",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 2.6042107492685318e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "S17",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L176-L191",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137"
+        ],
+        "top1_score": 6.529890993639182,
+        "latency_seconds": 2.8625130653381348e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S19",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3"
+        ],
+        "top1_score": 12.487498305745083,
+        "latency_seconds": 3.891694359481335e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S22",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ],
+        "top1_score": 17.156043502570846,
+        "latency_seconds": 4.8999907448887825e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S24",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 7.293703985382666,
+        "latency_seconds": 5.112495273351669e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S27",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 3.095902502536774e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "S29",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223"
+        ],
+        "top1_score": 10.625379524518856,
+        "latency_seconds": 4.337495192885399e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+        ],
+        "top1_score": 12.767924453989702,
+        "latency_seconds": 2.8792070224881172e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K04",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 17.28785401328416,
+        "latency_seconds": 3.645801916718483e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K07",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335"
+        ],
+        "top1_score": 10.386165646723184,
+        "latency_seconds": 3.120908513665199e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K09",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13"
+        ],
+        "top1_score": 14.799602369681665,
+        "latency_seconds": 3.3250078558921814e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K12",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83"
+        ],
+        "top1_score": 8.107196668181185,
+        "latency_seconds": 2.49580480158329e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K14",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 6.966021051112234,
+        "latency_seconds": 2.9750168323516846e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P02",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 3.716698847711086e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "P04",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+        ],
+        "top1_score": 6.3823420269099085,
+        "latency_seconds": 4.395795986056328e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P07",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 2.483394928276539e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "P09",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 3.52498609572649e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "P12",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 4.3416861444711685e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "M02",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 9.110696358246317,
+        "latency_seconds": 4.2999861761927605e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 3.395904786884785e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "M07",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 3.800005652010441e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "M09",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 2.5667017325758934e-05,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "M12",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 10.969935630924791,
+        "latency_seconds": 4.99160960316658e-05,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "U02",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 2.5792047381401062e-05,
+        "metrics": null
+      },
+      {
+        "case_id": "U04",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [],
+        "top1_score": -Infinity,
+        "latency_seconds": 2.2209016606211662e-05,
+        "metrics": null
+      },
+      {
+        "case_id": "U07",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L192-L194",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L384-L414"
+        ],
+        "top1_score": 7.165429164808905,
+        "latency_seconds": 2.829195000231266e-05,
+        "metrics": null
+      }
+    ],
+    "hybrid_naive": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ],
+        "top1_score": 0.030776515151515152,
+        "latency_seconds": 0.013675583060830832,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.014108041999861598,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013743791030719876,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468"
+        ],
+        "top1_score": 0.03252247488101534,
+        "latency_seconds": 0.013918875018134713,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ],
+        "top1_score": 0.03177805800756621,
+        "latency_seconds": 0.013191499980166554,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S04",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.01340858405455947,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S07",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013422416988760233,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S09",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013133083004504442,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S12",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.012313917046412826,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S14",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L138-L154",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117"
+        ],
+        "top1_score": 0.032266458495966696,
+        "latency_seconds": 0.01314291707240045,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S17",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L176-L191",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.01287412503734231,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S19",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L4-L31",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013389292173087597,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S22",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013899167068302631,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S24",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L11-L19",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.014169625006616116,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S27",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75"
+        ],
+        "top1_score": 0.029957522915269395,
+        "latency_seconds": 0.01322674984112382,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "S29",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013458000030368567,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013042917009443045,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K04",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.012312750099226832,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K07",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013411666033789515,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K09",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.020790583919733763,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K12",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013319959165528417,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K14",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013027583016082644,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P02",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ],
+        "top1_score": 0.029957522915269395,
+        "latency_seconds": 0.01367424987256527,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": false,
+          "recall_at_5": 0.0,
+          "complete_at_5": false,
+          "mrr_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "first_relevant_rank": null,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "P04",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ],
+        "top1_score": 0.03252247488101534,
+        "latency_seconds": 0.013393790926784277,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P07",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013430624967440963,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P09",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L64-L67",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013353040907531977,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P12",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.01346737495623529,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M02",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013455874985083938,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117"
+        ],
+        "top1_score": 0.03278688524590164,
+        "latency_seconds": 0.013440791983157396,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.8772153153380493,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M07",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013287083012983203,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M09",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40"
+        ],
+        "top1_score": 0.030309988518943745,
+        "latency_seconds": 0.01328687509521842,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 0.5,
+          "complete_at_5": false,
+          "mrr_at_5": 0.25,
+          "ndcg_at_5": 0.2640681225725909,
+          "first_relevant_rank": 4,
+          "missing_groups": [
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "M12",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.03252247488101534,
+        "latency_seconds": 0.013906833017244935,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "U02",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71"
+        ],
+        "top1_score": 0.03225806451612903,
+        "latency_seconds": 0.013239959022030234,
+        "metrics": null
+      },
+      {
+        "case_id": "U04",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+        ],
+        "top1_score": 0.032266458495966696,
+        "latency_seconds": 0.01343424990773201,
+        "metrics": null
+      },
+      {
+        "case_id": "U07",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L192-L194",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.03252247488101534,
+        "latency_seconds": 0.012961250031366944,
+        "metrics": null
+      }
+    ],
+    "hybrid": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013565458822995424,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013859875034540892,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.014008875004947186,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468"
+        ],
+        "top1_score": 0.021232152300370177,
+        "latency_seconds": 0.013949124841019511,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ],
+        "top1_score": 0.020816532258064516,
+        "latency_seconds": 0.013337749987840652,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.2,
+          "ndcg_at_5": 0.38685280723454163,
+          "first_relevant_rank": 5,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S04",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013440457871183753,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S07",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013371249893680215,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S09",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013215832877904177,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S12",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.012305834097787738,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S14",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L32-L50",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L138-L154",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013357457937672734,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S17",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L176-L191",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013134874869138002,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S19",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.014152417192235589,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S22",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.01349279098212719,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S24",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013393667060881853,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S27",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013193625025451183,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S29",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.01333470898680389,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013088333187624812,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K04",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.01250016619451344,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K07",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013283916981890798,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K09",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013131875079125166,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K12",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.012931458884850144,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K14",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.012943249894306064,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P02",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.01321762497536838,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P04",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447"
+        ],
+        "top1_score": 0.021047065044949763,
+        "latency_seconds": 0.013247041031718254,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P07",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013349500019103289,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P09",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L64-L67",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013234666781499982,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P12",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.01329987496137619,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M02",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86"
+        ],
+        "top1_score": 0.021311475409836064,
+        "latency_seconds": 0.013413958018645644,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013294541975483298,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M07",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013443084200844169,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M09",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.0132299589458853,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M12",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.021155347384855583,
+        "latency_seconds": 0.013848416041582823,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "U02",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.013354332884773612,
+        "metrics": null
+      },
+      {
+        "case_id": "U04",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137"
+        ],
+        "top1_score": 0.01639344262295082,
+        "latency_seconds": 0.01329491613432765,
+        "metrics": null
+      },
+      {
+        "case_id": "U07",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L192-L194",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37"
+        ],
+        "top1_score": 0.021047065044949763,
+        "latency_seconds": 0.013094374909996986,
+        "metrics": null
+      }
+    ],
+    "dense_rerank": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "top1_score": 0.8685573935508728,
+        "latency_seconds": 2.486889332998544,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "top1_score": 0.9897729754447937,
+        "latency_seconds": 2.336546666920185,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ],
+        "top1_score": 0.9207159280776978,
+        "latency_seconds": 2.434348708949983,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468"
+        ],
+        "top1_score": 0.9895897507667542,
+        "latency_seconds": 2.4136360420379788,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ],
+        "top1_score": 0.7679428458213806,
+        "latency_seconds": 2.4106382918544114,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S04",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+        ],
+        "top1_score": 0.9724246859550476,
+        "latency_seconds": 2.3630514999385923,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S07",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75"
+        ],
+        "top1_score": 0.5128213763237,
+        "latency_seconds": 2.384476625127718,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S09",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113"
+        ],
+        "top1_score": 0.8502610325813293,
+        "latency_seconds": 2.4233429171144962,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S12",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.9912444353103638,
+        "latency_seconds": 2.3520225000102073,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S14",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.6563400030136108,
+        "latency_seconds": 2.4074408328160644,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S17",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L176-L191",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ],
+        "top1_score": 0.8190361857414246,
+        "latency_seconds": 2.357480375096202,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S19",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.9717760682106018,
+        "latency_seconds": 2.3965844169724733,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S22",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ],
+        "top1_score": 0.9677451848983765,
+        "latency_seconds": 2.354385958984494,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S24",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L11-L19"
+        ],
+        "top1_score": 0.9973902106285095,
+        "latency_seconds": 2.4021367081440985,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S27",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.4585423767566681,
+        "latency_seconds": 1.6725962911732495,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S29",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.599851667881012,
+        "latency_seconds": 2.4033198331017047,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "top1_score": 0.9378568530082703,
+        "latency_seconds": 2.3650815410073847,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K04",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113"
+        ],
+        "top1_score": 0.9864186644554138,
+        "latency_seconds": 2.3830936669837683,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K07",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.8794319033622742,
+        "latency_seconds": 2.364330083830282,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K09",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.5952730178833008,
+        "latency_seconds": 2.3405472501181066,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K12",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.9345558881759644,
+        "latency_seconds": 2.410790832946077,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K14",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46"
+        ],
+        "top1_score": 0.6871052384376526,
+        "latency_seconds": 2.354694874957204,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P02",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.31293901801109314,
+        "latency_seconds": 1.006661833031103,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P04",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335"
+        ],
+        "top1_score": 0.03506060317158699,
+        "latency_seconds": 2.3646302500274032,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P07",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ],
+        "top1_score": 0.19972005486488342,
+        "latency_seconds": 1.2411039997823536,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P09",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L64-L67"
+        ],
+        "top1_score": 0.10256799310445786,
+        "latency_seconds": 2.387678167084232,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P12",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"
+        ],
+        "top1_score": 0.012757289223372936,
+        "latency_seconds": 2.3491414999589324,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M02",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.9725545644760132,
+        "latency_seconds": 2.376843167003244,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.9592878818511963,
+        "latency_seconds": 2.3759324999991804,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M07",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L138-L154",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.7574369311332703,
+        "latency_seconds": 2.354422834003344,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M09",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.9782117605209351,
+        "latency_seconds": 2.3840391249395907,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M12",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75"
+        ],
+        "top1_score": 0.9801146388053894,
+        "latency_seconds": 2.35567120811902,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "U02",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10"
+        ],
+        "top1_score": 0.03214755654335022,
+        "latency_seconds": 2.3744240410160273,
+        "metrics": null
+      },
+      {
+        "case_id": "U04",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.17725016176700592,
+        "latency_seconds": 2.366306000156328,
+        "metrics": null
+      },
+      {
+        "case_id": "U07",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L192-L194",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.01189661119133234,
+        "latency_seconds": 2.3830635838676244,
+        "metrics": null
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "case_id": "T01",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "top1_score": 0.8685573935508728,
+        "latency_seconds": 2.3642763341777027,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91"
+        ],
+        "top1_score": 0.9897729754447937,
+        "latency_seconds": 2.3832752918824553,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T03",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57"
+        ],
+        "top1_score": 0.9207159280776978,
+        "latency_seconds": 2.363147124880925,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "T04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468"
+        ],
+        "top1_score": 0.9895897507667542,
+        "latency_seconds": 2.3834217919502407,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S02",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16"
+        ],
+        "top1_score": 0.7679428458213806,
+        "latency_seconds": 2.3774828750174493,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S04",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304"
+        ],
+        "top1_score": 0.9724246859550476,
+        "latency_seconds": 2.3763072909787297,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S07",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L248-L260",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L32-L57",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75"
+        ],
+        "top1_score": 0.5128213763237,
+        "latency_seconds": 2.38352341693826,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S09",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L134-L171",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113"
+        ],
+        "top1_score": 0.8502610325813293,
+        "latency_seconds": 2.3765709169674665,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S12",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.9912444353103638,
+        "latency_seconds": 2.3838302078656852,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S14",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L47-L66",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.6563400030136108,
+        "latency_seconds": 2.3645569579675794,
+        "metrics": {
+          "hit_at_1": false,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 0.5,
+          "ndcg_at_5": 0.6309297535714575,
+          "first_relevant_rank": 2,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S17",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L155-L175",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L176-L191",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324"
+        ],
+        "top1_score": 0.8190361857414246,
+        "latency_seconds": 2.407335083000362,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S19",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L1-L3",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7"
+        ],
+        "top1_score": 0.9717760682106018,
+        "latency_seconds": 2.4010844160802662,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S22",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5"
+        ],
+        "top1_score": 0.9677451848983765,
+        "latency_seconds": 2.39267445798032,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S24",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L11-L19"
+        ],
+        "top1_score": 0.9973902106285095,
+        "latency_seconds": 2.3920933748595417,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S27",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.4585423767566681,
+        "latency_seconds": 1.7069732090458274,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "S29",
+        "category": "single_fact",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.599851667881012,
+        "latency_seconds": 2.3999629591125995,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K02",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L8-L37",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L52-L63",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53"
+        ],
+        "top1_score": 0.9378568530082703,
+        "latency_seconds": 2.4066229998134077,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K04",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L234-L265",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113"
+        ],
+        "top1_score": 0.9864186644554138,
+        "latency_seconds": 2.39804520807229,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K07",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L92-L113",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L179-L233"
+        ],
+        "top1_score": 0.8794319033622742,
+        "latency_seconds": 2.3967382081318647,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K09",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.5952730178833008,
+        "latency_seconds": 2.3871713750995696,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K12",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L68-L83",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.9345558881759644,
+        "latency_seconds": 2.4026333331130445,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "K14",
+        "category": "keyword",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46"
+        ],
+        "top1_score": 0.6871052384376526,
+        "latency_seconds": 2.401593334041536,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P02",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.31293901801109314,
+        "latency_seconds": 1.0321180410683155,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P04",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L261-L304",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335"
+        ],
+        "top1_score": 0.03506060317158699,
+        "latency_seconds": 2.3866285840049386,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P07",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L114-L123",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L224-L247",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L305-L335",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383"
+        ],
+        "top1_score": 0.19972005486488342,
+        "latency_seconds": 1.2902159998193383,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P09",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L37-L53",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L1-L7",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L20-L36",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L38-L46",
+          "httpx:0.28.1:docs/advanced/proxies.md:38f3be3b3bab:L64-L67"
+        ],
+        "top1_score": 0.10256799310445786,
+        "latency_seconds": 2.4298549159429967,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "P12",
+        "category": "paraphrase",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127"
+        ],
+        "top1_score": 0.012757289223372936,
+        "latency_seconds": 2.417989958077669,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M02",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L29-L42",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L17-L28",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544"
+        ],
+        "top1_score": 0.9725545644760132,
+        "latency_seconds": 2.417766708880663,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 0.9197207891481876,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M04",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L33-L46",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L107-L117",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L13-L27",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232"
+        ],
+        "top1_score": 0.9592878818511963,
+        "latency_seconds": 2.4203753750771284,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M07",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L41-L71",
+          "httpx:0.28.1:docs/advanced/resource-limits.md:48463dfbcc09:L1-L13",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L138-L154",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L67-L106"
+        ],
+        "top1_score": 0.7574369311332703,
+        "latency_seconds": 2.4261297918856144,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M09",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L415-L447",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L448-L468",
+          "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L1-L5",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L131-L137",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L1-L12"
+        ],
+        "top1_score": 0.9782117605209351,
+        "latency_seconds": 2.4284363330807537,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "M12",
+        "category": "multi_intent",
+        "answerable": true,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L51-L75"
+        ],
+        "top1_score": 0.9801146388053894,
+        "latency_seconds": 2.4346160411369056,
+        "metrics": {
+          "hit_at_1": true,
+          "hit_at_5": true,
+          "recall_at_5": 1.0,
+          "complete_at_5": true,
+          "mrr_at_5": 1.0,
+          "ndcg_at_5": 1.0,
+          "first_relevant_rank": 1,
+          "missing_groups": []
+        }
+      },
+      {
+        "case_id": "U02",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L469-L491",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+          "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L87-L232",
+          "httpx:0.28.1:docs/environment_variables.md:d0cdf4d740dc:L1-L10"
+        ],
+        "top1_score": 0.03214755654335022,
+        "latency_seconds": 2.4404914579354227,
+        "metrics": null
+      },
+      {
+        "case_id": "U04",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L58-L91",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L492-L544",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L336-L383",
+          "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L1-L31",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178"
+        ],
+        "top1_score": 0.17725016176700592,
+        "latency_seconds": 2.432879083091393,
+        "metrics": null
+      },
+      {
+        "case_id": "U07",
+        "category": "unanswerable",
+        "answerable": false,
+        "retrieved_ids": [
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L192-L194",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+          "httpx:0.28.1:docs/async.md:dd32e675ef99:L118-L130",
+          "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L76-L91"
+        ],
+        "top1_score": 0.01189661119133234,
+        "latency_seconds": 2.433742458000779,
+        "metrics": null
+      }
+    ]
+  }
+}

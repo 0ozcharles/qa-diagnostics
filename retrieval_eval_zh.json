@@ -1,0 +1,5207 @@
+{
+  "version": "zh-v1",
+  "snapshot_id": "cnlaw-labor-dbd2453-f58e80349e54-articles-v1",
+  "chunks_sha256": "952d37e74998e07bbc398ce2eccf245064cd410f6d56b71969b98afdbfe2fb14",
+  "notes": "劳动社保法规评测集。题目由大模型根据种子条文生成（build_eval_zh.py），经规则过滤后人工复核；review_status=draft_llm 表示尚未人工复核。evidence_groups 中每组 = 种子条文 + 认定等价的条文，组内互为替代。",
+  "generation": {
+    "model": "deepseek-flash",
+    "temperature": 0.7,
+    "prompt_sha256": "3d9cb48fbfce0909aa01dcc76cfd784731593d649bf98461eb90bb628af6f0e6",
+    "usage": {
+      "prompt_tokens": 151388,
+      "completion_tokens": 15908,
+      "total_tokens": 167296,
+      "prompt_cache_hit_tokens": 23040,
+      "prompt_cache_miss_tokens": 128348
+    },
+    "seed": 42,
+    "category_plan": {
+      "single_fact": 50,
+      "numeric": 35,
+      "paraphrase": 35,
+      "keyword": 15,
+      "multi_intent": 35,
+      "unanswerable": 30
+    },
+    "seeds_created_at": "2026-11-09T14:56:03.768682-08:00"
+  },
+  "screening": {
+    "drafted": 200,
+    "kept": 184,
+    "dropped": {
+      "referential": 3,
+      "copies_text": 12,
+      "length": 1
+    },
+    "flagged": {
+      "partial_copy": 52,
+      "likely_answerable": 15
+    },
+    "rules": {
+      "copy_flag_chars": 12,
+      "copy_drop_chars": 20,
+      "paraphrase_copy_flag_chars": 8,
+      "paraphrase_copy_drop_chars": 12,
+      "likely_answerable_rerank_score": 0.5
+    }
+  },
+  "cases": [
+    {
+      "case_id": "K01",
+      "category": "keyword",
+      "question": "根据《失业保险条例》，失业保险金的标准应当由哪一级政府确定，并且该标准与当地最低工资标准、城市居民最低生活保障标准之间是什么关系？",
+      "answerable": true,
+      "reference_answer": "失业保险金的标准由省、自治区、直辖市人民政府确定，按照低于当地最低工资标准、高于城市居民最低生活保障标准的水平确定。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L37-L37",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L21-L21"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.49,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "K02",
+      "category": "keyword",
+      "question": "根据《中华人民共和国个人所得税法》，居民个人取得综合所得需要办理汇算清缴的，应当在什么期限内办理？扣缴义务人面对居民个人提供的专项附加扣除信息应如何处理？",
+      "answerable": true,
+      "reference_answer": "居民个人取得综合所得需要办理汇算清缴的，应当在取得所得的次年三月一日至六月三十日内办理。居民个人向扣缴义务人提供专项附加扣除信息的，扣缴义务人按月预扣预缴税款时应当按照规定予以扣除，不得拒绝。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L137-L149"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.562,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "K03",
+      "category": "keyword",
+      "question": "根据《中华人民共和国劳动争议调解仲裁法》，当事人申请劳动争议仲裁后自行和解并达成和解协议的，可以如何处理仲裁申请？",
+      "answerable": true,
+      "reference_answer": "可以撤回仲裁申请。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L185-L185"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.5,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L185-L185"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K04",
+      "category": "keyword",
+      "question": "根据《劳动保障监察条例》，劳动保障监察员依法履行职责时受到什么保护？对监察员的违法违纪行为，任何组织或者个人可以行使什么权利？",
+      "answerable": true,
+      "reference_answer": "劳动保障监察员依法履行劳动保障监察职责，受法律保护。任何组织或者个人对劳动保障监察员的违法违纪行为，有权向劳动保障行政部门或者有关机关检举、控告。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L79-L83"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L41-L45",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L37-L39"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.542,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L79-L83"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "K05",
+      "category": "keyword",
+      "question": "根据《中华人民共和国社会保险法》，工伤保险的行业差别费率和行业内费率档次由哪个部门制定，经什么程序后公布施行？",
+      "answerable": true,
+      "reference_answer": "由国务院社会保险行政部门制定，报国务院批准后公布施行。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L139-L141"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.543,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L139-L141",
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "K07",
+      "category": "keyword",
+      "question": "根据《住房公积金管理条例》，住房公积金管理中心的管理费用标准由哪个部门会同同级财政部门制定？",
+      "answerable": true,
+      "reference_answer": "由省、自治区、直辖市人民政府住房城乡建设主管部门会同同级财政部门，按照国家规定的事业单位费用标准制定。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L163-L165"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L23-L23",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L55-L59",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L61-L75"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.727,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L163-L165"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K08",
+      "category": "keyword",
+      "question": "根据《中华人民共和国劳动合同法》，非全日制用工的小时计酬标准和劳动报酬结算支付周期分别有什么要求？",
+      "answerable": true,
+      "reference_answer": "非全日制用工小时计酬标准不得低于用人单位所在地人民政府规定的最低小时工资标准；劳动报酬结算支付周期最长不得超过十五日。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L385-L387"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L375-L375",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L383-L383",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.465,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L385-L387"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K09",
+      "category": "keyword",
+      "question": "根据《女职工劳动保护特别规定》，哪些部门按照各自职责对用人单位遵守该规定的情况进行监督检查？工会、妇女组织在其中承担什么职责？",
+      "answerable": true,
+      "reference_answer": "县级以上人民政府人力资源社会保障行政部门、安全生产监督管理部门按照各自职责负责监督检查；工会、妇女组织依法对用人单位遵守该规定的情况进行监督。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L43-L45"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L361-L361",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L355-L355",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.556,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L43-L45"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K10",
+      "category": "keyword",
+      "question": "《中华人民共和国就业促进法》规定国家实行城乡统筹的就业政策，其中对农业富余劳动力就地就近转移就业和向城市异地转移就业分别由哪级政府引导？",
+      "answerable": true,
+      "reference_answer": "县级以上地方人民政府引导农业富余劳动力就地就近转移就业；县级以上地方人民政府引导农业富余劳动力有序向城市异地转移就业，劳动力输出地和输入地人民政府应当互相配合，改善农村劳动者进城就业的环境和条件。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L81-L85"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L91-L91",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L241-L243"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.586,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L81-L85"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K11",
+      "category": "keyword",
+      "question": "依据《中华人民共和国社会保险法》，职工跨统筹地区就业时，失业保险关系如何处理？缴费年限如何计算？",
+      "answerable": true,
+      "reference_answer": "失业保险关系随本人转移，缴费年限累计计算。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L245-L245"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L133-L133",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L77-L77",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L115-L115"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.436,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L245-L245"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K13",
+      "category": "keyword",
+      "question": "根据《中华人民共和国个人所得税法实施条例》，取得综合所得需要办理汇算清缴的情形有哪些？",
+      "answerable": true,
+      "reference_answer": "包括四种情形：一是从两处以上取得综合所得，且综合所得年收入额减除专项扣除的余额超过6万元；二是取得劳务报酬所得、稿酬所得、特许权使用费所得中一项或者多项，且综合所得年收入额减除专项扣除的余额超过6万元；三是纳税年度内预缴税额低于应纳税额；四是纳税人申请退税。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L137-L149"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.432,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L137-L149"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "K14",
+      "category": "keyword",
+      "question": "根据《中华人民共和国劳动法》，省、自治区、直辖市人民政府规定劳动合同制度实施步骤后，应当向哪个机关备案？",
+      "answerable": true,
+      "reference_answer": "报国务院备案。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L417-L417"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L391-L395",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L13-L13"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.524,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L417-L417"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "K15",
+      "category": "keyword",
+      "question": "根据《职工带薪年休假条例》，单位因工作需要不能安排职工休年休假时，对职工应休未休的年休假天数应按什么标准支付年休假工资报酬？",
+      "answerable": true,
+      "reference_answer": "经职工本人同意可以不安排年休假；对应休未休的年休假天数，单位应按该职工日工资收入的300%支付年休假工资报酬。",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L43-L43",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.667,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M01",
+      "category": "multi_intent",
+      "question": "某公司被举报用工违法，县级政府多个部门都来检查。请问：除劳动行政部门外，其他有关部门在各自职责范围内是否有权监督用人单位遵守劳动法律法规？劳动行政部门实施监督检查时，有哪些查阅材料和实地检查的权限？",
+      "answerable": true,
+      "reference_answer": "第一问：有，县级以上各级人民政府有关部门在各自职责范围内，对用人单位遵守劳动法律、法规的情况进行监督。第二问：劳动行政部门有权查阅与劳动合同、集体合同有关的材料，有权对劳动场所进行实地检查，用人单位和劳动者都应当如实提供有关情况和材料。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L361-L361",
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L413-L415"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L355-L355",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L357-L359",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L357-L359",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L355-L355"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.5,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L361-L361"
+        ],
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L413-L415"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M02",
+      "category": "multi_intent",
+      "question": "某公司人事专员在核算工伤保险基金构成和缴费征缴依据时遇到疑问：工伤保险基金由哪些资金构成？工伤保险费的征缴按照什么规定执行？",
+      "answerable": true,
+      "reference_answer": "工伤保险基金由用人单位缴纳的工伤保险费、工伤保险基金的利息和依法纳入工伤保险基金的其他资金构成。工伤保险费的征缴按照《社会保险费征缴暂行条例》关于基本养老保险费、基本医疗保险费、失业保险费的征缴规定执行。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L33-L33",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L15-L15"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L53-L57",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L59-L59",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.404,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L33-L33"
+        ],
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L15-L15"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M03",
+      "category": "multi_intent",
+      "question": "某无营业执照单位的职工因工受伤，该单位应如何赔偿？另外，职工在工作时间和工作岗位突发疾病，经抢救超过48小时后死亡，能否视同工伤？",
+      "answerable": true,
+      "reference_answer": "无营业执照单位的职工受伤，由该单位给予一次性赔偿，标准不得低于工伤保险待遇；突发疾病经抢救超过48小时后死亡的，不能视同工伤。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L351-L353",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L11-L13",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L203-L209",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L63-L77",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "B3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L89-L95"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.582,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L351-L353"
+        ],
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M04",
+      "category": "multi_intent",
+      "question": "工伤职工老张想知道：工伤保险经办机构与哪些医疗机构、辅助器具配置机构签订了服务协议，这些名单是否应当向社会公布？另外，如果经办机构没有按时足额向某医疗机构结算费用，该医疗机构能否解除服务协议？",
+      "answerable": true,
+      "reference_answer": "经办机构与医疗机构、辅助器具配置机构在平等协商基础上签订服务协议，并公布签订协议的机构名单。经办机构不按时足额结算费用的，医疗机构、辅助器具配置机构可以解除服务协议。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L271-L271",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L321-L323"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L129-L131",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L277-L277",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L129-L131"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.397,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L271-L271"
+        ],
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L321-L323"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M05",
+      "category": "multi_intent",
+      "question": "一名工伤职工因拒绝接受劳动能力鉴定被停止工伤保险待遇后，又达到领取基本养老金条件，其伤残津贴如何处理？若基本养老保险待遇低于伤残津贴，差额由谁补足？",
+      "answerable": true,
+      "reference_answer": "工伤职工拒绝接受劳动能力鉴定的，停止享受工伤保险待遇；符合领取基本养老金条件时停发伤残津贴、享受基本养老保险待遇，基本养老保险待遇低于伤残津贴的，由工伤保险基金补足差额。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L235-L241",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L187-L187"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L195-L201",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L253-L253",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L73-L73"
+      },
+      "equivalents": [
+        "A1",
+        "B1"
+      ],
+      "lexical_overlap": 0.569,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L235-L241",
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L195-L201"
+        ],
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L187-L187",
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M06",
+      "category": "multi_intent",
+      "question": "公司以“严重违反规章制度”为由单方解除与我的劳动合同，但工会认为这个解除决定不适当。请问：工会对此有权做什么？如果我随后申请劳动仲裁或提起诉讼，工会又应当提供什么帮助？",
+      "answerable": true,
+      "reference_answer": "工会认为用人单位解除劳动合同不适当的，有权提出意见；如果用人单位违反法律、法规或者劳动合同，工会有权要求重新处理。劳动者申请仲裁或者提起诉讼的，工会应当依法给予支持和帮助。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L421-L421",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L143-L143"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L363-L365",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L31-L31",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L33-L35",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L241-L241",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L165-L165",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L107-L107"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.286,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L421-L421"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L143-L143"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M07",
+      "category": "multi_intent",
+      "question": "小李在翻译公司做笔译，每月领取翻译报酬，他想知道翻译报酬属于哪类个人所得，以及居民个人取得综合所得计算全年应纳税所得额时，在收入额中可减除哪些项目？",
+      "answerable": true,
+      "reference_answer": "翻译报酬属于劳务报酬所得，指个人从事翻译等劳务取得的所得。居民个人综合所得以每一纳税年度收入额减除费用六万元以及专项扣除、专项附加扣除和依法确定的其他扣除后的余额为应纳税所得额。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L83-L91",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L193-L195",
+        "B2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L49-L55"
+      },
+      "equivalents": [
+        "A1",
+        "B2"
+      ],
+      "lexical_overlap": 0.41,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+        ],
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191",
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M08",
+      "category": "multi_intent",
+      "question": "某市社保局工作人员涉嫌挪用社会保险基金，同时某企业被举报挪用工伤保险基金但尚未构成犯罪。请问：对社保局工作人员挪用社会保险基金构成犯罪的应如何处理？对企业挪用工伤保险基金尚不构成犯罪的应如何处分并追回基金？",
+      "answerable": true,
+      "reference_answer": "社保局工作人员挪用社会保险基金构成犯罪的，依法追究刑事责任。企业挪用工伤保险基金尚不构成犯罪的，依法给予处分或者纪律处分；被挪用的基金由社会保险行政部门追回，并入工伤保险基金，没收的违法所得依法上缴国库。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L411-L411",
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L303-L303"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L417-L417",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L313-L319",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155",
+        "B1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L325-L325",
+        "B3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L53-L57"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.383,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L411-L411"
+        ],
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L303-L303"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M09",
+      "category": "multi_intent",
+      "question": "某劳务派遣公司依法终止了与劳动者小张的劳动合同，小张想知道经济补偿按什么规定计算；同时，小张的同事小李此前因工伤被用人单位依法终止劳动合同，小李除了经济补偿外还能获得哪些补助？请分别说明。",
+      "answerable": true,
+      "reference_answer": "劳务派遣单位或被派遣劳动者依法解除、终止劳动合同的经济补偿，依照劳动合同法第四十六条、第四十七条执行。用人单位依法终止工伤职工的劳动合同，除依劳动合同法第四十七条支付经济补偿外，还应依国家有关工伤保险的规定支付一次性工伤医疗补助金和伤残就业补助金。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L145-L145",
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L115-L115"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L147-L147",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+        "B1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L113-L113",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.333,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L145-L145"
+        ],
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L115-L115"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M10",
+      "category": "multi_intent",
+      "question": "某市社会保险经办机构正在编制下一年度失业保险基金收支预算，需要经过哪些部门复核和审核、由谁审批？同时，社会保险基金预算草案的编制、审核和批准总体上应依照什么规定执行？",
+      "answerable": true,
+      "reference_answer": "失业保险基金收支预算由统筹地区社会保险经办机构编制，经同级劳动保障行政部门复核、同级财政部门审核，报同级人民政府审批。社会保险基金预算、决算草案的编制、审核和批准，依照法律和国务院规定执行。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L67-L67",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L319-L319"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L37-L37",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L49-L59",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L69-L69",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L317-L317",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L313-L315",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L361-L361"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.5,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L67-L67"
+        ],
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L319-L319"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M11",
+      "category": "multi_intent",
+      "question": "某职业介绍机构想知道劳动保障监察是否覆盖自己，同时想了解劳动保障行政部门在监察中具体承担哪些职责，请分别说明。",
+      "answerable": true,
+      "reference_answer": "对职业介绍机构进行劳动保障监察，依照《劳动保障监察条例》执行；劳动保障行政部门实施监察的职责包括：宣传劳动保障法律法规并督促用人单位贯彻执行，检查用人单位遵守情况，受理对违法行为的举报投诉，以及依法纠正和查处违法行为。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17",
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L59-L77",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L217-L217",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L13-L13",
+        "B1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L59-L77",
+        "B2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.319,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17"
+        ],
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M12",
+      "category": "multi_intent",
+      "question": "小王在两家公司同时领工资，想享受子女教育专项附加扣除，不知同一项目能否在两处分别扣；另外他作为居民个人，综合所得按年计算应纳税所得额时，收入额要减除哪些项目？",
+      "answerable": true,
+      "reference_answer": "同一专项附加扣除项目，一个纳税年度内只能选择从一处取得的所得中减除。居民个人综合所得以每一纳税年度收入额减除费用六万元以及专项扣除、专项附加扣除和依法确定的其他扣除后的余额为应纳税所得额。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L155-L157",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L79-L81",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L81-L87",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191",
+        "B2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.406,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L155-L157"
+        ],
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M13",
+      "category": "multi_intent",
+      "question": "某区劳动保障行政部门准备对一家企业开展劳动保障监察，想了解：受委托实施监察的组织中监察员应通过什么方式录用？在调查时能否委托会计师事务所审计企业工资支付情况？",
+      "answerable": true,
+      "reference_answer": "劳动保障监察员应当经过相应的考核或者考试录用；可以委托会计师事务所对用人单位工资支付、缴纳社会保险费的情况进行审计。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L23-L27",
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L87-L91",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L19-L21",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17",
+        "B1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99",
+        "B2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L59-L77"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.493,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L23-L27"
+        ],
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M14",
+      "category": "multi_intent",
+      "question": "某公司聘用员工时，想了解订立劳动合同应遵循哪些基本原则，以及合同文本经双方签字或盖章后何时生效、文本由谁持有。请分别回答。",
+      "answerable": true,
+      "reference_answer": "订立劳动合同应遵循合法、公平、平等自愿、协商一致、诚实信用原则；依法订立的合同具有约束力，双方应履行约定义务。劳动合同经用人单位与劳动者协商一致，并在文本上签字或盖章后生效；文本由双方各执一份。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L17-L19",
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L71-L73"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L65-L67",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L79-L95",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L159-L161",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.283,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L17-L19",
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L65-L67"
+        ],
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L71-L73"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M15",
+      "category": "multi_intent",
+      "question": "某职工因工死亡，其供养亲属抚恤金中配偶每月按什么比例发放？另外，失业人员在领取失业保险金期间死亡，其遗属领取的一次性丧葬补助金和抚恤金由哪个基金支付？",
+      "answerable": true,
+      "reference_answer": "配偶每月按因工死亡职工本人工资的40%发放；从失业保险基金中支付。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L219-L229",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L223-L225"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L233-L233",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201",
+        "B1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L111-L111",
+        "B2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L49-L59",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.714,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L219-L229"
+        ],
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L223-L225"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M16",
+      "category": "multi_intent",
+      "question": "某公司作为扣缴义务人，在向员工支付工资时，应如何理解“支付”所包含的具体形式？另外，公司每月预扣的员工个税，最迟应在什么时间缴入国库并向税务机关报送申报表？",
+      "answerable": true,
+      "reference_answer": "支付包括现金支付、汇拨支付、转账支付和以有价证券、实物以及其他形式的支付。扣缴义务人每月或者每次预扣、代扣的税款，应当在次月十五日内缴入国库，并向税务机关报送扣缴个人所得税申报表。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L133-L135",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L159-L159",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "B2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.348,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L133-L135"
+        ],
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M17",
+      "category": "multi_intent",
+      "question": "一名参照公务员法管理的事业单位工作人员因工受伤，其工伤费用应由谁支付？另外，普通企业职工因工伤住院期间的伙食补助费和到统筹地区以外就医的交通食宿费，是否可以从工伤保险基金中支付？",
+      "answerable": true,
+      "reference_answer": "参照公务员法管理的事业单位工作人员因工受伤的，由所在单位支付费用。普通企业职工工伤住院伙食补助费、经批准到统筹地区以外就医的交通食宿费，属于工伤保险基金支付范围。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L349-L349",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L11-L13",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185",
+        "B2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.595,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L349-L349"
+        ],
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M18",
+      "category": "multi_intent",
+      "question": "小李想应聘一份按小时计酬的兼职，他想知道：非全日制用工的每日和每周工作时间上限分别是多少？另外，国家规定的全日制劳动者每日和每周工作时间上限又是多少？",
+      "answerable": true,
+      "reference_answer": "非全日制用工：一般平均每日不超过四小时，每周累计不超过二十四小时。全日制工时制度：每日不超过八小时，平均每周不超过四十四小时。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L375-L375",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L165-L165"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L385-L387",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L383-L383",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L377-L379",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L185-L185",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L169-L169",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L195-L195"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.327,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L375-L375"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L165-L165"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M20",
+      "category": "multi_intent",
+      "question": "某职业技能培训机构违反国家培训规定，同时一家职业中介机构为无合法证照的用人单位提供中介服务。前者应受何种行政处罚？后者应受何种行政处罚？",
+      "answerable": true,
+      "reference_answer": "前者由劳动保障行政部门责令改正，没收违法所得，并处1万元以上5万元以下罚款；情节严重的，吊销许可证。后者由劳动行政部门或其他主管部门责令改正；有违法所得的，没收违法所得，并处1万元以上5万元以下罚款；情节严重的，吊销职业中介许可证。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L181-L183",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L15-L17",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L215-L215",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191",
+        "B2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261",
+        "B3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L259-L259"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.588,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L181-L183"
+        ],
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M21",
+      "category": "multi_intent",
+      "question": "某公司安排女职工从事矿山井下作业，且未将本单位女职工禁忌从事的劳动岗位书面告知女职工。该公司违反了哪些规定？女职工禁忌从事的劳动范围中，矿山井下作业和第四级体力劳动强度作业是否属于禁止安排女职工从事的劳动？",
+      "answerable": true,
+      "reference_answer": "第一问：用人单位应当遵守女职工禁忌从事的劳动范围的规定，并应将本单位属于女职工禁忌从事的劳动范围的岗位书面告知女职工。第二问：禁止安排女职工从事矿山井下、国家规定的第四级体力劳动强度的劳动和其他禁忌从事的劳动。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L15-L17",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L261-L261"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L57-L105",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L9-L9",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L271-L271",
+        "B2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L57-L105",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163"
+      },
+      "equivalents": [
+        "B2"
+      ],
+      "lexical_overlap": 0.576,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L15-L17"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L261-L261",
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L57-L105"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M22",
+      "category": "multi_intent",
+      "question": "某劳动保障监察员在检查中泄露了企业的商业秘密，同时某劳动行政部门工作人员在就业促进工作中玩忽职守，这两类人员分别应承担什么法律责任？",
+      "answerable": true,
+      "reference_answer": "劳动保障监察员泄露商业秘密的，依法给予行政处分，构成犯罪的追究刑事责任；劳动行政等部门工作人员在就业促进工作中滥用职权、玩忽职守、徇私舞弊的，对直接负责的主管人员和其他直接责任人员依法给予处分。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L421-L421"
+      },
+      "equivalents": [
+        "A2",
+        "B1",
+        "B2"
+      ],
+      "lexical_overlap": 0.404,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481"
+        ],
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255",
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M23",
+      "category": "multi_intent",
+      "question": "某市社保局工作人员在社保管理工作中滥用职权被调查，他问：依据社会保险法，这类行为应受到什么处分？如果换成劳动行政部门工作人员类似行为且已构成犯罪，依据劳动法又该如何处理？",
+      "answerable": true,
+      "reference_answer": "社会保险法规定：国家工作人员在社保管理、监督中滥用职权、玩忽职守、徇私舞弊的，依法给予处分。劳动法规定：劳动行政部门或有关部门工作人员有上述行为构成犯罪的，追究刑事责任；不构成犯罪的，给予行政处分。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L421-L421",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L153-L153",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L255-L255",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "B3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L207-L209"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.329,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L421-L421"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L409-L409"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M24",
+      "category": "multi_intent",
+      "question": "某市劳动行政部门拟建立协调劳动关系三方机制解决劳动合同制度实施中的重大问题，同时需明确国务院劳动行政部门对全国劳动合同制度实施的监督管理职责。请问：建立三方机制的主体和职责是什么？国务院劳动行政部门的监督管理职责是什么？",
+      "answerable": true,
+      "reference_answer": "建立三方机制：县级以上人民政府劳动行政部门会同工会和企业方面代表，建立健全协调劳动关系三方机制，共同研究解决有关劳动关系的重大问题。国务院劳动行政部门职责：负责全国劳动合同制度实施的监督管理。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L29-L29",
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L391-L395"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L35-L35",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L13-L13",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L31-L31",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L417-L417",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L397-L411",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L413-L415"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.529,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L29-L29",
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L35-L35"
+        ],
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L391-L395"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M25",
+      "category": "multi_intent",
+      "question": "某市人大常委会计划就社会保险基金监管开展专项监督，想了解：人大常委会可以如何行使监督职权？同时，国家对社会保险基金监管的基本方针以及地方各级政府的职责是什么？",
+      "answerable": true,
+      "reference_answer": "人大常委会听取和审议本级政府关于社会保险基金收支、管理、投资运营及监督检查情况的专项工作报告，组织执法检查等，依法行使监督职权。国家对社会保险基金实行严格监管；国务院和省级政府建立健全监督管理制度，保障基金安全、有效运行；县级以上政府鼓励和支持社会各方面参与监督。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L355-L355",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L27-L31"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L373-L377",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L361-L361",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L363-L371",
+        "B1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L329-L331",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L33-L35",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L373-L377"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.328,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L355-L355"
+        ],
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L27-L31"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M26",
+      "category": "multi_intent",
+      "question": "某工厂对部分工人实行计件工资。工厂想知道：在工资分配方式和工资水平上，工厂可以怎样自主决定？对于实行计件工作的工人，工厂又应当依据什么来确定劳动定额和计件报酬标准？",
+      "answerable": true,
+      "reference_answer": "工资分配方式和工资水平：用人单位可根据本单位生产经营特点和经济效益依法自主确定。计件劳动定额和计件报酬标准：用人单位应根据国家规定的工时制度合理确定。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L215-L215",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L167-L167"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L211-L213",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L221-L231",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L149-L149",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L165-L165"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.438,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L215-L215"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L167-L167"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M27",
+      "category": "multi_intent",
+      "question": "某职业中介机构在经营中扣押求职者的身份证，同时另一家机构根本没有取得许可就开展中介业务。前者违反了职业中介机构的哪些禁止性规定？后者应受到怎样的行政处罚？",
+      "answerable": true,
+      "reference_answer": "职业中介机构不得扣押劳动者的居民身份证和其他证件，也不得向劳动者收取押金。未经许可和登记擅自从事职业中介活动的，由劳动行政部门或其他主管部门依法予以关闭；有违法所得的，没收违法所得，并处一万元以上五万元以下罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L159-L163",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L165-L179",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L263-L263",
+        "B2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L259-L259",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L473-L475"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.215,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191"
+        ],
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M28",
+      "category": "multi_intent",
+      "question": "某公司想知道：工伤保险经办机构是否要定期公开基金收支情况并向社保行政部门提费率调整建议？另外，公司缴纳工伤保险费时，应按什么基数和由谁确定的费率计算？",
+      "answerable": true,
+      "reference_answer": "经办机构应当定期公布工伤保险基金收支情况，并及时向社会保险行政部门提出调整费率的建议。用人单位应按照本单位职工工资总额，根据社会保险经办机构确定的费率缴纳工伤保险费。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L275-L275",
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L257-L269",
+        "B1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "B2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L137-L137",
+        "B3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L139-L141"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.422,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L275-L275"
+        ],
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L143-L143"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M29",
+      "category": "multi_intent",
+      "question": "某公司二十名员工因公司拖欠工资准备维权，他们想知道能否推选代表参加仲裁；同时，员工们也想了解发生劳动争议后可以通过哪些途径解决。请分别回答。",
+      "answerable": true,
+      "reference_answer": "劳动者一方十人以上并有共同请求的，可以推举代表参加调解、仲裁或诉讼。发生劳动争议，当事人可以依法申请调解、仲裁、提起诉讼，也可以协商解决。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L33-L33",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337",
+        "B2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L335-L335"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.177,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L33-L33"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M30",
+      "category": "multi_intent",
+      "question": "某个人承包经营者违法招用劳动者导致劳动者受伤，发包组织是否要赔？另外，某公司招用了还没和原单位解除合同的人，给原单位造成经济损失，该公司要担什么责任？",
+      "answerable": true,
+      "reference_answer": "第一个问题：发包组织与个人承包经营者对劳动者损害承担连带赔偿责任。第二个问题：该用人单位对原用人单位的经济损失依法承担连带赔偿责任。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L479-L479",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L401-L401"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L477-L477",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "B3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397"
+      },
+      "equivalents": [
+        "B1"
+      ],
+      "lexical_overlap": 0.371,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L479-L479"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L401-L401",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M31",
+      "category": "multi_intent",
+      "question": "某公司员工与公司发生劳动争议，想先了解：公司内部设立的劳动争议调解委员会主任应由哪方代表担任？另外，员工若不经过调解，直接与公司自行协商并达成和解协议，法律是否允许？",
+      "answerable": true,
+      "reference_answer": "劳动争议调解委员会主任由工会代表担任；发生劳动争议，劳动者可以与用人单位协商，也可以请工会或第三方共同与用人单位协商，达成和解协议。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341",
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L343-L343",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L75-L87",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337",
+        "B3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L29-L29"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.333,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341"
+        ],
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L27-L27"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M32",
+      "category": "multi_intent",
+      "question": "某市要设立一家职业中介机构，负责人想了解：设立该机构依法应具备哪些条件、办理什么手续？同时，该机构今后在向求职者介绍工作时，对求职者应遵循什么基本要求？",
+      "answerable": true,
+      "reference_answer": "设立职业中介机构须具备：明确的章程和管理制度；开展业务必备的固定场所、办公设施和一定数额开办资金；一定数量具备相应职业资格的专职工作人员；法律、法规规定的其他条件。还须在工商行政管理部门登记后向劳动行政部门申请行政许可，未经许可和登记不得从事职业中介活动。职业中介机构从事职业中介活动，应当向劳动者提供平等的就业机会和公平的就业条件，不得实施就业歧视。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L165-L179",
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L101-L101"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L181-L191",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L159-L163",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261",
+        "B1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L159-L163",
+        "B2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L99-L99",
+        "B3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L113-L117"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.18,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L165-L179"
+        ],
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L101-L101"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "M33",
+      "category": "multi_intent",
+      "question": "公司为员工提供专业技术培训并约定了服务期，员工想知道：培训费用具体包含哪些项目？如果员工违反服务期约定，违约金的数额有什么限制？",
+      "answerable": true,
+      "reference_answer": "培训费用包括用人单位为进行专业技术培训支付的有凭证的培训费用、培训期间的差旅费用以及因培训产生的用于该劳动者的其他直接费用。违约金数额不得超过用人单位提供的培训费用，且不得超过服务期尚未履行部分所应分摊的培训费用。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L111-L115",
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L45-L45"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L121-L133",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L435-L435",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L125-L125",
+        "B1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L281-L283",
+        "B2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L97-L97",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L47-L47"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.385,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L111-L115"
+        ],
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L45-L45"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M34",
+      "category": "multi_intent",
+      "question": "某无营业执照的小作坊雇工后拖欠报酬，工人已付出劳动，小作坊及出资人应如何支付？另外，某公司违反法定条件解除与员工的劳动合同并造成损害，劳动行政部门应如何处理？",
+      "answerable": true,
+      "reference_answer": "第一部分：该单位或出资人应依法支付劳动报酬、经济补偿、赔偿金；造成损害的承担赔偿责任。第二部分：由劳动行政部门责令改正；对劳动者造成损害的，应承担赔偿责任。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L477-L477",
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L481-L481",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L457-L465",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L373-L381",
+        "B1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467",
+        "B2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397",
+        "B3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.318,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L477-L477"
+        ],
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "M35",
+      "category": "multi_intent",
+      "question": "公司作为扣缴义务人，需要向税务机关报送哪些个人所得税申报表式样，这些表样由谁统一制定？另外，公司支付工资时，怎么确定员工的纳税人识别号？",
+      "answerable": true,
+      "reference_answer": "个人所得税纳税申报表、扣缴个人所得税报告表和个人所得税完税凭证的式样，由国务院税务主管部门统一制定。纳税人识别号方面：员工有中国公民身份号码的，以中国公民身份号码为纳税人识别号；没有中国公民身份号码的，由税务机关赋予其纳税人识别号。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L175-L175",
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L121-L123"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L153-L153",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L17-L17",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "B1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "B2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161",
+        "B3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.433,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L175-L175"
+        ],
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L121-L123"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N01",
+      "category": "numeric",
+      "question": "单位招用的农民合同制工人，在什么工作时长条件下，若单位已缴纳失业保险费且劳动合同期满未续订或提前解除，可由社会保险经办机构支付一次性生活补助？",
+      "answerable": true,
+      "reference_answer": "连续工作满1年。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L113-L113"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L99-L103",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L105-L105",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L215-L215"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.73,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L113-L113"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N03",
+      "category": "numeric",
+      "question": "个人取得人民币以外货币所得时，办理纳税申报或扣缴申报应按哪一日期的人民币汇率中间价折算？年度终了后汇算清缴时，补缴税款部分又按哪一日期汇率折算？",
+      "answerable": true,
+      "reference_answer": "办理纳税申报或扣缴申报的，按上一月最后一日人民币汇率中间价折算；汇算清缴补缴税款部分，按上一纳税年度最后一日人民币汇率中间价折算。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L173-L173",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L121-L121"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.621,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N05",
+      "category": "numeric",
+      "question": "根据《中华人民共和国劳动合同法实施条例》，劳动合同法第十四条第二款所称连续工作满十年的起始时间从何时起算，是否包含劳动合同法施行前的工作年限？",
+      "answerable": true,
+      "reference_answer": "自用人单位用工之日起计算，包括劳动合同法施行前的工作年限。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L31-L31"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L487-L491",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L33-L33"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.482,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L31-L31"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N06",
+      "category": "numeric",
+      "question": "根据《职工带薪年休假条例》，职工累计工作满1年但不满10年的，每年可以享受多少天年休假？满20年以上的又是多少天？",
+      "answerable": true,
+      "reference_answer": "累计工作满1年不满10年的，年休假5天；满20年以上的，年休假15天。国家法定休假日、休息日不计入年休假假期。",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L205-L207",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.349,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N07",
+      "category": "numeric",
+      "question": "工伤职工经确认需要生活护理的，生活护理费按三个不同等级分别以统筹地区上年度职工月平均工资的什么比例支付？",
+      "answerable": true,
+      "reference_answer": "生活完全不能自理50%、生活大部分不能自理40%、生活部分不能自理30%。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L189-L191"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L231-L231",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.711,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L189-L191"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N08",
+      "category": "numeric",
+      "question": "用人单位违反《女职工劳动保护特别规定》中关于女职工禁忌劳动范围、产假及哺乳期保护的规定，人力资源社会保障行政部门按受侵害女职工每人多少金额幅度处以罚款？",
+      "answerable": true,
+      "reference_answer": "按受侵害女职工每人1000元以上5000元以下的标准计算处以罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L47-L49"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L389-L389",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L53-L53"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.429,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L47-L49",
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N09",
+      "category": "numeric",
+      "question": "根据《中华人民共和国劳动法》，怀孕达到多少个月以上的女职工，用人单位不得安排其延长工作时间和夜班劳动？",
+      "answerable": true,
+      "reference_answer": "怀孕七个月以上。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L265-L265"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L269-L269",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L263-L263"
+      },
+      "equivalents": [
+        "A2"
+      ],
+      "lexical_overlap": 0.523,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L265-L265",
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N10",
+      "category": "numeric",
+      "question": "劳动争议仲裁庭开庭前，应提前多少日书面通知双方当事人开庭的日期和地点？当事人有正当理由的，又应在开庭前多少日内请求延期开庭？",
+      "answerable": true,
+      "reference_answer": "仲裁庭应当在开庭五日前书面通知双方当事人开庭日期、地点；当事人有正当理由的，可以在开庭三日前请求延期开庭，是否延期由劳动争议仲裁委员会决定。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L165-L165"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L149-L149",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.583,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L165-L165"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N11",
+      "category": "numeric",
+      "question": "用人单位从用工开始算起，超过多长时间仍未与劳动者签订书面劳动合同的，须向劳动者每月支付二倍工资？",
+      "answerable": true,
+      "reference_answer": "自用工之日起超过一个月不满一年未订立书面劳动合同的，用人单位应向劳动者每月支付二倍工资；违反规定不订立无固定期限劳动合同的，自应当订立之日起每月支付二倍工资。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L431-L433"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L23-L25",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L27-L27",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L21-L21"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.561,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L431-L433",
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L23-L25"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N12",
+      "category": "numeric",
+      "question": "职工和单位每月缴存的住房公积金，分别按什么工资基数和什么比例相乘计算？",
+      "answerable": true,
+      "reference_answer": "职工月缴存额为本人上一年度月平均工资乘以职工缴存比例；单位为职工缴存的月缴存额为本人上一年度月平均工资乘以单位缴存比例。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L101-L103",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L107-L109"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.387,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N13",
+      "category": "numeric",
+      "question": "用人单位安排怀孕七个月以上的女职工上夜班，劳动保障行政部门可按受侵害劳动者每人多少金额区间处以罚款？",
+      "answerable": true,
+      "reference_answer": "按受侵害劳动者每人1000元以上5000元以下的标准计算罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L47-L49",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L167-L167"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.652,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L147-L163"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N14",
+      "category": "numeric",
+      "question": "根据《女职工劳动保护特别规定》，女职工正常生育可以享受多少天产假？其中产前可以休假多少天？",
+      "answerable": true,
+      "reference_answer": "正常生育享受98天产假，其中产前可以休假15天。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L27-L29"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L267-L267",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L31-L33",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.412,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L27-L29"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N15",
+      "category": "numeric",
+      "question": "用人单位未参加工伤保险且欠缴保险费的，社会保险行政部门除责令限期参加、补缴费用外，自欠缴之日起按日加收多少比例的滞纳金？逾期仍不缴纳的，罚款幅度是多少？",
+      "answerable": true,
+      "reference_answer": "按日加收万分之五的滞纳金；逾期仍不缴纳的，处欠缴数额1倍以上3倍以下的罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L335-L339"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L43-L47",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L189-L191",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L397-L397"
+      },
+      "equivalents": [
+        "A3"
+      ],
+      "lexical_overlap": 0.703,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L335-L339",
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L397-L397"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N16",
+      "category": "numeric",
+      "question": "根据《中华人民共和国劳动法》，劳动者需要连续工作多长时间以上才能享受带薪年休假？",
+      "answerable": true,
+      "reference_answer": "连续工作一年以上。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L205-L207"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.353,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L205-L207",
+          "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N18",
+      "category": "numeric",
+      "question": "职工因工外出期间发生事故下落不明的，从事故发生当月起工资照发多少个月？之后供养亲属抚恤金由谁支付？",
+      "answerable": true,
+      "reference_answer": "从事故发生当月起3个月内照发工资；从第4个月起停发工资，由工伤保险基金向其供养亲属按月支付供养亲属抚恤金。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L233-L233"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L219-L229",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L79-L87",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L183-L187"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.721,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L233-L233"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N19",
+      "category": "numeric",
+      "question": "用人单位违法解除或终止劳动合同后，按经济补偿标准的几倍向劳动者支付赔偿金？",
+      "answerable": true,
+      "reference_answer": "二倍。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L455-L455"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L281-L281",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L119-L119"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.758,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L455-L455"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N20",
+      "category": "numeric",
+      "question": "根据个人所得税法实施条例，个人取得属于同一项目的连续性劳务报酬所得，应按多长时间内取得的收入作为一次来计算纳税？",
+      "answerable": true,
+      "reference_answer": "以一个月内取得的收入为一次。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L83-L91"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L37-L65",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.49,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L83-L91"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N22",
+      "category": "numeric",
+      "question": "根据《中华人民共和国劳动合同法实施条例》，计算经济补偿的月工资时，劳动者在劳动合同解除或终止前工作不满一定月数的，应按什么标准计算平均工资？该月数是多少？",
+      "answerable": true,
+      "reference_answer": "劳动者工作不满12个月的，按照实际工作的月数计算平均工资。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L135-L135"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L275-L279",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L119-L119"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.468,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L135-L135"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N23",
+      "category": "numeric",
+      "question": "新设立的单位应在设立之日起多少天内向住房公积金管理中心办理缴存登记，并在登记后多少天内为职工办理账户设立手续？",
+      "answerable": true,
+      "reference_answer": "30日内办理缴存登记；自登记之日起20日内办理账户设立手续。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L89-L91"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L93-L95",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L183-L191",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L83-L87"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.711,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L89-L91"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N25",
+      "category": "numeric",
+      "question": "根据《中华人民共和国劳动法》，用人单位因劳动者不能胜任工作、经培训或调岗后仍不能胜任而解除劳动合同的，应当提前多少日以书面形式通知劳动者本人？",
+      "answerable": true,
+      "reference_answer": "三十日",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L119-L125"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L199-L205",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.561,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L119-L125",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L199-L205"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N26",
+      "category": "numeric",
+      "question": "用人单位未按时足额缴纳社会保险费的，自欠缴之日起按日加收多少比例的滞纳金？",
+      "answerable": true,
+      "reference_answer": "按日加收万分之五的滞纳金。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L397-L397"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L403-L403",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L299-L303",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L393-L393"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.824,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L397-L397"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N27",
+      "category": "numeric",
+      "question": "纳税人取得经营所得，应在月度或季度终了后多少日内向税务机关报送纳税申报表并预缴税款？汇算清缴的截止日期是哪一天？",
+      "answerable": true,
+      "reference_answer": "月度或季度终了后十五日内报送并预缴；次年三月三十一日前办理汇算清缴。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.686,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N28",
+      "category": "numeric",
+      "question": "根据《劳动保障监察条例》，违反劳动保障法律的行为经过多少年未被劳动保障行政部门发现且未被举报、投诉的，劳动保障行政部门不再查处？",
+      "answerable": true,
+      "reference_answer": "2年。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L135-L137"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L121-L121",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L123-L131",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.628,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L135-L137"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N29",
+      "category": "numeric",
+      "question": "劳动争议仲裁委员会收到仲裁申请后，在多长时间内需要决定是否受理并通知申请人？",
+      "answerable": true,
+      "reference_answer": "五日内。认为符合受理条件的，应当受理并通知申请人；认为不符合受理条件的，应当书面通知申请人不予受理并说明理由。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L141-L143",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.606,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N30",
+      "category": "numeric",
+      "question": "根据《中华人民共和国社会保险法》，个人以欺诈、伪造证明材料等手段骗取社会保险待遇的，除责令退回骗取的社会保险金外，罚款幅度是骗取金额的多少倍？",
+      "answerable": true,
+      "reference_answer": "处骗取金额二倍以上五倍以下的罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L399-L399",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L177-L179"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.509,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N31",
+      "category": "numeric",
+      "question": "根据《中华人民共和国劳动法》，劳动者在同一用人单位连续工作满多少年以上，且双方同意续延劳动合同、劳动者提出订立无固定期限劳动合同时，应当订立无固定期限劳动合同？",
+      "answerable": true,
+      "reference_answer": "十年以上。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L97-L99"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L55-L65",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L49-L49",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L35-L35"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.655,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L97-L99",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L55-L65"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "N32",
+      "category": "numeric",
+      "question": "根据个人所得税法，纳税人取得应税所得且没有扣缴义务人的，应当在什么期限内向税务机关报送纳税申报表并缴纳税款？",
+      "answerable": true,
+      "reference_answer": "在取得所得的次月十五日内报送纳税申报表并缴纳税款。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L143-L147",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L163-L165"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.745,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L153-L161"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N33",
+      "category": "numeric",
+      "question": "职业中介机构违反法律规定向劳动者收取押金的，劳动行政部门除责令限期退还外，还按每人多少金额幅度处以罚款？",
+      "answerable": true,
+      "reference_answer": "按每人五百元以上二千元以下的标准处以罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L265-L267"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L437-L441",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L259-L259",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L261-L261"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.638,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L265-L267"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N34",
+      "category": "numeric",
+      "question": "劳动者对特定劳动争议仲裁裁决不服的，从收到仲裁裁决书那天算起，多少天内可以向人民法院起诉？",
+      "answerable": true,
+      "reference_answer": "十五日。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L219-L219"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L239-L239",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L347-L347",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.486,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L219-L219"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "N35",
+      "category": "numeric",
+      "question": "用人单位拒绝配合社会保险行政部门对工伤事故进行调查核实，依据《工伤保险条例》会被处以什么幅度范围的罚款？",
+      "answerable": true,
+      "reference_answer": "由社会保险行政部门责令改正，处2000元以上2万元以下的罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L341-L341"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L393-L393",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319"
+      },
+      "equivalents": [
+        "A2"
+      ],
+      "lexical_overlap": 0.467,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L341-L341",
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L195-L205"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P01",
+      "category": "paraphrase",
+      "question": "我在一家公司上班，公司已经好几个月没给我发工资了，社保也一直没交，我想直接走人不干了，需要提前跟公司说吗？还有哪些情况下我可以主动提出离职？",
+      "answerable": true,
+      "reference_answer": "用人单位未及时足额支付劳动报酬、未依法为劳动者缴纳社会保险费的，劳动者可以解除劳动合同；用人单位以暴力、威胁或者非法限制人身自由的手段强迫劳动，或者违章指挥、强令冒险作业危及劳动者人身安全的，劳动者可以立即解除劳动合同，不需事先告知用人单位。此外，未按约定提供劳动保护或劳动条件、规章制度违法损害劳动者权益、因法定情形致使劳动合同无效等情形，劳动者也可以解除劳动合同。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L109-L117"
+      },
+      "equivalents": [
+        "A2"
+      ],
+      "lexical_overlap": 0.016,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183",
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P02",
+      "category": "paraphrase",
+      "question": "我离职后公司一直不给我开离职证明，导致我新单位没法办入职、损失了一个月工资，公司这样做会有什么后果？",
+      "answerable": true,
+      "reference_answer": "劳动行政部门可责令公司改正；公司给劳动者造成损害的，应当承担赔偿责任。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L455-L455"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.047,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P03",
+      "category": "paraphrase",
+      "question": "我在公司干了大半年，最近因为加班费一直没给够跟公司闹翻了，现在想走法律途径讨个说法。请问这种跟公司之间关于干活拿钱的纠纷，法律上到底管不管、能不能申请处理？",
+      "answerable": true,
+      "reference_answer": "属于劳动争议，可以依法处理。因劳动报酬、经济补偿或赔偿金等发生的争议，以及因订立、履行、变更、解除和终止劳动合同发生的争议，均适用劳动争议调解仲裁法。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L11-L23"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L161-L161",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L337-L337"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.015,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L11-L23"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P04",
+      "category": "paraphrase",
+      "question": "我和公司因为加班费闹翻了，我想去申请劳动仲裁，听说有个时间限制，我必须在事情发生后多久内递交申请？另外仲裁那边一般多久能出结果？",
+      "answerable": true,
+      "reference_answer": "提出仲裁要求的一方应当自劳动争议发生之日起六十日内向劳动争议仲裁委员会提出书面申请；仲裁裁决一般应在收到仲裁申请的六十日内作出。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L139-L139",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L347-L347",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.109,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P05",
+      "category": "paraphrase",
+      "question": "我们公司跟一家医保定点医院串通，编了些假病历和假材料，从医保基金里套出一笔钱。这事被查出来后，那家医院和负责的人会面临什么处罚？骗来的钱要退吗？",
+      "answerable": true,
+      "reference_answer": "由社会保险行政部门责令退回骗取的社会保险金，处骗取金额二倍以上五倍以下的罚款；属社会保险服务机构的，解除服务协议；直接负责的主管人员和其他直接责任人员有执业资格的，依法吊销其执业资格。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L399-L399"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L403-L413",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L177-L179"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.065,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L399-L399"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P06",
+      "category": "paraphrase",
+      "question": "我失业了正在领失业金，最近生病去医院看病花了不少钱，听说领失业金期间看病还能申请一笔补助，这笔钱怎么领、能领多少啊？",
+      "answerable": true,
+      "reference_answer": "领取失业保险金期间患病就医的，可按规定向社会保险经办机构申请领取医疗补助金；具体标准由省、自治区、直辖市人民政府规定。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L109-L109"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L219-L221",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L73-L81",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.128,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L109-L109"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P07",
+      "category": "paraphrase",
+      "question": "我在一家民办非企业单位上班，单位说要给我们存一笔长期住房钱，以后可以取出来用。我想知道这种钱到底指什么，哪些单位要给员工存？",
+      "answerable": true,
+      "reference_answer": "住房公积金是单位及其在职职工缴存的长期住房储金；单位包括国家机关、国有企业、城镇集体企业、外商投资企业、城镇私营企业及其他城镇企业、事业单位、民办非企业单位、社会团体。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L17-L19"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L15-L15",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L23-L23",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L25-L25"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.17,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L17-L19"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P08",
+      "category": "paraphrase",
+      "question": "我入职时公司跟我签了合同，但那份合同里没写清楚工作内容、工作地点这些必须有的东西，而且签完也没给我一份，全留在公司手里。请问公司这么做会有什么后果？我能要求赔偿吗？",
+      "answerable": true,
+      "reference_answer": "用人单位提供的劳动合同文本缺少法定必备条款，或者未将合同文本交付劳动者的，由劳动行政部门责令改正；给劳动者造成损害的，应当承担赔偿责任。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L427-L427",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.029,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L429-L429"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P09",
+      "category": "paraphrase",
+      "question": "我朋友开公司，他把一部分业务放到海外一个税率很低的地方，钱留在那边不拿回来，税务局说这样不行要重新算他的税，还可能让他补钱加利息，这到底是怎么回事？",
+      "answerable": true,
+      "reference_answer": "居民个人控制或与居民企业共同控制在税负明显偏低国家（地区）设立的企业，无合理经营需要对利润不作分配或少分配的，税务机关有权按合理方法进行纳税调整；需补征税款的，应补征税款并依法加收利息。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L111-L119"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L125-L141",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L161-L165",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L81-L87"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.09,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L111-L119"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P10",
+      "category": "paraphrase",
+      "question": "我们公司是做长途运输的，员工经常跨省跑，公司注册地和工作地不在同一个省。想给这些员工上工伤保险，是不是必须各跑每个省分别参保？有没有更省事的办法？",
+      "answerable": true,
+      "reference_answer": "跨地区、生产流动性较大的行业，可以采取相对集中的方式异地参加统筹地区的工伤保险；具体办法由国务院社会保险行政部门会同有关行业主管部门制定。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L49-L51"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L59-L59",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.063,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L49-L51"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P11",
+      "category": "paraphrase",
+      "question": "我在一家公司上班，合同还没到期，但公司前阵子被法院宣布破产了，老板说我们的劳动关系自动结束。请问在哪些情况下，员工和公司之间的劳动合同会自然结束、不用再继续履行？",
+      "answerable": true,
+      "reference_answer": "劳动合同终止的情形包括：劳动合同期满；劳动者开始依法享受基本养老保险待遇；劳动者死亡，或被人民法院宣告死亡或宣告失踪；用人单位被依法宣告破产；用人单位被吊销营业执照、责令关闭、撤销或决定提前解散；法律、行政法规规定的其他情形。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L243-L255"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L257-L257",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.104,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L243-L255"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P12",
+      "category": "paraphrase",
+      "question": "我爸妈退休好几年了，最近听他们说每月领的养老金好像比前两年多了一点。请问国家会根据什么情况来调整退休人员每月领的钱？",
+      "answerable": true,
+      "reference_answer": "国家建立基本养老金正常调整机制，根据职工平均工资增长和物价上涨情况，适时提高基本养老保险待遇水平。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L75-L75"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L65-L67",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L77-L77",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L69-L71"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.12,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L75-L75"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P13",
+      "category": "paraphrase",
+      "question": "我开了一家小公司，想跟新来的员工签一份书面合同，但不知道合同里必须写清楚哪些内容才算数，能给我列一下吗？",
+      "answerable": true,
+      "reference_answer": "劳动合同必须以书面形式订立，并具备劳动合同期限、工作内容、劳动保护和劳动条件、劳动报酬、劳动纪律、劳动合同终止的条件、违反劳动合同的责任等条款；此外双方还可以协商约定其他内容。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L79-L95"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L65-L67",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L17-L19"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.065,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L79-L95",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P14",
+      "category": "paraphrase",
+      "question": "我上个月刚入职一家新公司，听说要交公积金，那从什么时候开始交？每个月交多少钱是怎么算的？",
+      "answerable": true,
+      "reference_answer": "新参加工作的职工从参加工作的第二个月起缴存，月缴存额为职工本人当月工资乘以职工住房公积金缴存比例。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L101-L103"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L107-L109",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.105,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L101-L103"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P15",
+      "category": "paraphrase",
+      "question": "我一个朋友在国内上班拿工资，同时在国外也有打工收入，两边赚的钱在算个税的时候是各算各的，还是要把国内国外的加在一起算？",
+      "answerable": true,
+      "reference_answer": "居民个人从境内和境外取得的综合所得、经营所得，应当分别合并计算应纳税额；从境内和境外取得的其他所得，应当分别单独计算应纳税额。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L121-L121"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L187-L191"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.0,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L121-L121"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P16",
+      "category": "paraphrase",
+      "question": "我从上一家公司离职后，他们一直不给我开离职证明，导致我新单位没法办入职。这种情况法律上会怎么处理他们？",
+      "answerable": true,
+      "reference_answer": "用人单位拒不出具终止或解除劳动关系证明的，依照劳动合同法处理：由劳动行政部门责令改正；给劳动者造成损害的，应当承担赔偿责任。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L395-L395"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L281-L281",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L285-L289"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.068,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L395-L395",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P17",
+      "category": "paraphrase",
+      "question": "我在公司上班时权益被侵犯了，比如被无故扣钱还受了委屈，公司除了可能被追究刑事责任，还得赔我钱吗？",
+      "answerable": true,
+      "reference_answer": "违反就业促进法侵害劳动者合法权益，造成财产损失或其他损害的，应依法承担民事责任；构成犯罪的，依法追究刑事责任。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L271-L271"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L457-L465",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L413-L413",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L257-L257"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.143,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L271-L271"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P18",
+      "category": "paraphrase",
+      "question": "我们公司领导把大家缴的公积金账户里的钱拿去投资了，这样允许吗？公积金到底能不能随便动？",
+      "answerable": true,
+      "reference_answer": "不允许。住房公积金必须依照规定提取和使用，任何单位和个人不得挪作他用。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L25-L25"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L235-L235",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L197-L201",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L147-L147"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.054,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L25-L25"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P19",
+      "category": "paraphrase",
+      "question": "公司因为经营调整要跟我解除合同，没提前一个月通知，说多给我一个月工资当“代通知金”。这多给的一个月钱，是按我上个月实际拿到手的工资算，还是按别的什么标准算？",
+      "answerable": true,
+      "reference_answer": "用人单位选择额外支付一个月工资代替提前三十日书面通知解除劳动合同的，该额外支付的工资按照劳动者上一个月的工资标准确定。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L109-L109"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L281-L281",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L199-L205",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.133,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L109-L109"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P20",
+      "category": "paraphrase",
+      "question": "我们厂最近因为排班和加班费的事，员工和老板之间闹得挺僵，听说政府那边会跟工会、企业代表一起搞个三方商量机制来处理这类大矛盾，这到底是怎么运作的？",
+      "answerable": true,
+      "reference_answer": "县级以上人民政府劳动行政部门会同工会和企业方面代表建立协调劳动关系三方机制，共同研究解决劳动争议的重大问题。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L35-L35"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L29-L29",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L73-L73",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.091,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L35-L35",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L29-L29"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P21",
+      "category": "paraphrase",
+      "question": "我老婆怀孕八个多月了，还在公司上班，最近领导总让她加班，有时候还排夜班，这样安排合法吗？",
+      "answerable": true,
+      "reference_answer": "不合法。对怀孕七个月以上的女职工，用人单位不得延长劳动时间，也不得安排夜班劳动，并应在劳动时间内安排一定的休息时间。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L265-L265",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L269-L269",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L35-L37"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.105,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L21-L25",
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L265-L265"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P22",
+      "category": "paraphrase",
+      "question": "我在一家公司做技术，手里掌握一些公司不想外传的资料，老板说要在合同里加一条让我别往外说，这合法吗？",
+      "answerable": true,
+      "reference_answer": "可以。劳动合同当事人可以在劳动合同中约定保守用人单位商业秘密的有关事项。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L103-L103"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L117-L119",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L299-L299",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.023,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L103-L103",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L117-L119"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P23",
+      "category": "paraphrase",
+      "question": "我刚入职一家公司，想了解自己作为员工到底有哪些基本权利，比如能不能要求单位保障工作安全、安排休息、缴社保这些？法律上是怎么规定劳动者这些基本权利的？",
+      "answerable": true,
+      "reference_answer": "劳动者享有平等就业和选择职业、取得劳动报酬、休息休假、获得劳动安全卫生保护、接受职业技能培训、享受社会保险和福利、提请劳动争议处理等权利，以及法律规定的其他劳动权利。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L19-L21"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L15-L17",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L13-L13",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L29-L31"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.129,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L19-L21"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P24",
+      "category": "paraphrase",
+      "question": "我是社保局窗口的工作人员，同事没按规定给一个不符合条件的人开了领失业金的单子，结果基金亏了钱，这事被查出来会怎么处理？",
+      "answerable": true,
+      "reference_answer": "由劳动保障行政部门责令追回损失；情节严重的，对直接责任人员依法给予行政处分。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L151-L151"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L153-L153",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.111,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L151-L151"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P25",
+      "category": "paraphrase",
+      "question": "我在一家科研单位做人事，有位老专家同时领着国务院发的特殊津贴和院士津贴，单位财务想知道这两笔钱要不要并入工资一起扣个税，我该怎么答复？",
+      "answerable": true,
+      "reference_answer": "这两笔津贴属于按国务院规定发给的政府特殊津贴、院士津贴，以及国务院规定免予缴纳个人所得税的其他补贴、津贴，不并入工资计税。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L73-L73"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L57-L79",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L75-L75",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L81-L87"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.117,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L73-L73"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P26",
+      "category": "paraphrase",
+      "question": "我在社保局做财务，最近要编明年的基金预算，想知道养老、医疗、生育这些不同险种的钱，是合在一起算还是分开算？",
+      "answerable": true,
+      "reference_answer": "社会保险基金按统筹层次设立预算；除基本医疗保险基金与生育保险基金预算可合并编制外，其他各险种预算按社会保险项目分别编制。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L317-L317"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L307-L311",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L319-L319",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L293-L293"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.109,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L317-L317"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P27",
+      "category": "paraphrase",
+      "question": "我亲戚在厂里受了工伤，现在看病和配辅助器具的钱都是自己先垫的，社保那边说要核查以后才给报销。他们到底会不会一笔一笔核对花了多少，然后按说好的时间把钱给全？",
+      "answerable": true,
+      "reference_answer": "经办机构会按协议和国家有关目录、标准，核查工伤职工医疗费用、康复费用、辅助器具费用的使用情况，并按时足额结算费用。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L257-L269",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L275-L275",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L271-L271"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.071,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L273-L273"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P28",
+      "category": "paraphrase",
+      "question": "我在公司干了快八年，今年因为生病请了两个多月的假，公司说这样今年就没有年假了，这样对吗？我还能不能休今年的年假？",
+      "answerable": true,
+      "reference_answer": "累计工作满1年不满10年的职工，请病假累计2个月以上的，不享受当年的年休假。因此公司说法正确，不能休当年年假。",
+      "seed_chunk_ids": [
+        "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19",
+        "A2": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L13-L15",
+        "A3": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.044,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P29",
+      "category": "paraphrase",
+      "question": "我是被劳务公司派到一家工厂干活的，想问问厂里对我应该承担哪些责任、要保障我哪些权益？",
+      "answerable": true,
+      "reference_answer": "用工单位应当履行劳动合同法第六十二条规定的义务，维护被派遣劳动者的合法权益。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L141-L141"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L341-L353",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L359-L359",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L147-L147"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.027,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L141-L141",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L341-L353"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P30",
+      "category": "paraphrase",
+      "question": "我是一名失业人员，想参加就业培训提高技能，听说政府有培训补贴，请问失业人员参加就业培训能享受政府培训补贴吗？",
+      "answerable": true,
+      "reference_answer": "可以。地方各级人民政府鼓励和支持开展就业培训，帮助失业人员提高职业技能；失业人员参加就业培训的，按照有关规定享受政府培训补贴。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L215-L215"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L205-L205",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L201-L201",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L217-L217"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.472,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L215-L215"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P31",
+      "category": "paraphrase",
+      "question": "我表哥在厂里干活受了伤，现在想装个假肢方便走路，听说得先让一个什么委员会确认才行，这笔买假肢的钱能从工伤保险那边报吗？",
+      "answerable": true,
+      "reference_answer": "工伤职工因日常生活或就业需要，经劳动能力鉴定委员会确认，可以安装假肢等辅助器具，所需费用按国家规定标准从工伤保险基金支付。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L181-L181"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L179-L185"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.17,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L181-L181",
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L159-L177"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P32",
+      "category": "paraphrase",
+      "question": "我在公司受了工伤，公司只肯给很少的医药费和补偿，我打算去申请劳动仲裁。听说有些案子仲裁结果一出来公司就不能再去法院告了，像我这种要钱不多的情况，是不是仲裁完就直接算数了？",
+      "answerable": true,
+      "reference_answer": "追索劳动报酬、工伤医疗费、经济补偿或赔偿金，金额不超过当地月最低工资标准十二个月金额的争议，仲裁裁决为终局裁决，自作出之日起生效。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L213-L217"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L239-L239",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L119-L125",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.054,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L213-L217"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P33",
+      "category": "paraphrase",
+      "question": "我在一家小公司上班，老板已经两个月没发工资了，我去劳动局投诉后，他们让老板限期补发，可老板还是拖着不给。这种情况下，除了原本欠我的工资，老板还得额外给我多少钱？",
+      "answerable": true,
+      "reference_answer": "用人单位克扣或无故拖欠工资，经劳动保障行政部门责令限期支付而逾期不支付的，责令其按应付金额50%以上1倍以下的标准向劳动者加付赔偿金。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L169-L175"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L443-L451",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L373-L381",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L167-L167"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.061,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L169-L175",
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L443-L451"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "P34",
+      "category": "paraphrase",
+      "question": "我们公司好几个同事都遇到拖欠工资的事，想找劳动监察部门反映，听说他们平时会主动到企业巡查，也会看公司报上去的材料，还能接受群众举报。我想问一下，他们受理这类投诉的渠道具体有哪些？",
+      "answerable": true,
+      "reference_answer": "劳动保障监察通过日常巡视检查、审查用人单位报送的书面材料以及接受举报投诉等形式进行；劳动保障行政部门或受委托实施监察的组织应设立举报、投诉信箱和电话。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L123-L131",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L49-L57"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.089,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L93-L99"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "P35",
+      "category": "paraphrase",
+      "question": "我是一名女程序员，去一家公司面试技术岗，HR说这个岗位只招男生，让我不用再等了。据我所知这个岗位并不属于国家规定的不适合女性从事的工作。公司这样做合法吗？",
+      "answerable": true,
+      "reference_answer": "不合法。除国家规定的不适合妇女的工种或岗位外，用人单位不得以性别为由拒绝录用妇女，也不得提高对妇女的录用标准。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L103-L107"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L51-L51",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L113-L117",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L15-L17"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.136,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L103-L107",
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L51-L51"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F02",
+      "category": "single_fact",
+      "question": "根据劳动合同法，用人单位从什么时候起与劳动者建立劳动关系？",
+      "answerable": true,
+      "reference_answer": "自用工之日起即与劳动者建立劳动关系。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L29-L29",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.458,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F03",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国就业促进法》，对于在促进就业工作中做出显著成绩的单位和个人，各级人民政府和有关部门应当给予什么？",
+      "answerable": true,
+      "reference_answer": "给予表彰和奖励。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L39-L39"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L41-L45",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L99-L99"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.571,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L39-L39"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F04",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动合同法》，用工单位在连续用工的情况下，对被派遣劳动者的工资应当实行什么机制？",
+      "answerable": true,
+      "reference_answer": "连续用工的，实行正常的工资调整机制。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L341-L353"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L141-L141",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L329-L331",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L325-L327"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.405,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L341-L353"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F05",
+      "category": "single_fact",
+      "question": "根据《女职工劳动保护特别规定》，用人单位应当对女职工进行哪方面的知识培训？",
+      "answerable": true,
+      "reference_answer": "用人单位应当对女职工进行劳动安全卫生知识培训。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L9-L9",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L239-L239",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L41-L41"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.567,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F06",
+      "category": "single_fact",
+      "question": "根据《失业保险条例》，失业保险基金由哪些项目构成？",
+      "answerable": true,
+      "reference_answer": "由城镇企业事业单位及其职工缴纳的失业保险费、失业保险基金的利息、财政补贴以及依法纳入失业保险基金的其他资金构成。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L25-L33"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L49-L59",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L13-L17",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L35-L35"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.412,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L25-L33"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F07",
+      "category": "single_fact",
+      "question": "用人单位招用尚未与其他单位解除或终止劳动合同的劳动者，并因此给其他用人单位造成损失时，该用人单位应承担什么责任？",
+      "answerable": true,
+      "reference_answer": "应当承担连带赔偿责任。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L401-L401",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L479-L479",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L397-L397"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.605,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L471-L471",
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L401-L401"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F08",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国社会保险法》，基本养老保险基金由哪些部分构成？",
+      "answerable": true,
+      "reference_answer": "由用人单位和个人缴费以及政府补贴等组成。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L49-L51"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L65-L67",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L53-L57",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L43-L47"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.333,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L49-L51"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F09",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国社会保险法》，失业保险金的标准由哪一级政府确定，且不得低于什么标准？",
+      "answerable": true,
+      "reference_answer": "由省、自治区、直辖市人民政府确定，不得低于城市居民最低生活保障标准。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L37-L37",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L117-L117"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.417,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F10",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动合同法》，劳动者的合法权益受到侵害时，可以通过哪些途径维护自身权益？",
+      "answerable": true,
+      "reference_answer": "劳动者有权要求有关部门依法处理，或者依法申请仲裁、提起诉讼。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L419-L419"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L331-L333",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L421-L421",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L309-L309"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.237,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L419-L419"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F11",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国社会保险法》，个人在缴纳社会保险费后，有权向社会保险经办机构查询哪些记录，并可要求其提供什么服务？",
+      "answerable": true,
+      "reference_answer": "有权查询缴费记录、个人权益记录，并要求社会保险经办机构提供社会保险咨询等相关服务。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L17-L19"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L343-L349",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L357-L359",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L385-L389"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.5,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L17-L19",
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L343-L349"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F12",
+      "category": "single_fact",
+      "question": "《中华人民共和国个人所得税法实施条例》是根据哪部法律制定的？",
+      "answerable": true,
+      "reference_answer": "根据《中华人民共和国个人所得税法》制定。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L17-L17"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L183-L183",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L181-L181",
+        "A3": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L1-L13"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.577,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L17-L17",
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L183-L183"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F13",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动争议调解仲裁法》，省、自治区人民政府是否有权决定在市、县设立劳动争议仲裁委员会？",
+      "answerable": true,
+      "reference_answer": "有权。省、自治区人民政府可以决定在市、县设立劳动争议仲裁委员会。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L71-L71"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L73-L73",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L101-L103",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.525,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L71-L71"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F14",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动合同法》，用人单位与劳动者已建立劳动关系但未同时订立书面劳动合同的，最迟应当在什么期限内订立书面劳动合同？",
+      "answerable": true,
+      "reference_answer": "应当自用工之日起一个月内订立书面劳动合同。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L61-L63",
+        "A3": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L27-L27"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.511,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L41-L45"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F16",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国就业促进法》，国家对民族地区发展经济、扩大就业采取什么态度？",
+      "answerable": true,
+      "reference_answer": "国家支持民族地区发展经济，扩大就业。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L87-L89"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L51-L51",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L13-L13",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L41-L45"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.364,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L87-L89"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F17",
+      "category": "single_fact",
+      "question": "职工因工致残被鉴定为一级至四级伤残的，从工伤保险基金按月领取的伤残津贴按本人工资的百分比分别是多少？",
+      "answerable": true,
+      "reference_answer": "一级伤残为本人工资的90%，二级为85%，三级为80%，四级为75%。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L203-L209",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L211-L215",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L187-L187"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.696,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F18",
+      "category": "single_fact",
+      "question": "根据《失业保险条例》，不符合享受失业保险待遇条件而骗取失业保险金和其他失业保险待遇的，由哪个机构责令退还？情节严重的，由哪个部门处以什么幅度罚款？",
+      "answerable": true,
+      "reference_answer": "由社会保险经办机构责令退还；情节严重的，由劳动保障行政部门处骗取金额1倍以上3倍以下的罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L151-L151",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L401-L401",
+        "A3": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L155-L155"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.667,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L149-L149"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F21",
+      "category": "single_fact",
+      "question": "根据《劳动保障监察条例》，用人单位与劳动者建立劳动关系后没有依法订立劳动合同的，劳动保障行政部门可以采取什么措施？",
+      "answerable": true,
+      "reference_answer": "由劳动保障行政部门责令改正。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L165-L165"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L185-L193",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L467-L467"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.545,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L165-L165"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F22",
+      "category": "single_fact",
+      "question": "根据《女职工劳动保护特别规定》，女职工人数较多的用人单位应当为女职工建立哪些设施？",
+      "answerable": true,
+      "reference_answer": "应当根据女职工的需要，建立女职工卫生室、孕妇休息室、哺乳室等设施，妥善解决女职工在生理卫生、哺乳方面的困难。",
+      "seed_chunk_ids": [
+        "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L39-L39"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L9-L9",
+        "A2": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L35-L37",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L13-L13"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.438,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L39-L39"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F24",
+      "category": "single_fact",
+      "question": "单位为职工缴存的住房公积金，在财务上应当如何列支或计入成本费用？",
+      "answerable": true,
+      "reference_answer": "单位为职工缴存的住房公积金按规定计入有关成本费用；国家机关、事业单位在预算中列支。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L119-L119"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L107-L109",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L115-L115"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.586,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L119-L119"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F25",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动合同法实施条例》，用人单位依法建立的职工名册应当记载哪些内容？",
+      "answerable": true,
+      "reference_answer": "应当包括劳动者姓名、性别、公民身份号码、户籍地址及现住址、联系方式、用工形式、用工起始时间、劳动合同期限等内容。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L29-L29"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L75-L95",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L35-L35",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L37-L37"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.289,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L29-L29"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F26",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动法》，对劳动者实施职业技能考核鉴定由哪类机构负责？",
+      "answerable": true,
+      "reference_answer": "由经备案的考核鉴定机构负责。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L285-L285"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L219-L219",
+        "A2": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L277-L277",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L281-L283"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.516,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L285-L285"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F27",
+      "category": "single_fact",
+      "question": "劳动争议仲裁中，仲裁庭就追索劳动报酬等案件裁决先予执行需要满足哪些条件？劳动者申请先予执行是否必须提供担保？",
+      "answerable": true,
+      "reference_answer": "需符合：当事人之间权利义务关系明确；不先予执行将严重影响申请人的生活。劳动者申请先予执行的，可以不提供担保。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L199-L207"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L187-L193",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L213-L217",
+        "A3": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L241-L241"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.477,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L199-L207"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F28",
+      "category": "single_fact",
+      "question": "担任劳动争议调解组织的调解员需要满足哪些条件？",
+      "answerable": true,
+      "reference_answer": "应当由公道正派、联系群众、热心调解工作，并具有一定法律知识、政策水平和文化水平的成年公民担任。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L51-L51"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L41-L49",
+        "A2": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L89-L99",
+        "A3": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L339-L341"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.55,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L51-L51"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F29",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动法》，各级人民政府在职业培训方面应当承担什么职责？",
+      "answerable": true,
+      "reference_answer": "各级人民政府应当把发展职业培训纳入社会经济发展的规划，并鼓励和支持有条件的企业、事业组织、社会团体和个人进行各种形式的职业培训。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L279-L279"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L277-L277",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L205-L205",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L207-L211"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.29,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L279-L279"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F30",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国社会保险法》，用人单位应当自终止或者解除劳动关系之日起多少日内将失业人员名单告知社会保险经办机构？",
+      "answerable": true,
+      "reference_answer": "十五日内。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L227-L231"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L99-L103",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L233-L243"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.647,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L227-L231"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F31",
+      "category": "single_fact",
+      "question": "根据《工伤保险条例》，职工发生工伤后，在什么条件下应当进行劳动能力鉴定？",
+      "answerable": true,
+      "reference_answer": "职工发生工伤，经治疗伤情相对稳定后存在残疾、影响劳动能力的，应当进行劳动能力鉴定。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L131-L131"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L141-L141",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L161-L161"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.483,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L131-L131"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F32",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国就业促进法》，对从事个体经营的符合规定条件的失业人员和从事个体经营的残疾人，有关部门在经营场地等方面应给予什么照顾、免除什么费用？",
+      "answerable": true,
+      "reference_answer": "有关部门应当在经营场地等方面给予照顾，并免除行政事业性收费。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L77-L77"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L63-L75",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L149-L151",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L95-L95"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.267,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L77-L77"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F33",
+      "category": "single_fact",
+      "question": "住房公积金管理委员会违规审批住房公积金使用计划时，应由哪些部门依据管理职权责令其限期改正？",
+      "answerable": true,
+      "reference_answer": "由国务院住房城乡建设主管部门会同国务院财政部门，或者由省、自治区人民政府住房城乡建设主管部门会同同级财政部门，依据管理职权责令限期改正。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L215-L215"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L217-L233",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L237-L237",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L209-L209"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.73,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L215-L215"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F34",
+      "category": "single_fact",
+      "question": "个人取得的所得为实物且没有取得凭证，或者凭证上标明的价格明显偏低时，应当按照什么标准计算应纳税所得额？",
+      "answerable": true,
+      "reference_answer": "参照市场价格核定应纳税所得额。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.614,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F35",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国劳动合同法实施条例》，劳动者在试用期内提前几日通知用人单位，可以解除劳动合同？",
+      "answerable": true,
+      "reference_answer": "劳动者在试用期内提前3日通知用人单位，可以解除劳动合同。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L79-L107",
+        "A2": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L169-L183",
+        "A3": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L185-L197"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.564,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L51-L77"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F37",
+      "category": "single_fact",
+      "question": "根据住房公积金管理条例，哪个部门应当确定住房公积金领域的公共信用信息？",
+      "answerable": true,
+      "reference_answer": "国务院住房城乡建设主管部门。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L203-L203"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L167-L167",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L29-L31",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L245-L245"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.679,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L203-L203"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F38",
+      "category": "single_fact",
+      "question": "失业人员失业前用人单位和本人累计缴纳失业保险费满五年但不足十年的，领取失业保险金的最长期限是多少个月？",
+      "answerable": true,
+      "reference_answer": "最长为十八个月。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L215-L215"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L105-L105",
+        "A2": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L73-L81",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L207-L213"
+      },
+      "equivalents": [
+        "A1"
+      ],
+      "lexical_overlap": 0.744,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L215-L215",
+          "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L105-L105"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F39",
+      "category": "single_fact",
+      "question": "用人单位违反劳动合同法关于建立职工名册的规定，劳动行政部门可以怎样处理？",
+      "answerable": true,
+      "reference_answer": "由劳动行政部门责令限期改正；逾期不改正的，处2000元以上2万元以下的罚款。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L151-L151"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L399-L399",
+        "A2": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L155-L155",
+        "A3": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L165-L165"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.625,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L151-L151"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F40",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国就业促进法》，哪一级政府应当建立失业预警制度，并对可能出现的较大规模失业实施预防、调节和控制？",
+      "answerable": true,
+      "reference_answer": "县级以上人民政府应当建立失业预警制度，对可能出现的较大规模失业实施预防、调节和控制。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L193-L193"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L19-L19",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L127-L127"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.551,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L193-L193"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F41",
+      "category": "single_fact",
+      "question": "根据社会保险法，生育保险费由谁缴纳，职工个人是否需要缴纳？",
+      "answerable": true,
+      "reference_answer": "职工应当参加生育保险，生育保险费由用人单位按照国家规定缴纳，职工不缴纳生育保险费。",
+      "seed_chunk_ids": [
+        "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L249-L249"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L251-L253",
+        "A2": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L137-L137",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L31-L33"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.261,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L249-L249"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F42",
+      "category": "single_fact",
+      "question": "住房公积金管理中心对受委托银行办理委托合同约定业务有什么督促义务，受委托银行又应当如何向管理中心提供业务资料？",
+      "answerable": true,
+      "reference_answer": "住房公积金管理中心应当督促受委托银行及时办理委托合同约定的业务；受委托银行应当按照委托合同的约定，定期向住房公积金管理中心提供有关的业务资料。",
+      "seed_chunk_ids": [
+        "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L193-L195"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L77-L79",
+        "A2": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L183-L191",
+        "A3": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L61-L75"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.605,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L193-L195"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F44",
+      "category": "single_fact",
+      "question": "个人取得的所得如果是人民币以外的货币，按照什么汇率标准折合成人民币来缴纳税款？",
+      "answerable": true,
+      "reference_answer": "按照人民币汇率中间价折合成人民币缴纳税款。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L173-L173"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L171-L171",
+        "A2": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L69-L69",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L27-L47"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.5,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L173-L173"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F45",
+      "category": "single_fact",
+      "question": "从事劳动能力鉴定的组织或个人提供虚假鉴定意见、虚假诊断证明或收受当事人财物的，社会保险行政部门应如何处理？",
+      "answerable": true,
+      "reference_answer": "由社会保险行政部门责令改正，处2000元以上1万元以下的罚款；情节严重，构成犯罪的，依法追究刑事责任。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L327-L333"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L305-L311",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L325-L325",
+        "A3": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L313-L319"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.766,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L327-L333"
+        ]
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "F47",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国个人所得税法实施条例》，补缴税款所加收的利息，应按什么利率标准计算？",
+      "answerable": true,
+      "reference_answer": "按照税款所属纳税申报期最后一日中国人民银行公布的、与补税期间同期的人民币贷款基准利率计算。",
+      "seed_chunk_ids": [
+        "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L131-L131"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L71-L71",
+        "A2": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L49-L55",
+        "A3": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L149-L151"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.421,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L131-L131"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F48",
+      "category": "single_fact",
+      "question": "根据《劳动保障监察条例》，劳动安全卫生的监督检查由哪些部门负责执行？",
+      "answerable": true,
+      "reference_answer": "由卫生部门、安全生产监督管理部门、特种设备安全监督管理部门等有关部门依照有关法律、行政法规的规定执行。",
+      "seed_chunk_ids": [
+        "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L219-L219"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L217-L217",
+        "A2": "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L101-L115",
+        "A3": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L43-L45"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.464,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:labor-security-supervision-regulation@2004-11-01:0dcb0ef9c82d:L219-L219"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F49",
+      "category": "single_fact",
+      "question": "根据《工伤保险条例》，劳动功能障碍分为几个伤残等级，其中最重和最轻的分别是哪一级？",
+      "answerable": true,
+      "reference_answer": "劳动功能障碍分为十个伤残等级，最重的为一级，最轻的为十级。",
+      "seed_chunk_ids": [
+        "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L133-L139"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L131-L131",
+        "A2": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L141-L141",
+        "A3": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L145-L147"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.457,
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L133-L139"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "F50",
+      "category": "single_fact",
+      "question": "根据《中华人民共和国就业促进法》，哪一级人民政府需要按照促进就业目标责任制的要求，对所属有关部门和下一级人民政府进行考核和监督？",
+      "answerable": true,
+      "reference_answer": "县级以上人民政府。",
+      "seed_chunk_ids": [
+        "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L247-L247"
+      ],
+      "equivalent_candidates": {
+        "A1": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L21-L21",
+        "A2": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L127-L127",
+        "A3": "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L19-L19"
+      },
+      "equivalents": [],
+      "lexical_overlap": 0.68,
+      "auto_flags": [
+        "partial_copy"
+      ],
+      "review_status": "draft_llm",
+      "evidence_groups": [
+        [
+          "cnlaw:employment-promotion-law@2015-04-24:cd22e439c37c:L247-L247"
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U01",
+      "category": "unanswerable",
+      "question": "2024年北京市社会保险费的缴费基数上下限分别是多少？",
+      "answerable": false,
+      "why_unanswerable": "知识库中的《社会保险法》《失业保险条例》等只规定社会保险费征缴的原则和制度框架，并未规定任何具体城市的缴费基数上下限；该数额由各地人社部门按上年度社会平均工资每年另行公布，属于地方性标准，法规条文中找不到答案。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L287-L289",
+          "rerank_score": 0.0239
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L133-L133",
+          "rerank_score": 0.021
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L77-L77",
+          "rerank_score": 0.0187
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U02",
+      "category": "unanswerable",
+      "question": "2024年上海市月最低工资标准是多少元？",
+      "answerable": false,
+      "why_unanswerable": "《劳动法》第五章仅规定国家实行最低工资保障制度、最低工资由省级人民政府规定，知识库中没有上海市的地方性文件，也没有任何具体数额，因此无法从这些法规中得出上海最低工资标准。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L217-L219",
+          "rerank_score": 0.0453
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L43-L43",
+          "rerank_score": 0.0111
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L135-L135",
+          "rerank_score": 0.0109
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U03",
+      "category": "unanswerable",
+      "question": "个人所得税专项附加扣除中，子女教育每月的具体扣除标准是多少？",
+      "answerable": false,
+      "why_unanswerable": "《个人所得税法》及其实施条例只规定专项附加扣除的范围和确定原则，具体扣除标准由国务院财税主管部门另行发布《个人所得税专项附加扣除暂行办法》等文件规定，知识库未收录该规章，条文中没有每月扣除数额。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+          "rerank_score": 0.8011
+        },
+        {
+          "chunk_id": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L93-L97",
+          "rerank_score": 0.1682
+        },
+        {
+          "chunk_id": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L79-L81",
+          "rerank_score": 0.1299
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U04",
+      "category": "unanswerable",
+      "question": "住房公积金个人住房贷款的最高额度是多少？",
+      "answerable": false,
+      "why_unanswerable": "《住房公积金管理条例》只规定住房公积金贷款的原则、条件和程序，贷款最高额度由各设区的城市住房公积金管理委员会根据当地房价和资金状况确定并公布，属于地方具体标准，法规中没有统一额度。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L39-L53",
+          "rerank_score": 0.4043
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+          "rerank_score": 0.1469
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L149-L153",
+          "rerank_score": 0.0323
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U05",
+      "category": "unanswerable",
+      "question": "员工在上班途中被电动车撞伤，能否认定为工伤？",
+      "answerable": false,
+      "why_unanswerable": "《工伤保险条例》第三章虽规定了工伤认定的情形，但“上下班途中受到非本人主要责任的交通事故伤害”的认定需要具体案件事实（事故责任划分、路线是否合理、是否属于交通事故等）以及交警部门的事故认定，仅凭法规条文无法对个案作出认定结论。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L117-L119",
+          "rerank_score": 0.8813
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L149-L157",
+          "rerank_score": 0.8551
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L89-L95",
+          "rerank_score": 0.7868
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U06",
+      "category": "unanswerable",
+      "question": "公司未提前三十日通知即解除劳动合同，员工可以主张多少赔偿金？",
+      "answerable": false,
+      "why_unanswerable": "《劳动合同法》及其实施条例规定了违法解除的赔偿金计算方式（经济补偿标准的二倍），但具体金额取决于员工的工资水平、工作年限等个案事实，法规条文本身不能给出一个具体数额，需要结合案件事实计算。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L145-L145",
+          "rerank_score": 0.5962
+        },
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L119-L125",
+          "rerank_score": 0.5374
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L455-L455",
+          "rerank_score": 0.4859
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U07",
+      "category": "unanswerable",
+      "question": "劳务派遣员工被用工单位退回后，派遣单位能否直接解除劳动合同？",
+      "answerable": false,
+      "why_unanswerable": "《劳动合同法》第五章第二节及《劳动合同法实施条例》第四章规定了劳务派遣的退回和解除条件，但具体能否解除取决于退回原因是否符合法定情形、派遣单位是否另行安排工作等个案事实，法规条文没有针对具体情形的直接答案。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L361-L363",
+          "rerank_score": 0.9948
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L147-L147",
+          "rerank_score": 0.9466
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L145-L145",
+          "rerank_score": 0.9134
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U08",
+      "category": "unanswerable",
+      "question": "职工累计工作满12年，当年应享受多少天带薪年休假？",
+      "answerable": false,
+      "why_unanswerable": "《职工带薪年休假条例》规定了年休假天数按累计工作年限分档（满1年不满10年5天、满10年不满20年10天、满20年15天），但“累计工作满12年”对应哪一档需要结合《企业职工带薪年休假实施办法》及累计工龄的认定规则，知识库未收录该实施办法，且具体天数计算涉及工龄认定事实，条文中无法直接得出。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L17-L19",
+          "rerank_score": 0.9745
+        },
+        {
+          "chunk_id": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L21-L31",
+          "rerank_score": 0.9017
+        },
+        {
+          "chunk_id": "cnlaw:paid-annual-leave-regulation@2007-12-14:be449df2c6f6:L33-L37",
+          "rerank_score": 0.7706
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U09",
+      "category": "unanswerable",
+      "question": "用人单位未依法缴纳住房公积金，职工能否直接向法院起诉要求补缴？",
+      "answerable": false,
+      "why_unanswerable": "《住房公积金管理条例》规定了缴存义务和罚则，但未规定职工直接的司法救济途径；能否起诉涉及《劳动争议调解仲裁法》受案范围、行政处理前置等程序问题，需要结合其他法律和司法解释判断，知识库中的法规条文没有明确答案。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L209-L209",
+          "rerank_score": 0.5259
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L299-L303",
+          "rerank_score": 0.1747
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L385-L389",
+          "rerank_score": 0.1441
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U10",
+      "category": "unanswerable",
+      "question": "某员工因工死亡，其供养亲属抚恤金的具体金额如何计算？",
+      "answerable": false,
+      "why_unanswerable": "《工伤保险条例》第五章只规定供养亲属抚恤金按职工本人工资的一定比例发给，具体金额取决于职工本人工资、供养亲属人数及是否符合供养条件等个案事实，且部分标准由统筹地区规定，法规条文中没有可直接套用的具体数额。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L219-L229",
+          "rerank_score": 0.991
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L233-L233",
+          "rerank_score": 0.9348
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L231-L231",
+          "rerank_score": 0.4303
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U11",
+      "category": "unanswerable",
+      "question": "2024年广州市失业保险金的月发放标准是多少元？",
+      "answerable": false,
+      "why_unanswerable": "《失业保险条例》和《社会保险法》只规定失业保险金的原则和计发办法，具体发放标准由省级人民政府确定并公布，知识库中的法规条文没有广州市的具体数额。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217",
+          "rerank_score": 0.0877
+        },
+        {
+          "chunk_id": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107",
+          "rerank_score": 0.0391
+        },
+        {
+          "chunk_id": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L35-L35",
+          "rerank_score": 0.0263
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U12",
+      "category": "unanswerable",
+      "question": "深圳市2024年住房公积金缴存比例的上限和下限分别是多少？",
+      "answerable": false,
+      "why_unanswerable": "《住房公积金管理条例》仅规定缴存比例由各地住房公积金管理委员会拟订并报批，知识库未收录深圳市地方性缴存比例规定，无法给出具体上下限。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+          "rerank_score": 0.6046
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L111-L113",
+          "rerank_score": 0.1198
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+          "rerank_score": 0.051
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U13",
+      "category": "unanswerable",
+      "question": "用人单位安排劳动者在法定节假日加班，加班费应按日工资的几倍支付？",
+      "answerable": false,
+      "why_unanswerable": "《劳动法》第四十四条只规定法定休假日安排工作应支付不低于工资的百分之三百的工资报酬，但日工资如何折算、加班费计算基数如何确定需依据地方工资支付规定或劳动合同约定，知识库中的法规条文没有可直接套用的具体倍数折算规则。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L149-L149",
+          "rerank_score": 0.9118
+        },
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L197-L203",
+          "rerank_score": 0.8064
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L443-L451",
+          "rerank_score": 0.6876
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U14",
+      "category": "unanswerable",
+      "question": "2024年成都市职工基本医疗保险单位缴费费率是多少？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》仅规定基本医疗保险费由用人单位和职工共同缴纳，具体费率由统筹地区人民政府规定，知识库中没有成都市的地方费率文件。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+          "rerank_score": 0.0243
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39",
+          "rerank_score": 0.024
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L93-L95",
+          "rerank_score": 0.0238
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U15",
+      "category": "unanswerable",
+      "question": "劳动者申请劳动仲裁，仲裁委员会受理后应当在多少日内作出裁决？",
+      "answerable": false,
+      "why_unanswerable": "《劳动争议调解仲裁法》规定仲裁庭裁决劳动争议案件应当自受理仲裁申请之日起四十五日内结束，案情复杂需要延期的经批准可以延长十五日，但具体个案中是否延期、实际裁决期限取决于案件事实和仲裁机构安排，知识库条文无法回答具体天数以外的个案期限。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L195-L197",
+          "rerank_score": 0.9972
+        },
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L345-L345",
+          "rerank_score": 0.9957
+        },
+        {
+          "chunk_id": "cnlaw:labor-dispute-arbitration-law@2007-12-29:6b5582d24ed6:L149-L149",
+          "rerank_score": 0.9952
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U16",
+      "category": "unanswerable",
+      "question": "职工因工致残被鉴定为七级伤残，一次性伤残补助金的具体金额是多少？",
+      "answerable": false,
+      "why_unanswerable": "《工伤保险条例》规定七级伤残为13个月的本人工资，但“本人工资”需根据职工受伤前12个月平均月缴费工资确定，且受统筹地区职工平均工资300%和60%的封顶保底限制，知识库没有具体个案工资数据，无法计算具体金额。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L211-L215",
+          "rerank_score": 0.9944
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L203-L209",
+          "rerank_score": 0.8973
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L193-L201",
+          "rerank_score": 0.8213
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U17",
+      "category": "unanswerable",
+      "question": "某市2024年灵活就业人员养老保险的月缴费档次有哪些？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》仅规定灵活就业人员可以参加基本养老保险并由个人缴费，具体缴费档次和基数由各省市自行设定，知识库未收录地方灵活就业人员缴费档次规定。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L43-L47",
+          "rerank_score": 0.0618
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L77-L77",
+          "rerank_score": 0.0342
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L53-L57",
+          "rerank_score": 0.0324
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U18",
+      "category": "unanswerable",
+      "question": "劳动者在试用期内被证明不符合录用条件，用人单位解除劳动合同是否需要支付经济补偿？",
+      "answerable": false,
+      "why_unanswerable": "《劳动合同法》第三十九条和第四十六条虽涉及试用期解除及经济补偿情形，但“不符合录用条件”的证明标准、录用条件是否事先明确告知等需结合具体案件事实和用人单位规章制度判断，知识库条文无法直接给出个案结论。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L131-L131",
+          "rerank_score": 0.9686
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law@2012-12-28:35b23c0e602e:L259-L273",
+          "rerank_score": 0.9557
+        },
+        {
+          "chunk_id": "cnlaw:labor-contract-law-regulation@2008-09-18:80fd76f96f8b:L21-L21",
+          "rerank_score": 0.9513
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U19",
+      "category": "unanswerable",
+      "question": "2024年杭州市生育津贴的计发基数和天数如何确定？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》和《女职工劳动保护特别规定》只规定生育津贴按用人单位上年度职工月平均工资计发及产假天数原则，具体计发基数口径和天数由地方生育保险办法规定，知识库没有杭州市的具体规定。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L263-L271",
+          "rerank_score": 0.0716
+        },
+        {
+          "chunk_id": "cnlaw:labor-law@2018-12-29:7889a77c4ab3:L267-L267",
+          "rerank_score": 0.0144
+        },
+        {
+          "chunk_id": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L31-L33",
+          "rerank_score": 0.0118
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U20",
+      "category": "unanswerable",
+      "question": "用人单位未参加工伤保险，职工发生工伤后各项工伤保险待遇由谁支付、具体标准如何？",
+      "answerable": false,
+      "why_unanswerable": "《工伤保险条例》第六十二条规定用人单位未参加工伤保险的由该用人单位按照条例规定的工伤保险待遇项目和标准支付费用，但具体待遇金额需依据工伤认定结论、劳动能力鉴定等级和本人工资等个案事实计算，知识库条文无法给出具体数额。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L335-L339",
+          "rerank_score": 0.993
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L189-L191",
+          "rerank_score": 0.9868
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+          "rerank_score": 0.8918
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U21",
+      "category": "unanswerable",
+      "question": "2024年南京市住房公积金月缴存基数上限和下限分别是多少元？",
+      "answerable": false,
+      "why_unanswerable": "《住房公积金管理条例》只规定缴存基数和比例的一般原则，具体数额由各设区市住房公积金管理委员会根据当地平均工资等因素确定并公布，这些法规条文中没有南京市的具体数额。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+          "rerank_score": 0.2594
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+          "rerank_score": 0.0625
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L101-L103",
+          "rerank_score": 0.0501
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U22",
+      "category": "unanswerable",
+      "question": "北京市2024年失业保险金的月发放标准分为几档、各档金额是多少？",
+      "answerable": false,
+      "why_unanswerable": "《失业保险条例》只规定失业保险金的标准低于当地最低工资标准、高于城市居民最低生活保障标准，具体档次和金额由省级人民政府确定，所给法规中没有北京市的具体发放标准。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L217-L217",
+          "rerank_score": 0.0896
+        },
+        {
+          "chunk_id": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L107-L107",
+          "rerank_score": 0.0721
+        },
+        {
+          "chunk_id": "cnlaw:unemployment-insurance-regulation@1999-01-22:9ebd0fd2e7ba:L35-L35",
+          "rerank_score": 0.0364
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U23",
+      "category": "unanswerable",
+      "question": "2024年上海市职工基本养老保险单位缴费比例和个人缴费比例分别是多少？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》仅规定用人单位和职工共同缴纳基本养老保险费，具体缴费比例由国务院或省级政府规定并适时调整，所给法规条文中没有上海市的具体比例。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L53-L57",
+          "rerank_score": 0.1364
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+          "rerank_score": 0.0851
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L43-L47",
+          "rerank_score": 0.0359
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U24",
+      "category": "unanswerable",
+      "question": "2024年广州市职工基本医疗保险个人账户每月划入金额如何计算？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》只规定基本医疗保险基金和个人账户的建立原则，个人账户具体划入办法和金额由统筹地区根据当地政策确定，所给法规中没有广州市的计算规则。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L133-L133",
+          "rerank_score": 0.0514
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L53-L57",
+          "rerank_score": 0.0127
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L97-L99",
+          "rerank_score": 0.0112
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U25",
+      "category": "unanswerable",
+      "question": "2024年深圳市工伤保险行业基准费率分为几类、各行业费率是多少？",
+      "answerable": false,
+      "why_unanswerable": "《工伤保险条例》只规定工伤保险基金由用人单位缴纳的工伤保险费等构成，行业差别费率及档次由国务院社会保险行政部门制定，所给法规中没有深圳市的具体行业费率。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L139-L141",
+          "rerank_score": 0.5169
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L35-L39",
+          "rerank_score": 0.4917
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L41-L41",
+          "rerank_score": 0.0948
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U26",
+      "category": "unanswerable",
+      "question": "2024年杭州市生育保险女职工产假天数及生育津贴的具体计发标准是多少？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》和《女职工劳动保护特别规定》只规定产假的基本天数，生育津贴按用人单位上年度职工月平均工资计发，具体地方奖励假和计发基数需依据地方规定，所给法规中无杭州市的具体标准。",
+      "evidence_groups": [],
+      "auto_flags": [
+        "likely_answerable"
+      ],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L27-L29",
+          "rerank_score": 0.6779
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L263-L271",
+          "rerank_score": 0.6443
+        },
+        {
+          "chunk_id": "cnlaw:female-employee-protection-regulation@2012-04-28:273f920922df:L31-L33",
+          "rerank_score": 0.579
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U27",
+      "category": "unanswerable",
+      "question": "2024年成都市住房公积金租房提取的每月最高额度是多少元？",
+      "answerable": false,
+      "why_unanswerable": "《住房公积金管理条例》仅规定房租超出家庭工资收入规定比例时可以提取，具体提取额度和条件由各地住房公积金管理委员会制定，所给法规中没有成都市的具体额度。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L105-L105",
+          "rerank_score": 0.0468
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L147-L147",
+          "rerank_score": 0.0375
+        },
+        {
+          "chunk_id": "cnlaw:housing-provident-fund-regulation@2026-08-10:8af0fe2ddfe2:L163-L165",
+          "rerank_score": 0.0357
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U28",
+      "category": "unanswerable",
+      "question": "某员工2024年在苏州市工作，其个人所得税住房租金专项附加扣除每月可扣除多少元？",
+      "answerable": false,
+      "why_unanswerable": "《个人所得税法》及实施条例只规定专项附加扣除的原则和范围，住房租金的具体扣除标准由国务院财政、税务主管部门另行规定，所给法规条文中没有具体金额，且需区分城市规模。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:individual-income-tax-law@2018-08-31:1982e13b955e:L89-L107",
+          "rerank_score": 0.2861
+        },
+        {
+          "chunk_id": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L93-L97",
+          "rerank_score": 0.1174
+        },
+        {
+          "chunk_id": "cnlaw:individual-income-tax-law-regulation@2018-12-18:3e0eb54c81ad:L79-L81",
+          "rerank_score": 0.1092
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "case_id": "U29",
+      "category": "unanswerable",
+      "question": "2024年天津市灵活就业人员参加职工基本医疗保险的月缴费金额是多少元？",
+      "answerable": false,
+      "why_unanswerable": "《社会保险法》只规定灵活就业人员可以参加职工基本医疗保险，具体缴费基数、费率由统筹地区确定，所给法规中没有天津市的具体缴费金额。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L93-L95",
+          "rerank_score": 0.107
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L133-L133",
+          "rerank_score": 0.0284
+        },
+        {
+          "chunk_id": "cnlaw:social-insurance-law@2018-12-29:193b78b64dd8:L291-L293",
+          "rerank_score": 0.0168
+        }
+      ],
+      "split": "dev"
+    },
+    {
+      "case_id": "U30",
+      "category": "unanswerable",
+      "question": "2024年重庆市工伤职工住院治疗期间的伙食补助费每日标准是多少元？",
+      "answerable": false,
+      "why_unanswerable": "《工伤保险条例》只规定职工住院治疗工伤的伙食补助费从工伤保险基金支付，具体标准由统筹地区人民政府规定，所给法规条文中没有重庆市的具体每日标准。",
+      "evidence_groups": [],
+      "auto_flags": [],
+      "review_status": "draft_llm",
+      "retrieval_check": [
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L167-L177",
+          "rerank_score": 0.2593
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L189-L191",
+          "rerank_score": 0.1211
+        },
+        {
+          "chunk_id": "cnlaw:work-injury-insurance-regulation@2010-12-20:3d2d2d02e21e:L231-L231",
+          "rerank_score": 0.0939
+        }
+      ],
+      "split": "dev"
+    }
+  ],
+  "review_log": [
+    {
+      "applied_at": "2026-11-09T21:14:13.997280-08:00",
+      "file": "eval-zh-review.csv",
+      "unreviewed": 184
+    }
+  ],
+  "review_summary": {
+    "draft_llm": 184
+  },
+  "spotcheck": {
+    "created_at": "2026-11-09T21:48:48.369396-08:00",
+    "seed": 7,
+    "n_random": 40,
+    "targeted": [
+      "U03",
+      "U05",
+      "U06",
+      "U07",
+      "U08",
+      "U09",
+      "U10",
+      "U12",
+      "U13",
+      "U15",
+      "U16",
+      "U18",
+      "U20",
+      "U25",
+      "U26",
+      "U19"
+    ],
+    "random": [
+      "N01",
+      "F37",
+      "N11",
+      "N32",
+      "P31",
+      "M11",
+      "M10",
+      "N35",
+      "F25",
+      "F13",
+      "F48",
+      "N26",
+      "P23",
+      "P04",
+      "M12",
+      "N12",
+      "P07",
+      "M06",
+      "P09",
+      "K04",
+      "P06",
+      "F11",
+      "P10",
+      "M17",
+      "M26",
+      "M15",
+      "N27",
+      "U02",
+      "K15",
+      "F21",
+      "K13",
+      "F32",
+      "F47",
+      "M16",
+      "U22",
+      "U11",
+      "U28",
+      "P13",
+      "F49",
+      "F02"
+    ],
+    "random_by_category": {
+      "numeric": 7,
+      "single_fact": 10,
+      "paraphrase": 8,
+      "multi_intent": 8,
+      "keyword": 3,
+      "unanswerable": 4
+    },
+    "random_by_split": {
+      "test": 28,
+      "dev": 12
+    }
+  }
+}

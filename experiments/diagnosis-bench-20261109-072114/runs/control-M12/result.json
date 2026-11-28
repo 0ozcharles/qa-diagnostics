@@ -1,0 +1,88 @@
+{
+  "key": "control-M12",
+  "elapsed_seconds": 11.017,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 80997,
+      "output": 1291,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "3fb7a6b6-4134-4351-9d42-aa97586a5b9f",
+    "primary_issue": "no_issue",
+    "summary": "历史检索以 top_k=5 取回了 clients.md 的 L92-L127（配置合并）与 L128-L145（Client 独有配置，含 base_url），且两者都完整进入实际模型输入（S1、S2）。回答的合并规则、优先级和 base_url 说明均与证据逐字一致，四个引用 quote 均为片段原文，citation_check 通过。补充检索的 snapshot_id 与 chunks_sha256 均与历史一致，因此同版本语料下未发现召回或生成问题；仅存在表述不够具体的小改进空间。",
+    "original_abstention": "not_applicable",
+    "other_findings": [
+      "回答虽提到「请求头也会同时包含两边的头」，但未点明同名 header 冲突时请求级会覆盖客户端同名值（片段示例中 X-Auth 保留 from-client、X-Custom 来自请求），属可补充的细节，不构成错误。",
+      "历史检索混入了两段无关片段（quickstart L32-L57 传参、L492-L544 异常处理），但模型按 system prompt 规则 3 未使用它们，未影响答案质量。",
+      "关于 Client 其他请求级不支持的配置，历史片段只举了 base_url 并指向 api.md#Client，未提供完整清单；历史回答对此如实以「例如」概括，未超出证据。"
+    ],
+    "correction_status": "unchanged",
+    "corrected_answer": "当同一配置项同时出现在 Client 级别和请求级别时，分为两种情况：一是 headers、查询参数（query params）和 cookies 会被合并，例如客户端设 headers 与 params、请求再传 headers 与 params，最终 URL 同时含 client_id 与 request_id，请求头同时含 X-Auth 与 X-Custom [E1]；二是其余参数以请求级别取值为准，例如客户端 auth 被请求级 auth 覆盖 [E2]。此外，Client 还接受一些请求级不支持的配置，例如 base_url 可为所有出站请求预置 URL 前缀（client.get('/headers') 实际请求 http://httpbin.org/headers）[E3]；文档仅指向 Client API 参考以查阅全部参数 [E4]。若需要默认合并规则之外的控制，可用 build_request() 构造 Request 后自行修改 [E5]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+        "quote": "When a configuration option is provided at both the client-level and request-level, one of two things can happen:\n\n- For headers, query parameters and cookies, the values are combined together."
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+        "quote": "- For all other parameters, the request-level value takes priority. For example:"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+        "quote": "Additionally, `Client` accepts some configuration options that aren't available at the request level.\n\nFor example, `base_url` allows you to prepend an URL to all outgoing requests:"
+      },
+      {
+        "ref": "E4",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L128-L145",
+        "quote": "For a list of all available client parameters, see the [`Client`](../api.md#client) API reference."
+      },
+      {
+        "ref": "E5",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L146-L178",
+        "quote": "If you need to mix client-level and request-level options in a way that is not supported by the default [Merging of parameters](#merging-of-parameters), you can use `.build_request()` and then make arbitrary modifications to the `Request` instance."
+      }
+    ],
+    "limitations": [
+      "补充检索仅取得 clients.md，未返回 api.md 的 Client 参数全表，因此「其他请求级不支持的配置」仍只能以 base_url 为例，无法列出完整清单。",
+      "同名 header 冲突时的具体覆盖语义片段示例暗示客户端值保留，但文档未给出一般性文字规则，该推论未经明确文本确认。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true,
+    "E4": true,
+    "E5": true
+  },
+  "target_recovered": null,
+  "corrected_verdict": null,
+  "final_outcome": "correct"
+}

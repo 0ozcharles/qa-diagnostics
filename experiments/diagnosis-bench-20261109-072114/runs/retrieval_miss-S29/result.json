@@ -1,0 +1,68 @@
+{
+  "key": "retrieval_miss-S29",
+  "elapsed_seconds": 12.577,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 1,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 3,
+    "tokens": {
+      "input": 81871,
+      "output": 1438,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "f9757548-d1fd-40b1-9596-6fd7d0f24cd9",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题问如何在 files 参数中让同一表单字段 images 下携带两张图片；历史检索（fast/hybrid，top_k=5）只取到 quickstart.md 的 Sending Multipart File Uploads、Sending Binary Request Data 以及 clients.md 的三段（合并配置、共享配置、发起请求），都没有涉及多值文件字段的写法，因此模型以 insufficient_evidence 拒答。补充检索（dense_cosine_exact，同一快照 httpx-0.28.1-a85542731e95-sections-v1，chunks_sha256 同为 950b6fc1…ed169）的首要结果 clients.md L266-L324“Multipart file encoding”明确给出使用 (field, file) 元组列表、两个元素共用 images 字段的示例，说明答案在同版本语料中确实存在，但历史检索没有取得，因此判为 retrieval_miss。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "原回答只基于历史输入中的 S1 说明不支持多文件，并明确说“没有说明……因此无法依据现有证据给出具体写法”，没有编造参数或示例，也没有夹带无来源信息，属于有依据的合理拒答。",
+      "历史 top-5 中 S2（Sending Binary Request Data）、S3（Merging of configuration）、S4（Sharing configuration across requests）、S5（Making requests）与问题无关；这 4 条占用了大部分上下文预算，但没有证据表明是排序、过滤或索引机制造成的。",
+      "chunk 切分上，答案位于 advanced/clients.md 的“Multipart file encoding”，而历史唯一命中的文件上传片段来自 quickstart.md 的“Sending Multipart File Uploads”，该片段不含多字段语法；这是否与 section 粒度或文档选择有关，尚无证据可以确认。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "一次请求里要在同一个表单字段 images 下上传两张图片时，要把 files 参数写成列表，每个元素是 (field, file) 元组，并让 field 都是 images，而不是写成字典。文档给出的示例：files = [('images', ('foo.png', open('foo.png', 'rb'), 'image/png')), ('images', ('bar.png', open('bar.png', 'rb'), 'image/png'))]，然后用 r = httpx.post(\"https://httpbin.org/post\", files=files) 发出请求，即可在同一请求的 images 表单字段下发送 foo.png 和 bar.png 两个文件 [E1]。文档明确说明：要一次发送多个文件、使用多文件字段表单时，要传入 (field, <file>) 项组成的列表而不是字典，这样就可以用同一个 field 传入多个项 [E1]。每个 tuple 值可以包含 2 到 3 个元素：第一个是可选文件名（可以为 None），第二个是 file-like 对象或字符串，第三个是可选的 MIME 类型；不指定时 HTTPX 会根据文件名猜测 MIME 类型 [E1]。原回答所依据的字典写法（files = {'upload-file': open('report.xls', 'rb')}）只适用于单字段单文件的情形 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L266-L324",
+        "quote": "You can also send multiple files in one go with a multiple file field form.\nTo do that, pass a list of `(field, <file>)` items instead of a dictionary, allowing you to pass multiple items with the same `field`.\nFor instance this request sends 2 files, `foo.png` and `bar.png` in one request on the `images` form field:\n\n```pycon\n>>> files = [('images', ('foo.png', open('foo.png', 'rb'), 'image/png')),\n                      ('images', ('bar.png', open('bar.png', 'rb'), 'image/png'))]\n>>> r = httpx.post(\"https://httpbin.org/post\", files=files)\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/quickstart.md:9f8351551dd1:L172-L223",
+        "quote": "You can also upload files, using HTTP multipart encoding:\n\n```pycon\n>>> files = {'upload-file': open('report.xls', 'rb')}\n>>> r = httpx.post(\"https://httpbin.org/post\", files=files)"
+      }
+    ],
+    "limitations": [
+      "历史检索为 fast/hybrid（dense+bm25 融合，local_search_calls=1），补充检索为 dense_cosine_exact 纯向量，两者检索模式不同，分数不可直接比较。",
+      "补充检索最多只覆盖 top_k=5，不能据此认为语料中其余部分不存在其他相关示例或更高分片段。",
+      "E1 为本次补充检索取得，不在历史 top-5 中，不能作为原始运行当时已提供证据的依据；仅用于说明同版本语料存在答案。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

@@ -1,0 +1,70 @@
+{
+  "snapshot_id": "httpx-0.28.1-a85542731e95-sections-v1",
+  "created_at": "2026-10-20T16:04:05.814904-07:00",
+  "source_repository": "https://github.com/encode/httpx",
+  "source_version": "0.28.1",
+  "corpus_sha256": "a85542731e95e247aaa10d50dedfe8e324b75d496747cdf137e7565a2b874bc9",
+  "splitter": "markdown_sections_v1",
+  "document_count": 8,
+  "chunk_count": 63,
+  "max_chunk_chars": 5530,
+  "license_path": "raw/LICENSE.md",
+  "documents": [
+    {
+      "document_id": "httpx:0.28.1:docs/quickstart.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/quickstart.md",
+      "raw_path": "raw/docs/quickstart.md",
+      "sha256": "9f8351551dd18be0ed7e40dea2f1c231523a2e8833a0bb5c471630178ec2aea8",
+      "chunk_count": 18
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/async.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/async.md",
+      "raw_path": "raw/docs/async.md",
+      "sha256": "dd32e675ef994bb136e5414e5a2636db6e75418ce557ee6f731fddb924e47e4e",
+      "chunk_count": 13
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/environment_variables.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/environment_variables.md",
+      "raw_path": "raw/docs/environment_variables.md",
+      "sha256": "d0cdf4d740dc3ed8b21c4ee45735551e05d4e57d0fda05a2f18c4684197a27eb",
+      "chunk_count": 4
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/advanced/clients.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/advanced/clients.md",
+      "raw_path": "raw/docs/advanced/clients.md",
+      "sha256": "80d0496f33dc995d40ebb573301b0de360fbe90dffd4a0641a078701e5abaac0",
+      "chunk_count": 11
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/advanced/authentication.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/advanced/authentication.md",
+      "raw_path": "raw/docs/advanced/authentication.md",
+      "sha256": "490c0393f5af1bdcf70ed5dc6e296d75f4a4035d1916f2262102de61c623dc04",
+      "chunk_count": 5
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/advanced/timeouts.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/advanced/timeouts.md",
+      "raw_path": "raw/docs/advanced/timeouts.md",
+      "sha256": "48959a587ecc6430f9051ab1b1c76fcebc3f3e95ec01199281aab813a2dcfaa1",
+      "chunk_count": 4
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/advanced/resource-limits.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/advanced/resource-limits.md",
+      "raw_path": "raw/docs/advanced/resource-limits.md",
+      "sha256": "48463dfbcc09e28b174cf07695a937119da537436dc534421b64dcca7a024559",
+      "chunk_count": 1
+    },
+    {
+      "document_id": "httpx:0.28.1:docs/advanced/proxies.md",
+      "source_url": "https://github.com/encode/httpx/blob/0.28.1/docs/advanced/proxies.md",
+      "raw_path": "raw/docs/advanced/proxies.md",
+      "sha256": "38f3be3b3babe015f9b9878c8ed207144e860a572b5c1dbf8eb7924d4a738960",
+      "chunk_count": 7
+    }
+  ]
+}

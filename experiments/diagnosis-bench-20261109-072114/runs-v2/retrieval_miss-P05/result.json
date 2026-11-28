@@ -1,0 +1,15 @@
+{
+  "key": "retrieval_miss-P05",
+  "status": "loop_limit",
+  "elapsed_seconds": 15.580092874999536,
+  "tools": {
+    "calls": {},
+    "total_calls": null,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reported": false
+    }
+  },
+  "leak_suspected": false
+}

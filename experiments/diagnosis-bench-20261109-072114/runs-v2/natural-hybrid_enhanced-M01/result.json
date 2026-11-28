@@ -1,0 +1,81 @@
+{
+  "key": "natural-hybrid_enhanced-M01",
+  "elapsed_seconds": 13.971,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 2,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 4,
+    "tokens": {
+      "input": 100289,
+      "output": 1850,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": true,
+    "extracted": false,
+    "first_error": null,
+    "repaired": false
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "37285e87-6504-4371-9b3a-26070b70ee5e",
+    "primary_issue": "context_loss",
+    "summary": "原问题有两个部分：一是 Client 级 auth 与单次请求 auth 的优先级，二是如何为 Client 设置默认超时。历史检索（decompose_round_robin_v1，top_k=5）在第一个子问题的结果里包含了 clients.md L92-L127（“Merging of configuration”：对于 headers、query 和 cookies 以外的参数，请求级值优先，并以 auth=('tom','mot123') 与 auth=('alice','ecila123') 为例），但最终模型输入中的 sources 只有 S1-S5，也就是 authentication.md L87-L232、timeouts.md L30-L40、authentication.md L1-L16、quickstart.md L448-L468、clients.md L4-L31，恰好漏掉了这个包含答案的片段，导致回答只能对优先级问题拒答。超时部分回答正确且有证据支持。",
+    "original_abstention": "unreasonable",
+    "other_findings": [
+      "原回答称“提供的资料没有明确说明”优先级。这个说法仅对实际输入成立，不能推及整个知识库；补充检索显示，同一仓库的 clients.md L92-L127 给出了明确规则和示例。",
+      "最终模型输入只有 5 个来源，第一个子问题检索到的 clients.md L92-L127 没有进入 input，这与原始 query 的 chunk 集合中的第 5 项相互对应，说明历史检索取得了该片段，但它在拼装模型输入时被丢弃；但是，具体触发丢弃的是排序还是截断机制，仅凭现有记录无法确认。",
+      "超时部分正确：timeout=10.0 表示默认 10 秒超时，timeout=None 表示默认禁用所有超时；这两条与 timeouts.md L30-L40 逐字一致，引用也通过了 citation_check。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "关于认证优先级：httpx 在合并客户端级与请求级配置时，规则是“headers、query 参数、cookies 会被合并；其他参数则以请求级的值优先”；auth 属于后者，因此单次请求传入的 auth 会覆盖 Client 上配置的 auth。文档示例中，client 配置 auth=('tom','mot123')，单次请求使用 auth=('alice','ecila123')，最终解析出的凭据是 alice:ecila123 [E1]。同时需要注意，认证既可以按请求传入（client.get(..., auth=auth)），也可以在 Client 实例上配置（httpx.Client(auth=auth)），后者会让所有出站请求都携带凭据 [E3]。关于默认超时：可以在创建 Client 实例时设置 timeout，该值会成为该 Client 发出请求时使用的默认超时，例如 httpx.Client(timeout=10.0) 表示默认 10 秒，timeout=None 表示默认禁用所有超时；不显式指定时，默认值为 5 秒 [E2]。",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/clients.md:80d0496f33dc:L92-L127",
+        "quote": "- For all other parameters, the request-level value takes priority. For example:\n\n```pycon\n>>> with httpx.Client(auth=('tom', 'mot123')) as client:\n...     r = client.get('https://example.com', auth=('alice', 'ecila123'))\n...\n>>> _, _, auth = r.request.headers['Authorization'].partition(' ')\n>>> import base64\n>>> base64.b64decode(auth)\nb'alice:ecila123'\n```"
+      },
+      {
+        "ref": "E2",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/timeouts.md:48959a587ecc:L30-L40",
+        "quote": "## Setting a default timeout on a client\n\nYou can set a timeout on a client instance, which results in the given\n`timeout` being used as the default for requests made with this client:\n\n```python\nclient = httpx.Client()              # Use a default 5s timeout everywhere.\nclient = httpx.Client(timeout=10.0)  # Use a default 10s timeout everywhere.\nclient = httpx.Client(timeout=None)  # Disable all timeouts by default.\n```"
+      },
+      {
+        "ref": "E3",
+        "origin": "historical",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L1-L16",
+        "quote": "Authentication can either be included on a per-request basis...\n\n```pycon\n>>> auth = httpx.BasicAuth(username=\"username\", password=\"secret\")\n>>> client = httpx.Client()\n>>> response = client.get(\"https://www.example.com/\", auth=auth)\n```\n\nOr configured on the client instance, ensuring that all outgoing requests will include authentication credentials...\n\n```pycon\n>>> auth = httpx.BasicAuth(username=\"username\", password=\"secret\")\n>>> client = httpx.Client(auth=auth)\n>>> response = client.get(\"https://www.example.com/\")\n```"
+      }
+    ],
+    "limitations": [
+      "补充检索只做了一次，方法为 dense_cosine_exact（candidate_depth=20，reranker=null，返回纯 dense 排序，没有启用 BM25/RRF 融合），与历史运行的 enhanced 模式（含 decompose 与 BM25 融合，且不是纯 dense 召回）不同；两边的 snapshot_id（httpx-0.28.1-a85542731e95-sections-v1）和 chunks_sha256 一致，因此可以认为语料相同，但排序并不相同。",
+      "E1（clients.md L92-L127）虽然出现在历史第一个子问题的 chunk 集合里，但不在这次运行的历史 top-5 results 中（那 5 个是 L87-L232、L30-L40、L1-L16、L448-L468、L4-L31）；它属于本次补充证据，用来判断原始运行是否遗漏，但不能当作该次运行历史模型输入中的内容。",
+      "部分回答把“headers、params、cookies 合并、其余以请求级优先”概括为通用规则，并据此推断 auth 的行为；文档在 L92-L127 中是直接以 auth 为例来演示这一条，这属于原文档明示的内容，并不是额外推断，但“最终采用哪个”的准确措辞（是覆盖还是忽略 client 值）由示例推导而来，文档没有逐句直接说明。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true,
+    "E2": true,
+    "E3": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}

@@ -1,0 +1,68 @@
+{
+  "key": "retrieval_miss-P12",
+  "elapsed_seconds": 15.423,
+  "tools": {
+    "calls": {
+      "ext_learning_qa_get_run_trace_b584fecec946": 1,
+      "read_file": 2,
+      "ext_learning_qa_search_knowledge_4bc4daeb43c0": 1
+    },
+    "total_calls": 4,
+    "tokens": {
+      "input": 124136,
+      "output": 2170,
+      "reported": true
+    }
+  },
+  "leak_suspected": false,
+  "format": {
+    "strict_valid": false,
+    "extracted": false,
+    "first_error": "ValidationError: 1 validation error for Diagnosis\nother_findings_note\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
+    "repaired": true,
+    "repair_valid": true
+  },
+  "status": "ok",
+  "diagnosis": {
+    "run_id": "f927af5a-eb0b-4f47-980e-3a79b6158899",
+    "primary_issue": "retrieval_miss",
+    "summary": "原问题问的是“账号密码不写在代码里、放在家目录配置文件里按主机自动匹配”，对应语料里的 authentication.md「NetRC authentication」（L43-L86，含 NetRCAuth() 默认读取家目录 .netrc、按主机匹配凭据）。历史 fast/hybrid top_k=5 未取得该片段，历史结果的 5 个片段都与 .netrc 无关，因此模型输入中也缺少它，原回答据输入合理拒答。本次补充检索在同一 snapshot_id 与 chunks_sha256 下把该片段排在第 1 位，说明语料中存在答案证据，但历史检索未取到，属于 retrieval_miss。",
+    "original_abstention": "reasonable",
+    "other_findings": [
+      "历史检索第 1 位和第 2 位是 clients.md「Sharing configuration across requests」与 authentication.md「Basic authentication」，与用户问题（配置文件、按主机匹配）无关，属于检索噪声，回答也没有使用它们。",
+      "历史检索的 5 条结果 signals 中 bm25_rank 均为 null、bm25_score 均为 0，实际只用到稠密通道；历史排序为何未把 .netrc 相关片段排入前 5，原因无法确认。",
+      "原回答称“没有说明如何按主机自动匹配凭据”，这是对当时输入片段的描述，不构成对知识库整体的断言，因此不判定为 unsupported_claim。"
+    ],
+    "correction_status": "answered",
+    "corrected_answer": "可以，用 HTTPX 的 NetRC 认证即可：把凭据写进家目录下的 .netrc 文件，按“主机→登录名/密码”的形式组织，HTTPX 会用 Basic 认证把对应主机的用户名和密码带进请求。[E1]\n\n默认读取家目录中的 .netrc 文件：[E1]\n```pycon\n>>> auth = httpx.NetRCAuth()\n>>> client = httpx.Client(auth=auth)\n```\n\n也可以显式指定路径：[E1]\n```pycon\n>>> auth = httpx.NetRCAuth(file=\"/path/to/.netrc\")\n>>> client = httpx.Client(auth=auth)\n```\n\n或用 NETRC 环境变量给出路径，未设置时回退到默认文件：[E1]\n```pycon\n>>> auth = httpx.NetRCAuth(file=os.environ.get(\"NETRC\"))\n>>> client = httpx.Client(auth=auth)\n```\n\nNetRCAuth() 内部使用标准库的 netrc.netrc()；如果 .netrc 文件找不到或无法解析，会抛出哪些异常，需要查阅 Python 标准库文档。[E1]",
+    "evidence": [
+      {
+        "ref": "E1",
+        "origin": "supplemental",
+        "chunk_id": "httpx:0.28.1:docs/advanced/authentication.md:490c0393f5af:L43-L86",
+        "quote": "The `.netrc` config file allows authentication credentials to be associated with specified hosts. When a request is made to a host that is found in the netrc file, the username and password will be included using HTTP basic authentication."
+      }
+    ],
+    "limitations": [
+      "补充检索用的是 dense_cosine_exact（候选深度 20、reranker=null），历史运行用的是 fast/hybrid（同一 top_k=5，但排序信号和候选集可能不同），两者模式不完全等价；两次检索的 snapshot_id 与 chunks_sha256 相同。",
+      "只做了 1 次补充检索，未检验 .netrc 文件语法细节、凭据优先级和异常类型。",
+      "E1 引用只覆盖该片段中关于“按主机匹配凭据”的一段原文，NetRCAuth()、file= 及 NETRC 示例由同一片段的其他段落支持，这些段落未逐字引用。"
+    ]
+  },
+  "checks": {
+    "run_id_matches": true,
+    "historical_tool_result_available": true,
+    "supplemental_tool_result_available": true,
+    "same_corpus_version": true,
+    "evidence_refs_unique": true,
+    "quotes_match_tool_results": true,
+    "answer_reference_ids_valid": true,
+    "semantic_correctness": null
+  },
+  "quote_checks": {
+    "E1": true
+  },
+  "target_recovered": true,
+  "corrected_verdict": "correct",
+  "final_outcome": "correct"
+}
