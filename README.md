@@ -13,36 +13,23 @@
 
 ```mermaid
 flowchart TB
-    USER(["用户提问 POST /ask"]) --> PLAN
+    USER(["用户提问"]) -->|"POST /ask"| PLAN["query_planner"]
+    PLAN -->|"fast：原问题"| HR
+    PLAN -->|"enhanced：拆子问题"| HR
 
-    subgraph APP["问答服务 rag_api"]
-        PLAN["query_planner<br/>判断是否拆分问题"]
-        PLAN -->|"fast"| HR
-        PLAN -->|"enhanced"| SUB["拆成 2～3 个子问题<br/>与原问题分别检索<br/>轮流合并、去重"]
-        SUB --> HR
-
-        subgraph HR["hybrid_retrieval"]
-            direction LR
-            DENSE["BGE-M3<br/>稠密向量"] --> RRF["加权 RRF<br/>融合"]
-            SPARSE["BM25<br/>jieba 分词"] --> RRF
-            RRF --> RERANK["bge-reranker<br/>精排（可选）"]
-        end
-
-        HR -->|"Top-K 片段"| GEN["DeepSeek 生成 JSON 答案<br/>证据不足时拒答"]
-        GEN --> CHECK{"引用校验"}
-        CHECK -->|"引文不是原文片段：<br/>错误交还模型，重试一次"| GEN
+    subgraph HR["hybrid_retrieval"]
+        DENSE["BGE-M3<br/>稠密向量"] --> RRF["加权 RRF 融合"]
+        SPARSE["BM25<br/>jieba 分词"] --> RRF
+        RRF --> RERANK["bge-reranker<br/>精排（可选）"]
     end
 
-    CHECK -->|"通过"| ANSWER(["答案 + 可溯源引用"])
-    CHECK -.->|"每次运行写入"| TRACE[("运行记录<br/>reports/chat-*.json")]
-
-    subgraph DIAG["诊断 Agent（DeerFlow）"]
-        direction LR
-        AGENT["读取运行记录<br/>必要时补充检索"] --> RESULT["失败归因（6 类）<br/>给出修正答案"]
-    end
-
-    TRACE -->|"get_run_trace<br/>GET /runs/{run_id}"| DIAG
-    DIAG -.->|"search_knowledge<br/>POST /search"| HR
+    HR -->|"Top-K 片段"| GEN["DeepSeek 生成<br/>JSON 答案<br/>证据不足时拒答"]
+    GEN --> CHECK{"引用校验"}
+    CHECK -->|"失败则重试一次"| GEN
+    CHECK -->|"通过"| ANSWER(["答案 + 引用"])
+    CHECK -.->|"每次写入"| TRACE[("运行记录<br/>完整 trace")]
+    TRACE -->|"get_run_trace"| AGENT["诊断 Agent<br/>DeerFlow 扩展<br/>六类归因<br/>给出修正答案"]
+    AGENT -.->|"search_knowledge"| HR
 ```
 
 ## 检索消融实验
