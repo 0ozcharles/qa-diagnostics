@@ -11,27 +11,38 @@
 
 ## 架构
 
-```
-            ┌───────────────┐   enhanced 模式    ┌──────────────────┐
- question ─▶│ query_planner │──── 拆成 2~3 个 ───▶│  子问题逐个检索   │
-            └──────┬────────┘     子问题          └────────┬─────────┘
-                   │ fast 模式                             │ round-robin 合并
-                   ▼                                       ▼
-   ┌─────────────────────────── hybrid_retrieval ───────────────────────────┐
-   │ BGE-M3 稠密向量 ─┐                                                     │
-   │                  ├─ 加权 RRF 融合 ─▶ (可选) bge-reranker-v2-m3 精排 ─▶ Top-K │
-   │ BM25(中英分词) ──┘                                                     │
-   └────────────────────────────────────────────────────────────────────────┘
-                   │
-                   ▼
-   rag_chat.RAGApp ── DeepSeek 生成 JSON 答案 ── 引用校验（quote 必须是原文连续片段）
-                   │
-                   ▼ 每次运行写入 reports/chat-*.json（完整 trace）
-   rag_api (FastAPI)  /ask  /search  /runs/{run_id}  /health
-                   │
-                   ▼
-   DeerFlow 扩展 qa_diagnostics：get_run_trace + search_knowledge 工具
-   → 诊断 Agent 读取历史 trace、补充检索、归类失败原因、给出修正答案
+```mermaid
+flowchart TB
+    USER(["用户提问 POST /ask"]) --> PLAN
+
+    subgraph APP["问答服务 rag_api"]
+        PLAN["query_planner<br/>判断是否拆分问题"]
+        PLAN -->|"fast"| HR
+        PLAN -->|"enhanced"| SUB["拆成 2～3 个子问题<br/>与原问题分别检索<br/>轮流合并、去重"]
+        SUB --> HR
+
+        subgraph HR["hybrid_retrieval"]
+            direction LR
+            DENSE["BGE-M3<br/>稠密向量"] --> RRF["加权 RRF<br/>融合"]
+            SPARSE["BM25<br/>jieba 分词"] --> RRF
+            RRF --> RERANK["bge-reranker<br/>精排（可选）"]
+        end
+
+        HR -->|"Top-K 片段"| GEN["DeepSeek 生成 JSON 答案<br/>证据不足时拒答"]
+        GEN --> CHECK{"引用校验"}
+        CHECK -->|"引文不是原文片段：<br/>错误交还模型，重试一次"| GEN
+    end
+
+    CHECK -->|"通过"| ANSWER(["答案 + 可溯源引用"])
+    CHECK -.->|"每次运行写入"| TRACE[("运行记录<br/>reports/chat-*.json")]
+
+    subgraph DIAG["诊断 Agent（DeerFlow）"]
+        direction LR
+        AGENT["读取运行记录<br/>必要时补充检索"] --> RESULT["失败归因（6 类）<br/>给出修正答案"]
+    end
+
+    TRACE -->|"get_run_trace<br/>GET /runs/{run_id}"| DIAG
+    DIAG -.->|"search_knowledge<br/>POST /search"| HR
 ```
 
 ## 检索消融实验
